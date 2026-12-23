@@ -4,7 +4,7 @@
 
 ## Core tools
 
-- [Online Fix My Speaker](https://onlinefixmyspeaker.github.io/): Main tool with four modes — Water Eject (pulsed 165 Hz, 60s), Dust Clean (200–1,200 Hz sweep, 45s), Deep Clean (alternating, 90s) and Call Speaker (gentle 300–600 Hz sweep, 45s). Includes Both/Left/Right targeting, volume control, pause/resume, progress timer, result panel and next-mode suggestion.
+- [Online Fix My Speaker](https://onlinefixmyspeaker.github.io/): Main tool with four modes — Water Eject (pulsed 165 Hz, 60s), Dust Clean (200–1,200 Hz sweep, 45s), Deep Clean (alternating, 90s) and Call Speaker (gentle 300–600 Hz sweep, 45s). Includes Both/Left/Right targeting, volume control, vibration assist on Android, pause/resume, progress timer, result panel, next-mode suggestion, and a 30-second WAV download rendered on-device for offline playback. Works offline after the first visit (installable PWA).
 - [Water Eject Sound](https://onlinefixmyspeaker.github.io/water-eject-sound/): 165 Hz water-eject guide, safety steps, charging-port boundary and FAQs.
 - [Speaker Dust Cleaner](https://onlinefixmyspeaker.github.io/speaker-dust-cleaner/): 200–1,200 Hz dust sweep, dry-brush technique and how to tell dust from water or damage.
 - [Deep Clean Speaker Sound](https://onlinefixmyspeaker.github.io/deep-clean/): 90-second alternating cycle for speakers still muffled after a normal cycle.

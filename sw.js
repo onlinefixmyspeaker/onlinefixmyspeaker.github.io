@@ -1,0 +1,96 @@
+/* Online Fix My Speaker — offline service worker.
+   Pages: network-first so updates show immediately, cached copy as offline fallback.
+   Static assets: cache-first (versioned cache name changes on every build). */
+const VERSION = "83786acdbe";
+const CACHE = "ofms-" + VERSION;
+const CORE = [
+  "/",
+  "/water-eject-sound/",
+  "/speaker-dust-cleaner/",
+  "/deep-clean/",
+  "/call-speaker-cleaner/",
+  "/speaker-test/",
+  "/fix-my-speaker-iphone/",
+  "/fix-my-speaker-android/",
+  "/does-fix-my-speaker-work/",
+  "/how-to-get-water-out-of-phone-speaker/",
+  "/speaker-muffled-after-water/",
+  "/guides/",
+  "/about/",
+  "/methodology/",
+  "/contact/",
+  "/privacy/",
+  "/terms/",
+  "/disclaimer/",
+  "/404.html",
+  "/manifest.webmanifest",
+  "/assets/styles.css",
+  "/assets/tool.js",
+  "/assets/test-only.js",
+  "/assets/ui.js",
+  "/assets/img/favicon.svg",
+  "/assets/img/icon-192.png",
+  "/assets/img/icon-512.png",
+  "/assets/fonts/instrument-sans-var.woff2",
+  "/assets/fonts/instrument-serif-regular.woff2",
+  "/assets/fonts/instrument-serif-italic.woff2"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await Promise.allSettled(CORE.map((url) => cache.add(new Request(url, { cache: "reload" }))));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(
+      keys.filter((k) => k.startsWith("ofms-") && k !== CACHE).map((k) => caches.delete(k))
+    );
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (req.mode === "navigate") {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      try {
+        const fresh = await fetch(req);
+        if (fresh && fresh.ok) cache.put(req, fresh.clone());
+        return fresh;
+      } catch (err) {
+        return (
+          (await cache.match(req, { ignoreSearch: true })) ||
+          (await cache.match(url.pathname.endsWith("/") ? url.pathname : url.pathname + "/")) ||
+          (await cache.match("/")) ||
+          Response.error()
+        );
+      }
+    })());
+    return;
+  }
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const hit = await cache.match(req, { ignoreSearch: true });
+    if (hit) return hit;
+    try {
+      const fresh = await fetch(req);
+      if (fresh && fresh.ok && (url.pathname.startsWith("/assets/") || url.pathname === "/manifest.webmanifest")) {
+        cache.put(req, fresh.clone());
+      }
+      return fresh;
+    } catch (err) {
+      return Response.error();
+    }
+  })());
+});

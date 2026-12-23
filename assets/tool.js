@@ -44,6 +44,9 @@
   var VIBE_TEST = document.getElementById("vibeTest");
   var VIBE_LABEL = document.getElementById("vibeLabel");
   var VIBE_NOTE = document.getElementById("vibeNote");
+  var DL_BTN = document.getElementById("downloadWav");
+  var DL_LABEL = document.getElementById("downloadWavLabel");
+  var DL_NOTE = document.getElementById("downloadNote");
 
   /* Desktop Chrome exposes navigator.vibrate but has no vibration motor; gate to mobile (Android) devices. */
   var VIBE_UA = navigator.userAgent || "";
@@ -173,6 +176,10 @@
     if (S.status === "idle" || S.status === "done") {
       TIME_TEXT.textContent = fmt(m.duration);
       setRing(0);
+    }
+    if (DL_BTN && !DL_BTN.disabled) {
+      if (DL_LABEL) DL_LABEL.textContent = "Download 30s WAV";
+      if (DL_NOTE) DL_NOTE.textContent = "Generated on your device — play it offline.";
     }
     updateStartButton();
   }
@@ -584,6 +591,57 @@
     }
   }
 
+  /* ---------- Offline WAV export: 30 seconds rendered on-device, no upload ---------- */
+  var WAV_SECONDS = 30, WAV_SR = 44100;
+  function synthWavBlob(side, mode) {
+    var sr = WAV_SR, n = sr * WAV_SECONDS;
+    var ch = channelGainsFor(side);
+    var master = masterFor(80);
+    var harm = [0, 1, 0.32, 0.18, 0.09, 0.05, 0.03];
+    var peak = 0, i, h, a, v;
+    for (i = 0; i < 720; i++) {
+      a = (i / 720) * Math.PI * 2; v = 0;
+      for (h = 1; h < harm.length; h++) v += harm[h] * Math.sin(a * h);
+      if (Math.abs(v) > peak) peak = Math.abs(v);
+    }
+    peak = peak || 1;
+    var k = 2.2, norm = Math.tanh(k);
+    var buf = new ArrayBuffer(44 + n * 4), dv = new DataView(buf);
+    function tag(off, s) { for (var j = 0; j < s.length; j++) dv.setUint8(off + j, s.charCodeAt(j)); }
+    tag(0, "RIFF"); dv.setUint32(4, 36 + n * 4, true); tag(8, "WAVE"); tag(12, "fmt ");
+    dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 2, true);
+    dv.setUint32(24, sr, true); dv.setUint32(28, sr * 4, true); dv.setUint16(32, 4, true); dv.setUint16(34, 16, true);
+    tag(36, "data"); dv.setUint32(40, n * 4, true);
+    var phase = 0, lfoRate = mode === "water" ? 0.85 : 1.35;
+    for (i = 0; i < n; i++) {
+      var t = i / sr, freq, env, depth;
+      if (mode === "water") { freq = 165; env = 0.52; depth = 0.30; }
+      else if (mode === "dust") { freq = toneAt("dust", t); env = 0.56; depth = 0; }
+      else if (mode === "call") { freq = toneAt("call", t); env = 0.40; depth = 0; }
+      else {
+        var ph = t % 20;
+        if (ph < 10) { freq = 165; env = 0.54; depth = 0.30; }
+        else { var p = ((ph - 10) / 8) % 1; var tri = p < 0.5 ? p * 2 : 2 - p * 2; freq = 200 * Math.pow(6, tri); env = 0.56; depth = 0; }
+      }
+      phase += (Math.PI * 2 * freq) / sr;
+      if (phase > Math.PI * 2) phase -= Math.PI * 2;
+      var wave = 0;
+      for (h = 1; h < harm.length; h++) wave += harm[h] * Math.sin(phase * h);
+      wave /= peak;
+      var amp = env + depth * Math.sin(Math.PI * 2 * lfoRate * t);
+      if (amp < 0) amp = 0;
+      var edge = 1;
+      if (t < 0.02) edge = t / 0.02;
+      if (t > WAV_SECONDS - 0.25) edge = Math.max(0, (WAV_SECONDS - t) / 0.25);
+      var base = wave * amp;
+      var l = Math.tanh(k * base * ch[0]) / norm * master * edge;
+      var r = Math.tanh(k * base * ch[1]) / norm * master * edge;
+      dv.setInt16(44 + i * 4, Math.max(-1, Math.min(1, l)) * 32767 | 0, true);
+      dv.setInt16(44 + i * 4 + 2, Math.max(-1, Math.min(1, r)) * 32767 | 0, true);
+    }
+    return new Blob([buf], { type: "audio/wav" });
+  }
+
   /* ---------- UI events ---------- */
   function selectMode(mode, scroll) {
     if (!MODES[mode] || mode === S.mode) { if (scroll) scrollToTool(); return; }
@@ -629,6 +687,32 @@
     if (sendVibeTest([280, 120, 280, 120, 480])) {
       setVibeNote("Test buzz sent — 3 pulses. If you felt nothing, check Android vibration settings, silent mode or battery saver.", true);
     }
+  });
+
+  if (DL_BTN) DL_BTN.addEventListener("click", function () {
+    if (DL_BTN.disabled) return;
+    DL_BTN.disabled = true;
+    if (DL_LABEL) DL_LABEL.textContent = "Generating 30s audio…";
+    if (DL_NOTE) DL_NOTE.textContent = "Rendering on your device — nothing is uploaded.";
+    setTimeout(function () {
+      try {
+        var blob = synthWavBlob(S.side, S.mode);
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "online-fix-my-speaker-" + S.mode + "-" + S.side + "-30s.wav";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+        if (DL_LABEL) DL_LABEL.textContent = "Download 30s WAV again";
+        if (DL_NOTE) DL_NOTE.textContent = "Saved: " + MODES[S.mode].label + " (" + MODES[S.mode].hz + ", " + S.side + ") — 30s stereo WAV, plays offline.";
+      } catch (e) {
+        if (DL_LABEL) DL_LABEL.textContent = "Download 30s WAV";
+        if (DL_NOTE) DL_NOTE.textContent = "Could not generate the WAV in this browser. Try Chrome, Edge or Safari.";
+      }
+      DL_BTN.disabled = false;
+    }, 40);
   });
 
   START_BTN.addEventListener("click", function () {

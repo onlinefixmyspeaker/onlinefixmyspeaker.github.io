@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "Online Fix My Speaker — Free Speaker Cleaning Tool",
+  "short_name": "Fix My Speaker",
+  "description": "Free browser speaker cleaning tool: water eject, dust cleaner, deep clean, call speaker and speaker test. Works offline after the first visit.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea",
+  "categories": ["utilities", "medical"],
+  "icons": [
+    { "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Water Eject", "short_name": "Water Eject", "url": "/water-eject-sound/", "icons": [{ "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Speaker Test", "short_name": "Speaker Test", "url": "/speaker-test/", "icons": [{ "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Deep Clean", "short_name": "Deep Clean", "url": "/deep-clean/", "icons": [{ "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}

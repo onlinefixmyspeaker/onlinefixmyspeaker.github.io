@@ -6,7 +6,8 @@
 <title>Call Speaker Cleaner – Free Earpiece Sound &amp; Fixes</title>
 <meta name="description" content="Calls sound faint while music is fine? Try a gentle earpiece sweep, check your receiver, and learn when a call speaker cleaner cannot help.">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#0b63f6">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="canonical" href="https://onlinefixmyspeaker.github.io/call-speaker-cleaner/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Online Fix My Speaker">
@@ -22,6 +23,9 @@
 <meta name="twitter:description" content="Calls sound faint while music is fine? Try a gentle earpiece sweep, check your receiver, and learn when a call speaker cleaner cannot help.">
 <meta name="twitter:image" content="https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Fix My Speaker">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="preload" href="/assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css">
@@ -306,6 +310,13 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.8 19a1.4 1.4 0 0 0 1.2 2h16a1.4 1.4 0 0 0 1.2-2L12 3z"/><path d="M12 9v4M12 17h.01"/></svg>
     <span>Speaker <b>face down</b> on a dry cloth · phone media volume ~70–80% · keep away from ears · stop if sound turns harsh.</span>
   </p>
+  <div class="tool-extra">
+    <button type="button" class="dl-btn" id="downloadWav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"></path></svg>
+      <span id="downloadWavLabel">Download 30s WAV</span>
+    </button>
+    <span class="dl-note" id="downloadNote">Generated on your device — play it offline.</span>
+  </div>
   <div class="error-note" id="errorNote" role="alert"></div>
   <div class="result-panel" id="resultPanel" aria-live="polite">
     <p id="resultText">Cycle complete. Test your speaker now, then repeat only if it is still muffled.</p>
