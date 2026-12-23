@@ -74,8 +74,8 @@ No build step is required to host the repo. The HTML is generated from `site-src
 ## Local preview
 
 ```bash
-python -m http.server 8080
-# open http://localhost:8080/
+python -m http.server 8766
+# open http://localhost:8766/
 ```
 
 Use the local server, not `file://`, because pages reference root-relative `/assets/` paths.
