@@ -1,0 +1,59 @@
+name: Content correction
+description: Report an inaccurate, outdated, unsafe or unclear statement in a guide or page.
+title: "[Correction] "
+labels: ["content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for checking our sources. Please quote the exact sentence and, if possible, link to an official manufacturer or primary source that shows the correct information. This issue is public — no personal information.
+  - type: input
+    id: page
+    attributes:
+      label: Page URL
+      placeholder: https://onlinefixmyspeaker.github.io/...
+    validations:
+      required: true
+  - type: input
+    id: section
+    attributes:
+      label: Section heading or heading ID
+      placeholder: e.g. "When not to use sound" or #when-not-to-use
+  - type: textarea
+    id: quote
+    attributes:
+      label: What does the page currently say?
+      placeholder: Quote the exact sentence or short paragraph.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should it say instead, and why?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official or primary source URL
+      placeholder: https://support.apple.com/... or manufacturer documentation
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Typo or clarity improvement
+        - Outdated information
+        - Factual error
+        - Safety concern (could lead to harm or device damage)
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I have not included personal, medical or account information.
+          required: true

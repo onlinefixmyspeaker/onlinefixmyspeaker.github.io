@@ -1,0 +1,43 @@
+name: Feature request or question
+description: Suggest an improvement or ask a question about how to use the tool.
+title: "[Feature/Question] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this?
+      options:
+        - Feature suggestion
+        - New guide or device request
+        - Usage question
+        - Translation / accessibility suggestion
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      placeholder: Describe the real situation or task — not just the feature you think you need.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea or question
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device / browser (optional for features)
+      placeholder: e.g. Samsung Galaxy S24, Android 15, Chrome
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I searched existing issues and did not find the same request.
+        - label: I have not included personal, medical or account information.
+          required: true

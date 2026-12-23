@@ -1,0 +1,75 @@
+name: Bug report
+description: The tool, test, layout or accessibility is not working as expected.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Online Fix My Speaker. This issue is public — do **not** include personal, medical, account or contact information.
+  - type: dropdown
+    id: area
+    attributes:
+      label: What is affected?
+      options:
+        - Cleaning tool (Start / Pause / Stop / timer)
+        - A specific cleaning mode (Water, Dust, Deep, Call Speaker)
+        - Speaker test (tones or voice test)
+        - Sound quality / audio behaviour
+        - Layout or mobile display
+        - Accessibility (keyboard, screen reader, contrast)
+        - A guide or page content
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device type
+      options:
+        - iPhone
+        - Android phone
+        - Tablet / iPad
+        - Laptop / desktop
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device model, OS and browser version
+      placeholder: e.g. iPhone 13, iOS 18.2, Safari; or Pixel 8, Android 15, Chrome 131
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page URL
+      placeholder: https://onlinefixmyspeaker.github.io/...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Press ...
+        3. I expected ... but instead ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Quick checks
+      options:
+        - label: I disconnected Bluetooth and headphones and checked media volume.
+        - label: I tried a second browser or a reload.
+        - label: I have not included any personal or sensitive information in this issue.
+          required: true

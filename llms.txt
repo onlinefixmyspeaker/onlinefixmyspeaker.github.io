@@ -1,12 +1,32 @@
 # Online Fix My Speaker
 
-> Free, browser-based speaker first-aid tool: guided water-eject, dust, deep-clean and call-speaker sound cycles, with a built-in speaker test. Sound is synthesized locally with the Web Audio API — no app, no signup, no microphone access, no audio uploads. Honest limits included.
+> Free, browser-based speaker first-aid tool: guided water-eject, dust, deep-clean and call-speaker sound cycles, with a built-in speaker test. Sound is synthesized locally with the Web Audio API — no app, no signup, no microphone access, no audio uploads. Independent, ad-free and open source.
 
-## Core tool
+## Core tools
 
-- [Online Fix My Speaker](https://onlinefixmyspeaker.github.io/): Free speaker cleaning tool with four modes — Water Eject (pulsed 165 Hz, 60s), Dust Clean (200–1,200 Hz sweep, 45s), Deep Clean (alternating, 90s) and Call Speaker (gentle 300–600 Hz sweep, 45s). Includes Both/Left/Right targeting, volume control, pause/resume, progress timer, result panel and next-mode suggestion.
-- [Speaker test](https://onlinefixmyspeaker.github.io/#speaker-test): Left, both and right test tones plus a system voice test.
-- [FAQ](https://onlinefixmyspeaker.github.io/#faq): Honest answers on effectiveness, mode choice, duration, volume and when to stop.
+- [Online Fix My Speaker](https://onlinefixmyspeaker.github.io/): Main tool with four modes — Water Eject (pulsed 165 Hz, 60s), Dust Clean (200–1,200 Hz sweep, 45s), Deep Clean (alternating, 90s) and Call Speaker (gentle 300–600 Hz sweep, 45s). Includes Both/Left/Right targeting, volume control, pause/resume, progress timer, result panel and next-mode suggestion.
+- [Water Eject Sound](https://onlinefixmyspeaker.github.io/water-eject-sound/): 165 Hz water-eject guide, safety steps, charging-port boundary and FAQs.
+- [Speaker Dust Cleaner](https://onlinefixmyspeaker.github.io/speaker-dust-cleaner/): 200–1,200 Hz dust sweep, dry-brush technique and how to tell dust from water or damage.
+- [Deep Clean Speaker Sound](https://onlinefixmyspeaker.github.io/deep-clean/): 90-second alternating cycle for speakers still muffled after a normal cycle.
+- [Call Speaker Cleaner](https://onlinefixmyspeaker.github.io/call-speaker-cleaner/): Quiet calls with normal music? Receiver checks, stereo earpiece test and limits.
+- [Speaker Test](https://onlinefixmyspeaker.github.io/speaker-test/): Left, both and right test tones plus a system voice test.
+
+## Guides
+
+- [Fix My iPhone Speaker](https://onlinefixmyspeaker.github.io/fix-my-speaker-iphone/): Silent mode, Bluetooth/AirPlay, water and dust steps, Shortcut comparison, service red flags.
+- [Fix My Speaker on Android](https://onlinefixmyspeaker.github.io/fix-my-speaker-android/): Chrome steps, Samsung/Pixel/Realme notes, stereo testing, settings checks.
+- [Does Fix My Speaker Sound Work?](https://onlinefixmyspeaker.github.io/does-fix-my-speaker-work/): Honest evidence review — what is supported, what is uncertain, how to judge one cycle.
+- [How to Get Water Out of a Phone Speaker Safely](https://onlinefixmyspeaker.github.io/how-to-get-water-out-of-phone-speaker/): Surface drying, gravity, one gentle cycle, airflow, and myths to avoid.
+- [Phone Speaker Muffled After Water?](https://onlinefixmyspeaker.github.io/speaker-muffled-after-water/): Six ordered checks and repair red flags.
+- [All speaker guides](https://onlinefixmyspeaker.github.io/guides/): Hub for every guide and tool page.
+
+## Trust & project
+
+- [About](https://onlinefixmyspeaker.github.io/about/): Independent, ad-free, open-source project and editorial principles.
+- [Methodology](https://onlinefixmyspeaker.github.io/methodology/): How frequencies, claims, sources, safety limits and corrections are handled.
+- [Contact & support](https://onlinefixmyspeaker.github.io/contact/): Public GitHub issue tracker for bugs, corrections and features.
+- [Privacy Policy](https://onlinefixmyspeaker.github.io/privacy/): No accounts, analytics, ads, microphones or audio uploads; settings stay in localStorage.
+- [Terms of Use](https://onlinefixmyspeaker.github.io/terms/) · [Disclaimer](https://onlinefixmyspeaker.github.io/disclaimer/)
 
 ## Scope and safety
 
@@ -14,8 +34,4 @@
 - Not fixed by sound: salt/chlorinated/sticky liquids, liquid in the charging port, torn diaphragms, blown drivers, corrosion, microphone/Bluetooth/software faults, or an earpiece on single-speaker phones.
 - Keep the phone speaker facing down over a dry cloth, away from ears and face; use about 70–80% media volume; stop if sound becomes harsh. Do not charge a wet phone.
 
-## Technical notes
-
-- Static HTML/CSS/JS; no build step; zero third-party requests; no analytics at this stage.
-- Web Audio API synthesis on-device; no MP3 downloads; audio-side scheduled stop prevents over-running in background tabs.
-- Canonical URL: https://onlinefixmyspeaker.github.io/ · Content updated 23 December 2026.
+Canonical: https://onlinefixmyspeaker.github.io/ · Content updated 23 December 2026.

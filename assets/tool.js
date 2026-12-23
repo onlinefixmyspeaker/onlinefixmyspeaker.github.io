@@ -1,0 +1,505 @@
+/* Online Fix My Speaker — cleaning tool + speaker test (vanilla JS, Web Audio API, no dependencies). */
+
+(function () {
+  "use strict";
+
+  /* ---------- Config ---------- */
+  var MODES = {
+    water: { label: "Water Eject", hz: "165 Hz", duration: 60, freqLabel: "165 Hz", desc: "Pulsed low tone to help move light water droplets away from the speaker grille." },
+    dust:  { label: "Dust Clean",  hz: "200–1,200 Hz", duration: 45, freqLabel: "Sweep", desc: "A slow rising-and-falling sweep to loosen light dust and lint from the grille." },
+    deep:  { label: "Deep Clean",  hz: "165 Hz + sweep", duration: 90, freqLabel: "165 Hz", desc: "Alternates water-eject pulses and dust sweeps for a speaker that is still muffled." },
+    call:  { label: "Call Speaker", hz: "300–600 Hz", duration: 45, freqLabel: "Sweep", desc: "A gentler mid-range sweep for quiet calls. Works only if your earpiece is also a stereo speaker." }
+  };
+  var NEXT_MODE = { water: "dust", dust: "deep", deep: "water", call: "water" };
+
+  var CARD = document.getElementById("tool");
+  var RING = document.getElementById("ringBar");
+  var CIRC = 2 * Math.PI * 86; /* 540.35 */
+  var TIME_TEXT = document.getElementById("timeText");
+  var STATE_TEXT = document.getElementById("stateText");
+  var FREQ_TEXT = document.getElementById("freqText");
+  var MODE_DESC = document.getElementById("modeDesc");
+  var START_BTN = document.getElementById("startBtn");
+  var START_LABEL = document.getElementById("startLabel");
+  var STOP_BTN = document.getElementById("stopBtn");
+  var VOL = document.getElementById("vol");
+  var VOL_OUT = document.getElementById("volOut");
+  var SIDE_OUT = document.getElementById("sideOut");
+  var ERROR_NOTE = document.getElementById("errorNote");
+  var RESULT_PANEL = document.getElementById("resultPanel");
+  var RESULT_TEXT = document.getElementById("resultText");
+  var NEXT_MODE_BTN = document.getElementById("nextModeBtn");
+  var TEST_STATUS = document.getElementById("testStatus");
+  var VOICE_BTN = document.getElementById("voiceBtn");
+  var modeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-mode-btn]"));
+  var sideBtns = Array.prototype.slice.call(document.querySelectorAll("[data-side-btn]"));
+
+  var S = {
+    mode: (CARD.getAttribute("data-mode") && MODES[CARD.getAttribute("data-mode")]) ? CARD.getAttribute("data-mode") : "water",
+    side: "both",
+    volume: 70,
+    status: "idle", /* idle | running | paused | done */
+    elapsed: 0,
+    startedAt: 0,
+    session: null,
+    tickTimer: null,
+    raf: 0,
+    wakeLock: null,
+    testNodes: null
+  };
+
+  try {
+    var saved = JSON.parse(localStorage.getItem("ofms-prefs") || "{}");
+    if (saved && (saved.side === "both" || saved.side === "left" || saved.side === "right")) S.side = saved.side;
+    if (saved && typeof saved.volume === "number") S.volume = Math.min(100, Math.max(20, saved.volume));
+  } catch (e) {}
+
+  function savePrefs() {
+    try { localStorage.setItem("ofms-prefs", JSON.stringify({ side: S.side, volume: S.volume })); } catch (e) {}
+  }
+
+  function fmt(sec) {
+    sec = Math.max(0, Math.ceil(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ":" + String(s).padStart(2, "0");
+  }
+
+  function setRing(fraction) {
+    fraction = Math.min(1, Math.max(0, fraction));
+    RING.style.strokeDashoffset = String(CIRC * (1 - fraction));
+  }
+
+  function showError(msg) {
+    ERROR_NOTE.textContent = msg;
+    ERROR_NOTE.classList.add("is-on");
+    CARD.classList.add("is-error");
+    CARD.classList.remove("is-running", "is-done");
+  }
+
+  function clearError() {
+    ERROR_NOTE.textContent = "";
+    ERROR_NOTE.classList.remove("is-on");
+    CARD.classList.remove("is-error");
+  }
+
+  function updateModeUI() {
+    var m = MODES[S.mode];
+    MODE_DESC.textContent = m.desc;
+    FREQ_TEXT.textContent = m.freqLabel;
+    modeBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-mode-btn") === S.mode ? "true" : "false"); });
+    CARD.setAttribute("data-mode", S.mode);
+    if (S.status === "idle" || S.status === "done") {
+      TIME_TEXT.textContent = fmt(m.duration);
+      setRing(0);
+    }
+    updateStartButton();
+  }
+
+  function updateSideUI() {
+    sideBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-side-btn") === S.side ? "true" : "false"); });
+    SIDE_OUT.textContent = S.side.charAt(0).toUpperCase() + S.side.slice(1);
+    if (S.session && S.session.panner && S.session.ctx.state === "running") {
+      try { S.session.panner.pan.setTargetAtTime(panFor(S.side), S.session.ctx.currentTime, 0.03); } catch (e) {}
+    }
+  }
+
+  function panFor(side) { return side === "left" ? -1 : side === "right" ? 1 : 0; }
+  function masterFor(vol) { return 0.16 + (vol / 100) * 0.40; } /* 20→0.24, 70→0.44, 100→0.56 */
+
+  function updateVolUI() {
+    VOL.value = String(S.volume);
+    VOL_OUT.textContent = S.volume + "%";
+    if (S.session && S.session.master) {
+      try { S.session.master.gain.setTargetAtTime(masterFor(S.volume), S.session.ctx.currentTime, 0.04); } catch (e) {}
+    }
+  }
+
+  function updateStartButton() {
+    var m = MODES[S.mode];
+    START_BTN.classList.remove("is-pause");
+    if (S.status === "running") {
+      START_BTN.classList.add("is-pause");
+      START_LABEL.textContent = "Pause";
+      START_BTN.setAttribute("aria-label", "Pause " + m.label);
+    } else if (S.status === "paused") {
+      START_LABEL.textContent = "Resume";
+      START_BTN.setAttribute("aria-label", "Resume " + m.label);
+    } else if (S.status === "done") {
+      START_LABEL.textContent = "Run again";
+      START_BTN.setAttribute("aria-label", "Run " + m.label + " again");
+    } else {
+      START_LABEL.textContent = "Start " + m.label;
+      START_BTN.setAttribute("aria-label", "Start " + m.label);
+    }
+    STOP_BTN.disabled = (S.status === "idle" || S.status === "done");
+  }
+
+  function setStatus(status) {
+    S.status = status;
+    CARD.setAttribute("data-status", status);
+    CARD.classList.toggle("is-running", status === "running");
+    CARD.classList.toggle("is-done", status === "done");
+    STATE_TEXT.textContent = status === "idle" ? "Ready" : status === "running" ? "Playing" : status === "paused" ? "Paused" : "Complete";
+    updateStartButton();
+  }
+
+  /* ---------- Audio ---------- */
+  var sharedCtx = null;
+  function getAudioCtor() { return window.AudioContext || window.webkitAudioContext; }
+
+  function getCtx() {
+    var Ctor = getAudioCtor();
+    if (!Ctor) {
+      showError("This browser does not support the Web Audio API. Please open the page in a recent Safari, Chrome, Edge or Firefox.");
+      return null;
+    }
+    if (!sharedCtx || sharedCtx.state === "closed") sharedCtx = new Ctor();
+    return sharedCtx;
+  }
+
+  function toneAt(mode, t) {
+    if (mode === "water") return 165;
+    if (mode === "call") {
+      var pc = (t % 6) / 6, triC = pc < 0.5 ? pc * 2 : 2 - pc * 2;
+      return 300 * Math.pow(2, triC); /* 300 → 600 → 300 */
+    }
+    /* dust sweep 200 → 1200 → 200 over 8s */
+    var p = (t % 8) / 8, tri = p < 0.5 ? p * 2 : 2 - p * 2;
+    return 200 * Math.pow(6, tri);
+  }
+
+  function applyTone(session) {
+    var ctx = session.ctx, mode = S.mode;
+    var now = ctx.currentTime;
+    var t = session.audioElapsed + (now - session.resumedAt);
+    var env, depth, freq;
+    if (mode === "water") { freq = 165; env = 0.20; depth = 0.14; }
+    else if (mode === "dust") { freq = toneAt("dust", t); env = 0.15; depth = 0; }
+    else if (mode === "call") { freq = toneAt("call", t); env = 0.11; depth = 0; }
+    else { /* deep */
+      var ph = t % 20;
+      if (ph < 10) { freq = 165; env = 0.20; depth = 0.14; }
+      else { freq = 200 * Math.pow(6, ((ph - 10) / 8) % 1 < 0.5 ? (((ph - 10) / 8) % 1) * 2 : 2 - (((ph - 10) / 8) % 1) * 2); env = 0.15; depth = 0; }
+    }
+    try {
+      session.osc.frequency.setTargetAtTime(freq, now, 0.035);
+      session.env.gain.setTargetAtTime(env, now, 0.06);
+      session.lfoGain.gain.setTargetAtTime(depth, now, 0.08);
+      session.lfo.frequency.setTargetAtTime(mode === "water" ? 0.85 : 1.35, now, 0.05);
+    } catch (e) {}
+  }
+
+  function createSession() {
+    var ctx = getCtx();
+    if (!ctx) return null;
+    var osc = ctx.createOscillator();
+    var env = ctx.createGain();
+    var lfo = ctx.createOscillator();
+    var lfoGain = ctx.createGain();
+    var master = ctx.createGain();
+    var panner = null;
+    if (typeof ctx.createStereoPanner === "function") {
+      panner = ctx.createStereoPanner();
+      panner.pan.value = panFor(S.side);
+    }
+    osc.type = "sine";
+    osc.frequency.value = S.mode === "water" || S.mode === "deep" ? 165 : toneAt(S.mode, 0);
+    env.gain.value = 0.18;
+    lfo.type = "sine";
+    lfo.frequency.value = 0.85;
+    lfoGain.gain.value = 0;
+    master.gain.value = 0;
+    osc.connect(env);
+    lfo.connect(lfoGain);
+    lfoGain.connect(env.gain);
+    if (panner) { env.connect(panner); panner.connect(master); }
+    else { env.connect(master); }
+    master.connect(ctx.destination);
+    osc.start();
+    lfo.start();
+    return { ctx: ctx, osc: osc, env: env, lfo: lfo, lfoGain: lfoGain, panner: panner, master: master, audioElapsed: 0, resumedAt: ctx.currentTime, ticker: 0 };
+  }
+
+  function stopTone(nodes) {
+    if (!nodes) return;
+    try { clearInterval(nodes.ticker); } catch (e) {}
+    try {
+      var now = nodes.ctx.currentTime;
+      nodes.master.gain.cancelScheduledValues(now);
+      nodes.master.gain.setTargetAtTime(0, now, 0.035);
+    } catch (e) {}
+    var osc = nodes.osc, lfo = nodes.lfo;
+    setTimeout(function () {
+      try { osc.stop(); } catch (e) {}
+      try { lfo.stop(); } catch (e) {}
+      try { osc.disconnect(); lfo.disconnect(); lfoGainDisconnect(nodes); } catch (e) {}
+    }, 180);
+  }
+  function lfoGainDisconnect(nodes) { try { nodes.lfoGain.disconnect(); nodes.env.disconnect(); if (nodes.panner) nodes.panner.disconnect(); nodes.master.disconnect(); } catch (e) {} }
+
+  async function acquireWakeLock() {
+    try { if ("wakeLock" in navigator && navigator.wakeLock && !S.wakeLock) { S.wakeLock = await navigator.wakeLock.request("screen"); S.wakeLock.addEventListener("release", function () { S.wakeLock = null; }); } } catch (e) {}
+  }
+  function releaseWakeLock() { try { if (S.wakeLock) { S.wakeLock.release(); S.wakeLock = null; } } catch (e) {} }
+
+  /* ---------- Run loop ---------- */
+  function scheduleEndCue(sess, lead, now) {
+    /* Audio-side safety stop, so a backgrounded tab cannot play past the timer. */
+    try {
+      now = (typeof now === "number") ? now : sess.ctx.currentTime;
+      var remaining = MODES[S.mode].duration - S.elapsed;
+      var endAt = now + remaining;
+      var val = masterFor(S.volume);
+      if (endAt - 0.14 > now + lead) {
+        sess.master.gain.setValueAtTime(val, now + lead);
+        sess.master.gain.setValueAtTime(val, endAt - 0.12);
+        sess.master.gain.linearRampToValueAtTime(0.0001, endAt);
+      } else {
+        sess.master.gain.linearRampToValueAtTime(0.0001, Math.max(now + 0.06, endAt));
+      }
+    } catch (e) {}
+  }
+
+  function startCycle() {
+    clearError();
+    RESULT_PANEL.classList.remove("is-on");
+    if (!getCtx()) return;
+    if (!S.session) {
+      S.session = createSession();
+      if (!S.session) return;
+    }
+    var sess = S.session;
+    sess.ctx.resume().then(function () {
+      sess.audioElapsed = S.elapsed;
+      sess.resumedAt = sess.ctx.currentTime;
+      applyTone(sess);
+      var now = sess.ctx.currentTime;
+      try {
+        sess.master.gain.cancelScheduledValues(now);
+        sess.master.gain.setValueAtTime(0.0001, now);
+        sess.master.gain.linearRampToValueAtTime(masterFor(S.volume), now + 0.16);
+      } catch (e) {}
+      scheduleEndCue(sess, 0.17, now);
+      clearInterval(sess.ticker);
+      sess.ticker = setInterval(function () { applyTone(sess); }, 60);
+      S.startedAt = performance.now() - S.elapsed * 1000;
+      setStatus("running");
+      acquireWakeLock();
+      loop();
+    }).catch(function () {
+      showError("Audio could not start. Tap Start again, or check that your browser is not blocking sound on this page.");
+    });
+  }
+
+  function elapsedNow() { return Math.min(MODES[S.mode].duration, (performance.now() - S.startedAt) / 1000); }
+
+  function loop() {
+    if (S.status !== "running") return;
+    var d = MODES[S.mode].duration;
+    var e = elapsedNow();
+    S.elapsed = e;
+    var remain = Math.max(0, d - e);
+    TIME_TEXT.textContent = fmt(remain);
+    setRing(e / d);
+    if (S.mode === "deep") {
+      var ph = e % 20;
+      FREQ_TEXT.textContent = ph < 10 ? "165 Hz" : "Sweep";
+    } else if (S.mode === "dust" || S.mode === "call") {
+      FREQ_TEXT.textContent = "Sweep";
+    } else {
+      FREQ_TEXT.textContent = "165 Hz";
+    }
+    if (e >= d - 0.02) { finishCycle(); return; }
+    S.raf = requestAnimationFrame(loop);
+  }
+
+  async function pauseCycle() {
+    if (S.status !== "running") return;
+    S.elapsed = elapsedNow();
+    cancelAnimationFrame(S.raf);
+    releaseWakeLock();
+    setStatus("paused");
+    if (S.session) {
+      try { S.session.audioElapsed = S.elapsed; await S.session.ctx.suspend(); } catch (e) {}
+    }
+    TIME_TEXT.textContent = fmt(MODES[S.mode].duration - S.elapsed);
+  }
+
+  async function resumeCycle() {
+    if (S.status !== "paused" || !S.session) return;
+    try {
+      var sess = S.session;
+      sess.audioElapsed = S.elapsed;
+      await sess.ctx.resume();
+      var now = sess.ctx.currentTime;
+      sess.resumedAt = now;
+      try {
+        sess.master.gain.cancelScheduledValues(now);
+        sess.master.gain.setValueAtTime(0.0001, now);
+        sess.master.gain.linearRampToValueAtTime(masterFor(S.volume), now + 0.1);
+      } catch (e) {}
+      scheduleEndCue(sess, 0.11, now);
+      S.startedAt = performance.now() - S.elapsed * 1000;
+      setStatus("running");
+      acquireWakeLock();
+      loop();
+    } catch (e) {
+      showError("Could not resume audio. Tap Stop, then Start again.");
+    }
+  }
+
+  function stopCycle() {
+    if (S.status === "idle") return;
+    cancelAnimationFrame(S.raf);
+    releaseWakeLock();
+    if (S.session) { stopTone(S.session); S.session = null; }
+    S.elapsed = 0;
+    TIME_TEXT.textContent = fmt(MODES[S.mode].duration);
+    setRing(0);
+    FREQ_TEXT.textContent = MODES[S.mode].freqLabel;
+    clearError();
+    RESULT_PANEL.classList.remove("is-on");
+    setStatus("idle");
+  }
+
+  function finishCycle() {
+    cancelAnimationFrame(S.raf);
+    releaseWakeLock();
+    if (S.session) { stopTone(S.session); S.session = null; }
+    S.elapsed = MODES[S.mode].duration;
+    TIME_TEXT.textContent = "0:00";
+    setRing(1);
+    setStatus("done");
+    RESULT_TEXT.textContent = "Cycle complete. Test your speaker now — repeat only if it is still muffled or quiet.";
+    NEXT_MODE_BTN.textContent = "Try " + MODES[NEXT_MODE[S.mode]].label + " →";
+    RESULT_PANEL.classList.add("is-on");
+    STATE_TEXT.textContent = "Complete";
+  }
+
+  /* ---------- Test tones & voice ---------- */
+  function stopTestTone() {
+    if (!S.testNodes) return;
+    var old = S.testNodes;
+    S.testNodes = null;
+    try { if (old.osc) old.osc.onended = null; } catch (e) {}
+    try { if (old.osc) old.osc.stop(); } catch (e) {}
+    old.nodes.forEach(function (n) { try { n.disconnect && n.disconnect(); } catch (e) {} });
+  }
+
+  function playTestTone(side) {
+    stopTestTone();
+    if (!getCtx()) { TEST_STATUS.textContent = "Your browser does not support Web Audio, so the test tone cannot play."; return; }
+    try {
+      var ctx = sharedCtx;
+      if (ctx.state === "suspended") ctx.resume();
+      var osc = ctx.createOscillator(), gain = ctx.createGain(), panner = typeof ctx.createStereoPanner === "function" ? ctx.createStereoPanner() : null;
+      osc.type = "sine";
+      gain.gain.value = 0.0001;
+      var now = ctx.currentTime, end = now + 1.5;
+      osc.frequency.setValueAtTime(1000, now);
+      osc.frequency.setValueAtTime(1000, now + 0.5);
+      osc.frequency.setValueAtTime(500, now + 0.5);
+      osc.frequency.setValueAtTime(300, now + 1.0);
+      gain.gain.linearRampToValueAtTime(0.16, now + 0.04);
+      gain.gain.setValueAtTime(0.16, end - 0.08);
+      gain.gain.linearRampToValueAtTime(0.0001, end);
+      if (panner) { panner.pan.value = panFor(side); osc.connect(gain); gain.connect(panner); panner.connect(ctx.destination); }
+      else { osc.connect(gain); gain.connect(ctx.destination); }
+      osc.start(now); osc.stop(end + 0.03);
+      var handle = { osc: osc, nodes: [osc, gain, panner].filter(Boolean) };
+      S.testNodes = handle;
+      TEST_STATUS.textContent = "Playing test tone: " + side.charAt(0).toUpperCase() + side.slice(1) + ". Listen for a clear, even sound.";
+      osc.onended = function () {
+        if (S.testNodes !== handle) return;
+        TEST_STATUS.textContent = "Test tone finished. A silent or much quieter side suggests a routing or hardware issue — not dirt alone.";
+        S.testNodes = null;
+      };
+    } catch (e) {
+      TEST_STATUS.textContent = "The test tone could not play in this browser.";
+    }
+  }
+
+  function playVoiceTest() {
+    if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+      TEST_STATUS.textContent = "Voice test is not supported in this browser. Play a familiar song or voice note instead.";
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance("This is a voice test. If this sentence sounds clear and full, your speaker is working.");
+      u.lang = "en-US"; u.rate = 0.95; u.pitch = 1; u.volume = 1;
+      TEST_STATUS.textContent = "Playing voice test… Listen for crisp consonants and no buzz.";
+      u.onend = function () { TEST_STATUS.textContent = "Voice test finished. If speech sounded muffled, run a cleaning mode and test again."; };
+      u.onerror = function () { TEST_STATUS.textContent = "Voice test was blocked by the browser. Try the tone test instead."; };
+      window.speechSynthesis.speak(u);
+    } catch (e) {
+      TEST_STATUS.textContent = "Voice test could not play. Try the tone test instead.";
+    }
+  }
+
+  /* ---------- UI events ---------- */
+  function selectMode(mode, scroll) {
+    if (!MODES[mode] || mode === S.mode) { if (scroll) scrollToTool(); return; }
+    if (S.status !== "idle") stopCycle();
+    S.mode = mode;
+    S.elapsed = 0;
+    RESULT_PANEL.classList.remove("is-on");
+    clearError();
+    setStatus("idle");
+    updateModeUI();
+    savePrefs();
+    if (scroll) scrollToTool();
+  }
+
+  function scrollToTool() {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    try { CARD.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); } catch (e) { CARD.scrollIntoView(); }
+    setTimeout(function () { try { START_BTN.focus({ preventScroll: true }); } catch (e) {} }, reduce ? 0 : 420);
+  }
+
+  modeBtns.forEach(function (b) { b.addEventListener("click", function () { selectMode(b.getAttribute("data-mode-btn"), false); }); });
+  sideBtns.forEach(function (b) { b.addEventListener("click", function () { S.side = b.getAttribute("data-side-btn"); updateSideUI(); savePrefs(); }); });
+  VOL.addEventListener("input", function () { S.volume = Number(VOL.value); updateVolUI(); savePrefs(); });
+
+  START_BTN.addEventListener("click", function () {
+    if (S.status === "running") pauseCycle();
+    else if (S.status === "paused") resumeCycle();
+    else { if (S.status === "done") { S.elapsed = 0; RESULT_PANEL.classList.remove("is-on"); setStatus("idle"); } startCycle(); }
+  });
+  STOP_BTN.addEventListener("click", stopCycle);
+  NEXT_MODE_BTN.addEventListener("click", function () { selectMode(NEXT_MODE[S.mode], false); });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-test]"), function (b) {
+    b.addEventListener("click", function () {
+      if (S.status === "running" || S.status === "paused") stopCycle();
+      var side = b.getAttribute("data-test");
+      playTestTone(side);
+      if (b.classList.contains("mini-btn")) { try { document.getElementById("speaker-test").scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }
+    });
+  });
+  VOICE_BTN.addEventListener("click", function () {
+    if (S.status === "running" || S.status === "paused") stopCycle();
+    playVoiceTest();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-suggest]"), function (b) {
+    b.addEventListener("click", function () { selectMode(b.getAttribute("data-suggest"), true); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-scroll]"), function (b) {
+    b.addEventListener("click", function () { var el = document.getElementById(b.getAttribute("data-scroll")); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); });
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && S.status === "running") { /* tone timer is sample-based; keep running */ }
+  });
+  window.addEventListener("pagehide", function () { stopCycle(); stopTestTone(); try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} });
+
+  /* ---------- Init ---------- */
+  /* The server-rendered HTML already has the right default state for this page. Apply saved side/volume. */
+  RING.style.strokeDasharray = String(CIRC);
+  setRing(0);
+  updateSideUI();
+  updateVolUI();
+  setStatus("idle");
+  updateModeUI();
+})();
