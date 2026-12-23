@@ -26,6 +26,7 @@
   var VOL_OUT = document.getElementById("volOut");
   var SIDE_OUT = document.getElementById("sideOut");
   var SIDE_NOTE = document.getElementById("sideNote");
+  var SIDE_HELP = document.getElementById("sideHelp");
   var ERROR_NOTE = document.getElementById("errorNote");
   var RESULT_PANEL = document.getElementById("resultPanel");
   var RESULT_TEXT = document.getElementById("resultText");
@@ -110,11 +111,17 @@
   }
 
   function updateSideNote() {
-    if (!SIDE_NOTE) return;
-    if (S.side === "both") {
-      SIDE_NOTE.textContent = "Both channels play together — recommended for cleaning.";
-    } else {
-      SIDE_NOTE.textContent = "Sends the " + S.side + " channel only. Works on true stereo outputs; phones that mix stereo to mono may still play both speakers.";
+    if (SIDE_NOTE) {
+      if (S.side === "both") {
+        SIDE_NOTE.textContent = "Both channels play together — recommended for cleaning.";
+      } else {
+        SIDE_NOTE.textContent = "Sends only the " + S.side + " channel. If both speakers still play, open the check below.";
+      }
+    }
+    if (SIDE_HELP) {
+      var show = S.side !== "both";
+      SIDE_HELP.hidden = !show;
+      if (!show) SIDE_HELP.open = false;
     }
   }
 
