@@ -37,6 +37,8 @@ A free, independent, ad-free speaker first-aid tool and guide library: guided wa
 - **Dust Clean** — gentle 200–1,200 Hz sweep, 45 seconds
 - **Deep Clean** — alternating water/dust cycle, 90 seconds
 - **Call Speaker** — gentle 300–600 Hz sweep, 45 seconds
+- **Vibration assist** on supported Android devices (Vibration API): toggle chip, repeating pulse patterns per mode, stops on pause/stop; honest “not supported” state on iPhone/Safari
+- **Fuller, louder output:** harmonic periodic wave + soft-clip WaveShaper limiter, 80% default tool volume, max 1.0, boosted test tones (offline Water Eject RMS 0.052 → 0.448; peak 0.106 → 0.759)
 - Both / Left / Right speaker targeting via explicit **ChannelMerger hard L/R channel routing** (Left sends only the left channel, Right only the right channel), volume slider with conservative ceiling, pause/resume/stop, progress ring, audio-side scheduled stop. The UI notes that phones/OS which mix stereo to mono may still play both physical speakers — no browser tool can override that hardware mixing.
 - Result panel with Test left / Test right / Test both and a suggested next mode
 - Speaker test page and inline test section: 1 kHz → 500 Hz → 300 Hz tones per side + system voice test

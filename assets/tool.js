@@ -40,11 +40,17 @@
   var VOICE_BTN = document.getElementById("voiceBtn");
   var modeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-mode-btn]"));
   var sideBtns = Array.prototype.slice.call(document.querySelectorAll("[data-side-btn]"));
+  var VIBE_BTN = document.getElementById("vibeToggle");
+  var VIBE_LABEL = document.getElementById("vibeLabel");
+  var VIBE_NOTE = document.getElementById("vibeNote");
+
+  var VIBE_SUPPORTED = typeof navigator.vibrate === "function";
+  var VIBE = { enabled: VIBE_SUPPORTED, timer: null };
 
   var S = {
     mode: (CARD.getAttribute("data-mode") && MODES[CARD.getAttribute("data-mode")]) ? CARD.getAttribute("data-mode") : "water",
     side: "both",
-    volume: 70,
+    volume: 80,
     status: "idle", /* idle | running | paused | done */
     elapsed: 0,
     startedAt: 0,
@@ -59,10 +65,50 @@
     var saved = JSON.parse(localStorage.getItem("ofms-prefs") || "{}");
     if (saved && (saved.side === "both" || saved.side === "left" || saved.side === "right")) S.side = saved.side;
     if (saved && typeof saved.volume === "number") S.volume = Math.min(100, Math.max(20, saved.volume));
+    if (saved && typeof saved.vibe === "boolean") VIBE.enabled = VIBE_SUPPORTED && saved.vibe;
   } catch (e) {}
 
   function savePrefs() {
-    try { localStorage.setItem("ofms-prefs", JSON.stringify({ side: S.side, volume: S.volume })); } catch (e) {}
+    try { localStorage.setItem("ofms-prefs", JSON.stringify({ side: S.side, volume: S.volume, vibe: VIBE.enabled })); } catch (e) {}
+  }
+
+  /* ---------- Vibration assist (Android Chrome/Firefox; iPhones do not expose the Vibration API) ---------- */
+  function vibePatternFor(mode) {
+    if (mode === "dust") return [180, 120];
+    if (mode === "call") return [110, 190];
+    if (mode === "deep") return [420, 160, 420, 160];
+    return [320, 160];
+  }
+  function startVibration() {
+    stopVibration();
+    if (!VIBE_SUPPORTED || !VIBE.enabled || S.status !== "running") return;
+    var pat = vibePatternFor(S.mode);
+    var period = pat.reduce(function (a, b) { return a + b; }, 0) + 60;
+    var beat = function () {
+      if (!VIBE_SUPPORTED || !VIBE.enabled || S.status !== "running") return;
+      try { navigator.vibrate(pat); } catch (e) {}
+    };
+    beat();
+    VIBE.timer = setInterval(beat, period);
+  }
+  function stopVibration() {
+    if (VIBE.timer) { clearInterval(VIBE.timer); VIBE.timer = null; }
+    try { if (VIBE_SUPPORTED) navigator.vibrate(0); } catch (e) {}
+  }
+  function updateVibeUI() {
+    if (!VIBE_BTN) return;
+    VIBE_BTN.disabled = !VIBE_SUPPORTED;
+    VIBE_BTN.setAttribute("aria-pressed", VIBE_SUPPORTED && VIBE.enabled ? "true" : "false");
+    VIBE_BTN.classList.toggle("is-on", VIBE_SUPPORTED && VIBE.enabled);
+    if (VIBE_LABEL) {
+      if (!VIBE_SUPPORTED) VIBE_LABEL.textContent = "Vibration not supported on this device";
+      else VIBE_LABEL.textContent = "Vibration assist: " + (VIBE.enabled ? "On" : "Off");
+    }
+    if (VIBE_NOTE) {
+      VIBE_NOTE.textContent = VIBE_SUPPORTED
+        ? "Vibration is available on this device — pulses while a cycle runs."
+        : "iPhone/Safari and some desktop browsers do not allow web vibration; sound still works.";
+    }
   }
 
   function fmt(sec) {
@@ -142,7 +188,7 @@
     }
     updateSideNote();
   }
-  function masterFor(vol) { return 0.16 + (vol / 100) * 0.40; } /* 20→0.24, 70→0.44, 100→0.56 */
+  function masterFor(vol) { return 0.30 + (vol / 100) * 0.70; } /* 20→0.44, 70→0.79, 80→0.86, 100→1.00; soft-clipped by waveshaper */
 
   function updateVolUI() {
     VOL.value = String(S.volume);
@@ -211,13 +257,13 @@
     var now = ctx.currentTime;
     var t = session.audioElapsed + (now - session.resumedAt);
     var env, depth, freq;
-    if (mode === "water") { freq = 165; env = 0.20; depth = 0.14; }
-    else if (mode === "dust") { freq = toneAt("dust", t); env = 0.15; depth = 0; }
-    else if (mode === "call") { freq = toneAt("call", t); env = 0.11; depth = 0; }
+    if (mode === "water") { freq = 165; env = 0.52; depth = 0.30; }
+    else if (mode === "dust") { freq = toneAt("dust", t); env = 0.56; depth = 0; }
+    else if (mode === "call") { freq = toneAt("call", t); env = 0.40; depth = 0; }
     else { /* deep */
       var ph = t % 20;
-      if (ph < 10) { freq = 165; env = 0.20; depth = 0.14; }
-      else { freq = 200 * Math.pow(6, ((ph - 10) / 8) % 1 < 0.5 ? (((ph - 10) / 8) % 1) * 2 : 2 - (((ph - 10) / 8) % 1) * 2); env = 0.15; depth = 0; }
+      if (ph < 10) { freq = 165; env = 0.54; depth = 0.30; }
+      else { freq = 200 * Math.pow(6, ((ph - 10) / 8) % 1 < 0.5 ? (((ph - 10) / 8) % 1) * 2 : 2 - (((ph - 10) / 8) % 1) * 2); env = 0.56; depth = 0; }
     }
     try {
       session.osc.frequency.setTargetAtTime(freq, now, 0.035);
@@ -238,12 +284,28 @@
     var leftGain = ctx.createGain();
     var rightGain = ctx.createGain();
     var merger = ctx.createChannelMerger(2);
+    var shaper = null;
     var cg = channelGainsFor(S.side);
     leftGain.gain.value = cg[0];
     rightGain.gain.value = cg[1];
     osc.type = "sine";
+    try {
+      /* Harmonic-rich periodic wave: the 165 Hz fundamental plus upper harmonics so small phone speakers sound full and loud. */
+      var real = new Float32Array([0, 0, 0, 0, 0, 0, 0]);
+      var imag = new Float32Array([0, 1, 0.32, 0.18, 0.09, 0.05, 0.03]);
+      var wave = ctx.createPeriodicWave(real, imag, { disableNormalization: false });
+      osc.setPeriodicWave(wave);
+    } catch (e) { osc.type = "sine"; }
+    try {
+      /* Soft-clip limiter: raises perceived loudness while keeping peaks below full scale. */
+      shaper = ctx.createWaveShaper();
+      var n = 1024, curve = new Float32Array(n), k = 2.2, norm = Math.tanh(k);
+      for (var i = 0; i < n; i++) { var x = (i / (n - 1)) * 2 - 1; curve[i] = Math.tanh(k * x) / norm; }
+      shaper.curve = curve;
+      shaper.oversample = "2x";
+    } catch (e) { shaper = null; }
     osc.frequency.value = S.mode === "water" || S.mode === "deep" ? 165 : toneAt(S.mode, 0);
-    env.gain.value = 0.18;
+    env.gain.value = 0.5;
     lfo.type = "sine";
     lfo.frequency.value = 0.85;
     lfoGain.gain.value = 0;
@@ -255,11 +317,11 @@
     env.connect(rightGain);
     leftGain.connect(merger, 0, 0);
     rightGain.connect(merger, 0, 1);
-    merger.connect(master);
+    if (shaper) { merger.connect(shaper); shaper.connect(master); } else { merger.connect(master); }
     master.connect(ctx.destination);
     osc.start();
     lfo.start();
-    return { ctx: ctx, osc: osc, env: env, lfo: lfo, lfoGain: lfoGain, leftGain: leftGain, rightGain: rightGain, merger: merger, master: master, audioElapsed: 0, resumedAt: ctx.currentTime, ticker: 0 };
+    return { ctx: ctx, osc: osc, env: env, lfo: lfo, lfoGain: lfoGain, leftGain: leftGain, rightGain: rightGain, merger: merger, shaper: shaper, master: master, audioElapsed: 0, resumedAt: ctx.currentTime, ticker: 0 };
   }
 
   function stopTone(nodes) {
@@ -279,7 +341,7 @@
   }
   function lfoGainDisconnect(nodes) {
     try { nodes.lfoGain.disconnect(); nodes.env.disconnect(); } catch (e) {}
-    try { if (nodes.leftGain) nodes.leftGain.disconnect(); if (nodes.rightGain) nodes.rightGain.disconnect(); if (nodes.merger) nodes.merger.disconnect(); } catch (e) {}
+    try { if (nodes.leftGain) nodes.leftGain.disconnect(); if (nodes.rightGain) nodes.rightGain.disconnect(); if (nodes.merger) nodes.merger.disconnect(); if (nodes.shaper) nodes.shaper.disconnect(); } catch (e) {}
     try { nodes.master.disconnect(); } catch (e) {}
   }
 
@@ -330,6 +392,7 @@
       sess.ticker = setInterval(function () { applyTone(sess); }, 60);
       S.startedAt = performance.now() - S.elapsed * 1000;
       setStatus("running");
+      startVibration();
       acquireWakeLock();
       loop();
     }).catch(function () {
@@ -364,6 +427,7 @@
     S.elapsed = elapsedNow();
     cancelAnimationFrame(S.raf);
     releaseWakeLock();
+    stopVibration();
     setStatus("paused");
     if (S.session) {
       try { S.session.audioElapsed = S.elapsed; await S.session.ctx.suspend(); } catch (e) {}
@@ -387,6 +451,7 @@
       scheduleEndCue(sess, 0.11, now);
       S.startedAt = performance.now() - S.elapsed * 1000;
       setStatus("running");
+      startVibration();
       acquireWakeLock();
       loop();
     } catch (e) {
@@ -398,6 +463,7 @@
     if (S.status === "idle") return;
     cancelAnimationFrame(S.raf);
     releaseWakeLock();
+    stopVibration();
     if (S.session) { stopTone(S.session); S.session = null; }
     S.elapsed = 0;
     TIME_TEXT.textContent = fmt(MODES[S.mode].duration);
@@ -411,6 +477,7 @@
   function finishCycle() {
     cancelAnimationFrame(S.raf);
     releaseWakeLock();
+    stopVibration();
     if (S.session) { stopTone(S.session); S.session = null; }
     S.elapsed = MODES[S.mode].duration;
     TIME_TEXT.textContent = "0:00";
@@ -448,8 +515,8 @@
       osc.frequency.setValueAtTime(1000, now);
       osc.frequency.setValueAtTime(500, now + 0.5);
       osc.frequency.setValueAtTime(300, now + 1.0);
-      gain.gain.linearRampToValueAtTime(0.16, now + 0.04);
-      gain.gain.setValueAtTime(0.16, end - 0.08);
+      gain.gain.linearRampToValueAtTime(0.55, now + 0.04);
+      gain.gain.setValueAtTime(0.55, end - 0.08);
       gain.gain.linearRampToValueAtTime(0.0001, end);
       osc.connect(gain);
       gain.connect(leftGain); gain.connect(rightGain);
@@ -511,6 +578,18 @@
   modeBtns.forEach(function (b) { b.addEventListener("click", function () { selectMode(b.getAttribute("data-mode-btn"), false); }); });
   sideBtns.forEach(function (b) { b.addEventListener("click", function () { S.side = b.getAttribute("data-side-btn"); updateSideUI(); savePrefs(); }); });
   VOL.addEventListener("input", function () { S.volume = Number(VOL.value); updateVolUI(); savePrefs(); });
+  if (VIBE_BTN) VIBE_BTN.addEventListener("click", function () {
+    if (!VIBE_SUPPORTED) return;
+    VIBE.enabled = !VIBE.enabled;
+    updateVibeUI();
+    savePrefs();
+    if (VIBE.enabled) {
+      try { navigator.vibrate(140); } catch (e) {}
+      if (S.status === "running") startVibration();
+    } else {
+      stopVibration();
+    }
+  });
 
   START_BTN.addEventListener("click", function () {
     if (S.status === "running") pauseCycle();
@@ -569,6 +648,7 @@
   setRing(0);
   updateSideUI();
   updateVolUI();
+  updateVibeUI();
   setStatus("idle");
   updateModeUI();
 })();

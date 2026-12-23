@@ -144,6 +144,13 @@ p{margin:0 0 14px}
 .mode-desc{margin:0 0 12px;font-size:.93rem;line-height:1.55;color:var(--ink-2);min-height:4.5em}
 .tool-facts{display:flex;flex-wrap:wrap;gap:6px}
 .tool-facts span{font-size:.67rem;font-weight:550;color:#55534d;background:var(--paper);border:1px solid var(--line-2);border-radius:6px;padding:4px 7px;white-space:nowrap}
+.vibe-chip{appearance:none;display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:7px 11px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:.72rem;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.vibe-chip svg{width:15px;height:15px;flex:none;color:var(--accent-d)}
+.vibe-chip.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.vibe-chip.is-on svg{color:#fff}
+.vibe-chip:hover:not(:disabled){border-color:var(--ink)}
+.vibe-chip:disabled{opacity:.58;cursor:not-allowed;background:var(--paper)}
+.vibe-note{font-size:.68rem;line-height:1.45;color:var(--muted);margin:6px 0 0}
 .ring-wrap{grid-area:ring;position:relative;width:100%;max-width:208px;aspect-ratio:1;margin:0 auto}
 .ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
 .ring-track{fill:none;stroke:#e9e5db;stroke-width:8}
@@ -421,6 +428,8 @@ footer.site-foot a:hover{color:#fff;text-decoration:underline}
   .tool-copy{text-align:center}
   .mode-desc{min-height:0;margin-bottom:10px;font-size:.88rem}
   .tool-facts{justify-content:center}
+  .vibe-chip{margin-top:8px;padding:6px 9px;font-size:.69rem}
+  .vibe-note{display:none}
   .console-side{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
   .test-card{grid-template-columns:1fr;gap:16px}
 }

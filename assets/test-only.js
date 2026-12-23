@@ -44,8 +44,8 @@
       osc.frequency.setValueAtTime(1000, now);
       osc.frequency.setValueAtTime(500, now + 0.5);
       osc.frequency.setValueAtTime(300, now + 1.0);
-      gain.gain.linearRampToValueAtTime(0.16, now + 0.04);
-      gain.gain.setValueAtTime(0.16, end - 0.08);
+      gain.gain.linearRampToValueAtTime(0.55, now + 0.04);
+      gain.gain.setValueAtTime(0.55, end - 0.08);
       gain.gain.linearRampToValueAtTime(0.0001, end);
       osc.connect(gain);
       gain.connect(leftGain); gain.connect(rightGain);
