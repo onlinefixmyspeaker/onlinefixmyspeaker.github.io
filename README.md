@@ -6,6 +6,8 @@
 
 A free, independent, ad-free speaker first-aid tool and guide library: guided water-eject, dust, deep-clean and call-speaker sound cycles, a built-in speaker test, and honest limits. Sound is synthesized locally in your browser with the Web Audio API — no app, no signup, no microphone access, no audio uploads, no analytics, no ads.
 
+**Interface:** modern dark SaaS design with a self-hosted Inter variable font. Every tool page opens with the **tool centered first**, followed below by the **H1, subtitle and trust/data pills**, then the guide content. Shared design language across all 18 pages: glass cards, gradient accents, sticky desktop TOC / collapsed mobile TOC, responsive down to 320px.
+
 ## What is on the site (18 pages)
 
 **Tool pages (tool embedded and preset to the right mode)**
@@ -57,7 +59,8 @@ speaker-muffled-after-water/
 does-fix-my-speaker-work/
 guides/  about/  methodology/  contact/  privacy/  terms/  disclaimer/
 404.html
-assets/styles.css          Shared styles (system fonts, no external assets)
+assets/styles.css          Shared dark SaaS theme
+assets/fonts/inter-latin-var.woff2  Self-hosted Inter variable font (no external requests)
 assets/tool.js             Cleaning tool + inline test logic (Web Audio API)
 assets/test-only.js        Speaker-test-only page logic
 assets/ui.js               Opens TOC on desktop / keeps it collapsed on mobile

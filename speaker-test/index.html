@@ -22,6 +22,7 @@
 <meta name="twitter:description" content="Run a free left/right speaker test in your browser, check stereo balance and hear a voice sample. No app, no upload, works on phone and laptop.">
 <meta name="twitter:image" content="https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css">
 <script type="application/ld+json">
 {
@@ -182,18 +183,15 @@
   </div>
 </header>
 <main id="main">
-<section class="hero" aria-labelledby="h1">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span> <a href="/guides/">Guides</a><span aria-hidden="true">/</span> <span aria-current="page">Speaker Test: Check Left, Right and Stereo Sound Online</span></nav>
-      <h1 id="h1">Speaker Test: Check Left, Right and Stereo Sound Online</h1>
-      <p class="lede">Play a short tone through one speaker at a time, then run a voice test. Works on phones, tablets and laptops — no app, no microphone, nothing uploaded.</p>
-      <ul class="hero-points"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Left, Both and Right test tones</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Voice test using your device’s system speech</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Use it before and after any cleaning cycle</span></li></ul>
-      <div class="meta-row"><span>Updated 23 December 2026</span><span>Free · No app</span><span>No microphone</span></div>
-    </div>
-    <div>
-      <div class="test-panel" id="speaker-test" aria-label="Speaker test controls">
-        <div class="tool-top"><strong>Speaker test</strong><span class="privacy-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>Runs locally</span></div>
+<section class="hero tool-hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-crumbs"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span> <a href="/guides/">Guides</a><span aria-hidden="true">/</span> <span aria-current="page">Speaker Test: Check Left, Right and Stereo Sound Online</span></nav></div>
+    <div class="hero-tool-wrap hero-test-wrap">
+      <div class="test-panel test-hero-panel" id="speaker-test" aria-label="Speaker test controls">
+        <div class="tool-top">
+          <div class="tool-heading"><span class="tool-live" aria-hidden="true"></span><strong>Speaker Test Console</strong></div>
+          <span class="privacy-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>Runs locally</span>
+        </div>
         <div class="test-controls">
   <div class="field-label"><span>Play test tone</span><output>1.5 sec</output></div>
   <div class="test-btns">
@@ -208,6 +206,12 @@
       <ul class="under-tool">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No account</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No mic access</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No upload</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free</li>
       </ul>
+    </div>
+    <div class="hero-copy center">
+      <h1 id="h1">Speaker Test: Check Left, Right and Stereo Sound Online</h1>
+      <p class="lede">Play a short tone through one speaker at a time, then run a voice test. Works on phones, tablets and laptops — no app, no microphone, nothing uploaded.</p>
+      <div class="hero-trust"><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Left, Both and Right test tones</span><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Voice test using your device’s system speech</span><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Use it before and after any cleaning cycle</span></div>
+      <p class="hero-updated">Updated 23 December 2026 · Free · No app · No microphone</p>
     </div>
   </div>
 </section><section class="article-section"><div class="wrap"><div class="article-layout">

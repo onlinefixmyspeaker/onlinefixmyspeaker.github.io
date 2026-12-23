@@ -22,6 +22,7 @@
 <meta name="twitter:description" content="Clear light water or dust from an Android phone speaker with guided sound cycles, then test both channels. Works in Chrome; no app required.">
 <meta name="twitter:image" content="https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css">
 <script type="application/ld+json">
 {
@@ -209,19 +210,13 @@
   </div>
 </header>
 <main id="main">
-<section class="hero" aria-labelledby="h1">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span> <a href="/guides/">Guides</a><span aria-hidden="true">/</span> <span aria-current="page">Fix My Speaker on Android: Water, Dust and Quiet Sound</span></nav>
-      <h1 id="h1">Fix My Speaker on Android: Water, Dust and Quiet Sound</h1>
-      <p class="lede">Android phones vary widely in speaker layout and sound settings. Start with the settings checks that explain most “broken speaker” complaints, then use a guided cycle only if the symptom fits.</p>
-      <ul class="hero-points"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Works in Chrome on Samsung, Pixel, Realme and other Androids</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Water, dust, deep-clean and call-speaker modes</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Left/right test for phones with stereo speakers</span></li></ul>
-      <div class="meta-row"><span>Updated 23 December 2026</span><span>Free · No signup</span><span>Runs on your device</span></div>
-    </div>
-    <div><div class="tool-card" id="tool" data-mode="water" data-status="idle">
+<section class="hero tool-hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-crumbs"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span> <a href="/guides/">Guides</a><span aria-hidden="true">/</span> <span aria-current="page">Fix My Speaker on Android: Water, Dust and Quiet Sound</span></nav></div>
+    <div class="hero-tool-wrap"><div class="tool-card" id="tool" data-mode="water" data-status="idle">
   <div class="tool-top">
-    <strong>Speaker cleaning tool</strong>
-    <span class="privacy-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>Runs locally</span>
+    <div class="tool-heading"><span class="tool-live" aria-hidden="true"></span><strong>Speaker Cleaning Console</strong></div>
+    <span class="privacy-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>Runs locally<span class="pill-extra"> · No uploads</span></span>
   </div>
   <div class="modes" role="group" aria-label="Cleaning mode">
     <button class="mode" type="button" data-mode-btn="water" aria-pressed="true">
@@ -238,9 +233,19 @@
               <b>Call Speaker</b><small>Gentle · 45s</small>
             </button>
   </div>
-  <div class="console">
+  <div class="tool-main">
+    <div class="tool-copy">
+      <span class="tool-label">Selected mode</span>
+      <p class="mode-desc" id="modeDesc">Pulsed low tone to help move light water droplets away from the speaker grille.</p>
+      <div class="tool-facts"><span>Face-down</span><span>70–80% volume</span><span>Stop if harsh</span></div>
+    </div>
     <div class="ring-wrap" aria-hidden="true">
       <svg viewBox="0 0 200 200">
+        <defs>
+          <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#60a5fa"></stop><stop offset="0.55" stop-color="#8b5cf6"></stop><stop offset="1" stop-color="#22d3ee"></stop>
+          </linearGradient>
+        </defs>
         <circle class="ring-track" cx="100" cy="100" r="86"></circle>
         <circle class="ring-bar" id="ringBar" cx="100" cy="100" r="86"></circle>
       </svg>
@@ -251,8 +256,7 @@
       </div>
     </div>
     <div class="console-side">
-      <p class="mode-desc" id="modeDesc">Pulsed low tone to help move light water droplets away from the speaker grille.</p>
-      <div>
+      <div class="control-block">
         <div class="field-label"><span>Speaker side</span><output id="sideOut">Both</output></div>
         <div class="seg" role="group" aria-label="Speaker side">
           <button type="button" data-side-btn="both" aria-pressed="true">Both</button>
@@ -260,7 +264,7 @@
           <button type="button" data-side-btn="right" aria-pressed="false">Right</button>
         </div>
       </div>
-      <div>
+      <div class="control-block">
         <div class="field-label"><label for="vol">Tool volume</label><output id="volOut" for="vol">70%</output></div>
         <div class="vol-row"><input id="vol" type="range" min="20" max="100" step="5" value="70" aria-describedby="volHint"></div>
       </div>
@@ -268,11 +272,11 @@
   </div>
   <div class="actions">
     <button class="btn btn-primary" id="startBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12 8 5.2z"/></svg><span id="startLabel">Start Water Eject</span></button>
-    <button class="btn btn-ghost" id="stopBtn" type="button" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stop</button>
+    <button class="btn btn-ghost tool-stop" id="stopBtn" type="button" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stop</button>
   </div>
   <p class="safety" id="volHint">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.8 19a1.4 1.4 0 0 0 1.2 2h16a1.4 1.4 0 0 0 1.2-2L12 3z"/><path d="M12 9v4M12 17h.01"/></svg>
-    <span>Turn the phone speaker <b>face down</b> over a dry cloth. Use about 70–80% phone media volume, keep the phone away from your ears, and stop if sound turns harsh.</span>
+    <span>Speaker <b>face down</b> on a dry cloth · phone media volume ~70–80% · keep away from ears · stop if sound turns harsh.</span>
   </p>
   <div class="error-note" id="errorNote" role="alert"></div>
   <div class="result-panel" id="resultPanel" aria-live="polite">
@@ -288,6 +292,12 @@
 <ul class="under-tool">
   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No account</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No mic access</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No audio download</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free</li>
 </ul></div>
+    <div class="hero-copy center">
+      <h1 id="h1">Fix My Speaker on Android: Water, Dust and Quiet Sound</h1>
+      <p class="lede">Android phones vary widely in speaker layout and sound settings. Start with the settings checks that explain most “broken speaker” complaints, then use a guided cycle only if the symptom fits.</p>
+      <div class="hero-trust"><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Works in Chrome on Samsung, Pixel, Realme and other Androids</span><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Water, dust, deep-clean and call-speaker modes</span><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Left/right test for phones with stereo speakers</span></div>
+      <p class="hero-updated">Updated 23 December 2026 · Free · No signup · Runs on your device</p>
+    </div>
   </div>
 </section><section class="tool-content"><div class="wrap"><div class="article-body tool-body"><p class="lead-in">Android phones vary more than iPhones: single bottom speakers, hybrid stereo speakers, per-app volume, Dolby/Atmos toggles, game modes and Bluetooth codecs all change what you hear. Before you decide the speaker is broken, rule out the routing and settings issues that explain most complaints. Then use a guided cycle only if the symptom actually fits.</p>
 <h2 id="settings-first">Check these Android settings first</h2>
