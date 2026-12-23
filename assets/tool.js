@@ -41,10 +41,15 @@
   var modeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-mode-btn]"));
   var sideBtns = Array.prototype.slice.call(document.querySelectorAll("[data-side-btn]"));
   var VIBE_BTN = document.getElementById("vibeToggle");
+  var VIBE_TEST = document.getElementById("vibeTest");
   var VIBE_LABEL = document.getElementById("vibeLabel");
   var VIBE_NOTE = document.getElementById("vibeNote");
 
-  var VIBE_SUPPORTED = typeof navigator.vibrate === "function";
+  /* Desktop Chrome exposes navigator.vibrate but has no vibration motor; gate to mobile (Android) devices. */
+  var VIBE_UA = navigator.userAgent || "";
+  var VIBE_IS_IOS = /iPhone|iPad|iPod/i.test(VIBE_UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var VIBE_IS_MOBILE = /Android|Mobile|Tablet/i.test(VIBE_UA) || !!(navigator.userAgentData && navigator.userAgentData.mobile);
+  var VIBE_SUPPORTED = typeof navigator.vibrate === "function" && VIBE_IS_MOBILE && !VIBE_IS_IOS;
   var VIBE = { enabled: VIBE_SUPPORTED, timer: null };
 
   var S = {
@@ -72,12 +77,34 @@
     try { localStorage.setItem("ofms-prefs", JSON.stringify({ side: S.side, volume: S.volume, vibe: VIBE.enabled })); } catch (e) {}
   }
 
-  /* ---------- Vibration assist (Android Chrome/Firefox; iPhones do not expose the Vibration API) ---------- */
+  /* ---------- Vibration assist (Android phones with Chrome/Firefox; iPhones and computers have no web vibration) ---------- */
+  function setVibeNote(text, feedback) {
+    if (!VIBE_NOTE) return;
+    VIBE_NOTE.textContent = text;
+    VIBE_NOTE.classList.toggle("is-feedback", !!feedback);
+  }
   function vibePatternFor(mode) {
     if (mode === "dust") return [180, 120];
     if (mode === "call") return [110, 190];
     if (mode === "deep") return [420, 160, 420, 160];
     return [320, 160];
+  }
+  function sendVibeTest(pattern) {
+    if (!VIBE_SUPPORTED) return false;
+    try {
+      var ok = navigator.vibrate(pattern);
+      if (ok === false) {
+        stopVibration();
+        VIBE_SUPPORTED = false;
+        VIBE.enabled = false;
+        updateVibeUI();
+        setVibeNote("This browser refused vibration. Check site permissions or battery saver, then reload.", true);
+        return false;
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
   function startVibration() {
     stopVibration();
@@ -100,15 +127,17 @@
     VIBE_BTN.disabled = !VIBE_SUPPORTED;
     VIBE_BTN.setAttribute("aria-pressed", VIBE_SUPPORTED && VIBE.enabled ? "true" : "false");
     VIBE_BTN.classList.toggle("is-on", VIBE_SUPPORTED && VIBE.enabled);
+    if (VIBE_TEST) VIBE_TEST.hidden = !VIBE_SUPPORTED;
     if (VIBE_LABEL) {
-      if (!VIBE_SUPPORTED) VIBE_LABEL.textContent = "Vibration not supported on this device";
+      if (!VIBE_SUPPORTED) VIBE_LABEL.textContent = "Vibration unavailable on this device";
       else VIBE_LABEL.textContent = "Vibration assist: " + (VIBE.enabled ? "On" : "Off");
     }
-    if (VIBE_NOTE) {
-      VIBE_NOTE.textContent = VIBE_SUPPORTED
-        ? "Vibration is available on this device — pulses while a cycle runs."
-        : "iPhone/Safari and some desktop browsers do not allow web vibration; sound still works.";
-    }
+    setVibeNote(
+      VIBE_SUPPORTED
+        ? "Pulses while a cycle runs. Tap “Test buzz” to feel it."
+        : "Web vibration needs an Android phone (Chrome/Firefox). iPhone, Safari and computers have no vibration motor for websites — sound still works.",
+      false
+    );
   }
 
   function fmt(sec) {
@@ -580,14 +609,25 @@
   VOL.addEventListener("input", function () { S.volume = Number(VOL.value); updateVolUI(); savePrefs(); });
   if (VIBE_BTN) VIBE_BTN.addEventListener("click", function () {
     if (!VIBE_SUPPORTED) return;
-    VIBE.enabled = !VIBE.enabled;
+    if (VIBE.enabled) {
+      VIBE.enabled = false;
+      stopVibration();
+      updateVibeUI();
+      savePrefs();
+      return;
+    }
+    VIBE.enabled = true;
     updateVibeUI();
     savePrefs();
-    if (VIBE.enabled) {
-      try { navigator.vibrate(140); } catch (e) {}
+    if (sendVibeTest([300, 130, 300])) {
+      setVibeNote("Test buzz sent — 2 pulses. If you felt nothing, check Android vibration / battery saver settings.", true);
       if (S.status === "running") startVibration();
-    } else {
-      stopVibration();
+    }
+  });
+  if (VIBE_TEST) VIBE_TEST.addEventListener("click", function () {
+    if (!VIBE_SUPPORTED) return;
+    if (sendVibeTest([280, 120, 280, 120, 480])) {
+      setVibeNote("Test buzz sent — 3 pulses. If you felt nothing, check Android vibration settings, silent mode or battery saver.", true);
     }
   });
 

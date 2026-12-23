@@ -239,10 +239,13 @@
       <span class="tool-label">Selected mode</span>
       <p class="mode-desc" id="modeDesc">A gentler mid-range sweep for quiet calls. Works only if your earpiece is also a stereo speaker.</p>
       <div class="tool-facts"><span>Face-down</span><span>70–80% volume</span><span>Stop if harsh</span></div>
-      <button type="button" class="vibe-chip" id="vibeToggle" aria-pressed="false" disabled>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"></rect><path d="M4 9v6M2 11v2M20 9v6M22 11v2"></path></svg>
-        <span id="vibeLabel">Vibration assist</span>
-      </button>
+      <div class="vibe-row">
+        <button type="button" class="vibe-chip" id="vibeToggle" aria-pressed="false" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"></rect><path d="M4 9v6M2 11v2M20 9v6M22 11v2"></path></svg>
+          <span id="vibeLabel">Vibration assist</span>
+        </button>
+        <button type="button" class="vibe-test" id="vibeTest" hidden>Test buzz</button>
+      </div>
       <p class="vibe-note" id="vibeNote"></p>
     </div>
     <div class="ring-wrap" aria-hidden="true">
