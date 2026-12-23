@@ -25,6 +25,7 @@
   var VOL = document.getElementById("vol");
   var VOL_OUT = document.getElementById("volOut");
   var SIDE_OUT = document.getElementById("sideOut");
+  var SIDE_NOTE = document.getElementById("sideNote");
   var ERROR_NOTE = document.getElementById("errorNote");
   var RESULT_PANEL = document.getElementById("resultPanel");
   var RESULT_TEXT = document.getElementById("resultText");
@@ -95,15 +96,36 @@
     updateStartButton();
   }
 
-  function updateSideUI() {
-    sideBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-side-btn") === S.side ? "true" : "false"); });
-    SIDE_OUT.textContent = S.side.charAt(0).toUpperCase() + S.side.slice(1);
-    if (S.session && S.session.panner && S.session.ctx.state === "running") {
-      try { S.session.panner.pan.setTargetAtTime(panFor(S.side), S.session.ctx.currentTime, 0.03); } catch (e) {}
+  function channelGainsFor(side) {
+    /* Hard channel split for Left/Right; both channels at a slightly reduced equal level for Both. */
+    if (side === "left") return [1, 0];
+    if (side === "right") return [0, 1];
+    return [0.72, 0.72];
+  }
+
+  function applyChannelSide(leftGain, rightGain, side, ctx) {
+    var g = channelGainsFor(side);
+    try { leftGain.gain.setTargetAtTime(g[0], ctx.currentTime, 0.02); } catch (e) {}
+    try { rightGain.gain.setTargetAtTime(g[1], ctx.currentTime, 0.02); } catch (e) {}
+  }
+
+  function updateSideNote() {
+    if (!SIDE_NOTE) return;
+    if (S.side === "both") {
+      SIDE_NOTE.textContent = "Both channels play together — recommended for cleaning.";
+    } else {
+      SIDE_NOTE.textContent = "Sends the " + S.side + " channel only. Works on true stereo outputs; phones that mix stereo to mono may still play both speakers.";
     }
   }
 
-  function panFor(side) { return side === "left" ? -1 : side === "right" ? 1 : 0; }
+  function updateSideUI() {
+    sideBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-side-btn") === S.side ? "true" : "false"); });
+    SIDE_OUT.textContent = S.side.charAt(0).toUpperCase() + S.side.slice(1);
+    if (S.session && S.session.leftGain && S.session.rightGain) {
+      applyChannelSide(S.session.leftGain, S.session.rightGain, S.side, S.session.ctx);
+    }
+    updateSideNote();
+  }
   function masterFor(vol) { return 0.16 + (vol / 100) * 0.40; } /* 20→0.24, 70→0.44, 100→0.56 */
 
   function updateVolUI() {
@@ -197,11 +219,12 @@
     var lfo = ctx.createOscillator();
     var lfoGain = ctx.createGain();
     var master = ctx.createGain();
-    var panner = null;
-    if (typeof ctx.createStereoPanner === "function") {
-      panner = ctx.createStereoPanner();
-      panner.pan.value = panFor(S.side);
-    }
+    var leftGain = ctx.createGain();
+    var rightGain = ctx.createGain();
+    var merger = ctx.createChannelMerger(2);
+    var cg = channelGainsFor(S.side);
+    leftGain.gain.value = cg[0];
+    rightGain.gain.value = cg[1];
     osc.type = "sine";
     osc.frequency.value = S.mode === "water" || S.mode === "deep" ? 165 : toneAt(S.mode, 0);
     env.gain.value = 0.18;
@@ -212,12 +235,15 @@
     osc.connect(env);
     lfo.connect(lfoGain);
     lfoGain.connect(env.gain);
-    if (panner) { env.connect(panner); panner.connect(master); }
-    else { env.connect(master); }
+    env.connect(leftGain);
+    env.connect(rightGain);
+    leftGain.connect(merger, 0, 0);
+    rightGain.connect(merger, 0, 1);
+    merger.connect(master);
     master.connect(ctx.destination);
     osc.start();
     lfo.start();
-    return { ctx: ctx, osc: osc, env: env, lfo: lfo, lfoGain: lfoGain, panner: panner, master: master, audioElapsed: 0, resumedAt: ctx.currentTime, ticker: 0 };
+    return { ctx: ctx, osc: osc, env: env, lfo: lfo, lfoGain: lfoGain, leftGain: leftGain, rightGain: rightGain, merger: merger, master: master, audioElapsed: 0, resumedAt: ctx.currentTime, ticker: 0 };
   }
 
   function stopTone(nodes) {
@@ -235,7 +261,11 @@
       try { osc.disconnect(); lfo.disconnect(); lfoGainDisconnect(nodes); } catch (e) {}
     }, 180);
   }
-  function lfoGainDisconnect(nodes) { try { nodes.lfoGain.disconnect(); nodes.env.disconnect(); if (nodes.panner) nodes.panner.disconnect(); nodes.master.disconnect(); } catch (e) {} }
+  function lfoGainDisconnect(nodes) {
+    try { nodes.lfoGain.disconnect(); nodes.env.disconnect(); } catch (e) {}
+    try { if (nodes.leftGain) nodes.leftGain.disconnect(); if (nodes.rightGain) nodes.rightGain.disconnect(); if (nodes.merger) nodes.merger.disconnect(); } catch (e) {}
+    try { nodes.master.disconnect(); } catch (e) {}
+  }
 
   async function acquireWakeLock() {
     try { if ("wakeLock" in navigator && navigator.wakeLock && !S.wakeLock) { S.wakeLock = await navigator.wakeLock.request("screen"); S.wakeLock.addEventListener("release", function () { S.wakeLock = null; }); } } catch (e) {}
@@ -392,23 +422,28 @@
     try {
       var ctx = sharedCtx;
       if (ctx.state === "suspended") ctx.resume();
-      var osc = ctx.createOscillator(), gain = ctx.createGain(), panner = typeof ctx.createStereoPanner === "function" ? ctx.createStereoPanner() : null;
+      var osc = ctx.createOscillator(), gain = ctx.createGain();
+      var leftGain = ctx.createGain(), rightGain = ctx.createGain(), merger = ctx.createChannelMerger(2);
+      var cg = channelGainsFor(side);
+      leftGain.gain.value = cg[0]; rightGain.gain.value = cg[1];
       osc.type = "sine";
       gain.gain.value = 0.0001;
       var now = ctx.currentTime, end = now + 1.5;
       osc.frequency.setValueAtTime(1000, now);
-      osc.frequency.setValueAtTime(1000, now + 0.5);
       osc.frequency.setValueAtTime(500, now + 0.5);
       osc.frequency.setValueAtTime(300, now + 1.0);
       gain.gain.linearRampToValueAtTime(0.16, now + 0.04);
       gain.gain.setValueAtTime(0.16, end - 0.08);
       gain.gain.linearRampToValueAtTime(0.0001, end);
-      if (panner) { panner.pan.value = panFor(side); osc.connect(gain); gain.connect(panner); panner.connect(ctx.destination); }
-      else { osc.connect(gain); gain.connect(ctx.destination); }
+      osc.connect(gain);
+      gain.connect(leftGain); gain.connect(rightGain);
+      leftGain.connect(merger, 0, 0); rightGain.connect(merger, 0, 1);
+      merger.connect(ctx.destination);
       osc.start(now); osc.stop(end + 0.03);
-      var handle = { osc: osc, nodes: [osc, gain, panner].filter(Boolean) };
+      var handle = { osc: osc, nodes: [osc, gain, leftGain, rightGain, merger] };
       S.testNodes = handle;
-      TEST_STATUS.textContent = "Playing test tone: " + side.charAt(0).toUpperCase() + side.slice(1) + ". Listen for a clear, even sound.";
+      var sideLabel = side === "both" ? "both channels" : side + " channel only";
+      TEST_STATUS.textContent = "Playing " + sideLabel + " (1 kHz → 300 Hz). If both speakers sound equally loud, your device is mixing stereo to mono.";
       osc.onended = function () {
         if (S.testNodes !== handle) return;
         TEST_STATUS.textContent = "Test tone finished. A silent or much quieter side suggests a routing or hardware issue — not dirt alone.";

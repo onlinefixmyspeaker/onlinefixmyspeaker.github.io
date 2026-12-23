@@ -14,7 +14,11 @@
     if (!ctxShared || ctxShared.state === "closed") ctxShared = new Ctor();
     return ctxShared;
   }
-  function panFor(side) { return side === "left" ? -1 : side === "right" ? 1 : 0; }
+  function channelGainsFor(side) {
+    if (side === "left") return [1, 0];
+    if (side === "right") return [0, 1];
+    return [0.72, 0.72];
+  }
 
   function stopTone() {
     if (!active) return;
@@ -31,7 +35,9 @@
     try {
       if (ctx.state === "suspended") ctx.resume();
       var osc = ctx.createOscillator(), gain = ctx.createGain();
-      var panner = typeof ctx.createStereoPanner === "function" ? ctx.createStereoPanner() : null;
+      var leftGain = ctx.createGain(), rightGain = ctx.createGain(), merger = ctx.createChannelMerger(2);
+      var cg = channelGainsFor(side);
+      leftGain.gain.value = cg[0]; rightGain.gain.value = cg[1];
       osc.type = "sine";
       gain.gain.value = 0.0001;
       var now = ctx.currentTime, end = now + 1.5;
@@ -41,12 +47,15 @@
       gain.gain.linearRampToValueAtTime(0.16, now + 0.04);
       gain.gain.setValueAtTime(0.16, end - 0.08);
       gain.gain.linearRampToValueAtTime(0.0001, end);
-      if (panner) { panner.pan.value = panFor(side); osc.connect(gain); gain.connect(panner); panner.connect(ctx.destination); }
-      else { osc.connect(gain); gain.connect(ctx.destination); }
+      osc.connect(gain);
+      gain.connect(leftGain); gain.connect(rightGain);
+      leftGain.connect(merger, 0, 0); rightGain.connect(merger, 0, 1);
+      merger.connect(ctx.destination);
       osc.start(now); osc.stop(end + 0.03);
-      var handle = { osc: osc, nodes: [osc, gain, panner].filter(Boolean) };
+      var handle = { osc: osc, nodes: [osc, gain, leftGain, rightGain, merger] };
       active = handle;
-      if (STATUS) STATUS.textContent = "Playing test tone: " + side.charAt(0).toUpperCase() + side.slice(1) + ". Listen for a clear, even sound.";
+      var sideLabel = side === "both" ? "both channels" : side + " channel only";
+      if (STATUS) STATUS.textContent = "Playing " + sideLabel + " (1 kHz → 300 Hz). If both speakers sound equally loud, your device is mixing stereo to mono.";
       osc.onended = function () {
         if (active !== handle) return;
         active = null;

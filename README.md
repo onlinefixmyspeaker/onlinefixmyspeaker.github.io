@@ -6,7 +6,7 @@
 
 A free, independent, ad-free speaker first-aid tool and guide library: guided water-eject, dust, deep-clean and call-speaker sound cycles, a built-in speaker test, and honest limits. Sound is synthesized locally in your browser with the Web Audio API — no app, no signup, no microphone access, no audio uploads, no analytics, no ads.
 
-**Interface:** modern dark SaaS design with a self-hosted Inter variable font. Every tool page opens with the **tool centered first**, followed below by the **H1, subtitle and trust/data pills**, then the guide content. Shared design language across all 18 pages: glass cards, gradient accents, sticky desktop TOC / collapsed mobile TOC, responsive down to 320px.
+**Interface:** light editorial utility design — warm paper background, self-hosted **Instrument Serif** headlines + **Instrument Sans** UI, flat borders, one blue accent, no gradients/glass/blur. Every tool page opens with the **tool centered first**, followed below by the **H1, subtitle and trust/data pills**, then the guide content. Shared design language across all 18 pages: sticky desktop TOC / collapsed mobile TOC, responsive down to 320px.
 
 ## What is on the site (18 pages)
 
@@ -37,7 +37,7 @@ A free, independent, ad-free speaker first-aid tool and guide library: guided wa
 - **Dust Clean** — gentle 200–1,200 Hz sweep, 45 seconds
 - **Deep Clean** — alternating water/dust cycle, 90 seconds
 - **Call Speaker** — gentle 300–600 Hz sweep, 45 seconds
-- Both / Left / Right speaker targeting, volume slider with conservative ceiling, pause/resume/stop, progress ring, audio-side scheduled stop
+- Both / Left / Right speaker targeting via explicit **ChannelMerger hard L/R channel routing** (Left sends only the left channel, Right only the right channel), volume slider with conservative ceiling, pause/resume/stop, progress ring, audio-side scheduled stop. The UI notes that phones/OS which mix stereo to mono may still play both physical speakers — no browser tool can override that hardware mixing.
 - Result panel with Test left / Test right / Test both and a suggested next mode
 - Speaker test page and inline test section: 1 kHz → 500 Hz → 300 Hz tones per side + system voice test
 - Explicit error messages if Web Audio cannot start; settings (side, volume) stored only in localStorage
@@ -59,8 +59,10 @@ speaker-muffled-after-water/
 does-fix-my-speaker-work/
 guides/  about/  methodology/  contact/  privacy/  terms/  disclaimer/
 404.html
-assets/styles.css          Shared dark SaaS theme
-assets/fonts/inter-latin-var.woff2  Self-hosted Inter variable font (no external requests)
+assets/styles.css          Shared light editorial utility theme
+assets/fonts/instrument-sans-var.woff2     Self-hosted Instrument Sans variable (no external requests)
+assets/fonts/instrument-serif-regular.woff2  Self-hosted Instrument Serif
+assets/fonts/instrument-serif-italic.woff2   Self-hosted Instrument Serif italic
 assets/tool.js             Cleaning tool + inline test logic (Web Audio API)
 assets/test-only.js        Speaker-test-only page logic
 assets/ui.js               Opens TOC on desktop / keeps it collapsed on mobile
