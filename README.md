@@ -4,7 +4,7 @@
 
 ![Online Fix My Speaker](og/fix-my-speaker.png)
 
-A free, independent, ad-free speaker first-aid tool and guide library: guided water-eject, dust, deep-clean and call-speaker sound cycles, a built-in speaker test, and honest limits. Sound is synthesized locally in your browser with the Web Audio API — no app, no signup, no microphone access, no audio uploads, no analytics, no ads.
+A free, independent, ad-free speaker first-aid tool and guide library: guided water-eject, dust, deep-clean and call-speaker sound cycles, a built-in speaker test, and honest limits. Sound is synthesized locally in your browser with the Web Audio API — no app, no signup, no microphone access, no audio uploads, no ads. We use Google Analytics 4 (G-4DH3CKL335) to count visits. The pages also carry the Google Search Console verification meta tag.
 
 **Interface:** light editorial utility design — warm paper background, self-hosted **Instrument Serif** headlines + **Instrument Sans** UI, flat borders, one blue accent, no gradients/glass/blur. Every tool page opens with the **tool centered first**, followed below by the **H1, subtitle and trust/data pills**, then the guide content. Shared design language across all 18 pages: sticky desktop TOC / collapsed mobile TOC, responsive down to 320px.
 
@@ -44,8 +44,8 @@ A free, independent, ad-free speaker first-aid tool and guide library: guided wa
 - Both / Left / Right speaker targeting via explicit **ChannelMerger hard L/R channel routing** (Left sends only the left channel, Right only the right channel), volume slider with conservative ceiling, pause/resume/stop, progress ring, audio-side scheduled stop. The UI notes that phones/OS which mix stereo to mono may still play both physical speakers — no browser tool can override that hardware mixing.
 - Result panel with Test left / Test right / Test both and a suggested next mode
 - Speaker test page and inline test section: 1 kHz → 500 Hz → 300 Hz tones per side + system voice test
-- Explicit error messages if Web Audio cannot start; settings (side, volume) stored only in localStorage
-- No third-party requests, no microphone access, no MP3 downloads
+- Explicit error messages if Web Audio cannot start; settings (side, volume, vibration) stored only in localStorage
+- No microphone access, no MP3 downloads; the only third-party requests are the Google Analytics 4 tag (G-4DH3CKL335) on every page including 404
 
 ## Repo layout
 
@@ -103,7 +103,7 @@ Repo must be named `onlinefixmyspeaker.github.io` under the `onlinefixmyspeaker`
 
 ## Privacy & safety
 
-- No analytics, no cookies, no ads, no microphone, no uploads, no third-party scripts.
+- No ads, no microphone access, no audio uploads, no account. Google Analytics 4 (G-4DH3CKL335) loads on every page and sets Google’s `_ga` cookies — see the Privacy Policy for details and opt-out links.
 - Educational first-aid guidance only; not a repair service. Sound cycles may help with light fresh water or loose dust at a speaker grille and cannot repair hardware, corrosion or liquid deep inside a device. Follow manufacturer guidance for your exact model (sources are linked in the guides).
 
 ## Licence

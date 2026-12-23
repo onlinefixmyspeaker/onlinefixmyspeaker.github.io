@@ -25,7 +25,7 @@
 - [About](https://onlinefixmyspeaker.github.io/about/): Independent, ad-free, open-source project and editorial principles.
 - [Methodology](https://onlinefixmyspeaker.github.io/methodology/): How frequencies, claims, sources, safety limits and corrections are handled.
 - [Contact & support](https://onlinefixmyspeaker.github.io/contact/): Public GitHub issue tracker for bugs, corrections and features.
-- [Privacy Policy](https://onlinefixmyspeaker.github.io/privacy/): No accounts, analytics, ads, microphones or audio uploads; settings stay in localStorage.
+- [Privacy Policy](https://onlinefixmyspeaker.github.io/privacy/): No accounts, ads, microphones or audio uploads; Google Analytics 4 (G-4DH3CKL335) counts visits; settings stay in localStorage.
 - [Terms of Use](https://onlinefixmyspeaker.github.io/terms/) · [Disclaimer](https://onlinefixmyspeaker.github.io/disclaimer/)
 
 ## Scope and safety
