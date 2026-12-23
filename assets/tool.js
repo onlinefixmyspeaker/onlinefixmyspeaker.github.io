@@ -27,6 +27,11 @@
   var SIDE_OUT = document.getElementById("sideOut");
   var SIDE_NOTE = document.getElementById("sideNote");
   var SIDE_HELP = document.getElementById("sideHelp");
+  var DIAG_SIDE = document.getElementById("diagSide");
+  var DIAG_ONLY_LABEL = document.getElementById("diagOnlyLabel");
+  var DIAG_PLAY = document.getElementById("diagPlay");
+  var DIAG_RESULT = document.getElementById("diagResult");
+  var HEAR_BTNS = Array.prototype.slice.call(document.querySelectorAll("[data-hear]"));
   var ERROR_NOTE = document.getElementById("errorNote");
   var RESULT_PANEL = document.getElementById("resultPanel");
   var RESULT_TEXT = document.getElementById("resultText");
@@ -118,6 +123,10 @@
         SIDE_NOTE.textContent = "Sends only the " + S.side + " channel. If both speakers still play, open the check below.";
       }
     }
+    if (DIAG_SIDE) DIAG_SIDE.textContent = S.side;
+    if (DIAG_ONLY_LABEL) DIAG_ONLY_LABEL.textContent = S.side;
+    if (DIAG_PLAY) DIAG_PLAY.textContent = "Play " + S.side.charAt(0).toUpperCase() + S.side.slice(1) + " test tone";
+    if (DIAG_RESULT) DIAG_RESULT.textContent = "";
     if (SIDE_HELP) {
       var show = S.side !== "both";
       SIDE_HELP.hidden = !show;
@@ -529,6 +538,24 @@
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-scroll]"), function (b) {
     b.addEventListener("click", function () { var el = document.getElementById(b.getAttribute("data-scroll")); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); });
+  });
+
+  if (DIAG_PLAY) DIAG_PLAY.addEventListener("click", function () {
+    if (S.status === "running" || S.status === "paused") stopCycle();
+    playTestTone(S.side);
+  });
+  HEAR_BTNS.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (!DIAG_RESULT) return;
+      var heard = btn.getAttribute("data-hear");
+      if (heard === "only") {
+        DIAG_RESULT.textContent = "Result: your output separates channels. Left/Right routing works on this device — you can use it for cleaning.";
+      } else if (heard === "both") {
+        DIAG_RESULT.textContent = "Result: your device is mixing stereo to mono (or has one physical speaker). No browser tool can force only one physical speaker here — use Both for cleaning; Left/Right only works on true stereo outputs.";
+      } else {
+        DIAG_RESULT.textContent = "No sound reached this channel. Check media volume and output routing, then try again.";
+      }
+    });
   });
 
   document.addEventListener("visibilitychange", function () {

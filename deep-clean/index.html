@@ -291,10 +291,20 @@
         <p class="side-note" id="sideNote" aria-live="polite">Both channels play together — recommended for cleaning.</p>
         <details class="side-help" id="sideHelp" hidden>
           <summary>Both speakers still playing?</summary>
+          <div class="stereo-diag">
+            <p class="diag-lead"><strong>Test it now:</strong> play the <span id="diagSide">left</span> test tone at low volume, then tell us what you heard.</p>
+            <button type="button" class="mini-btn diag-play" id="diagPlay">Play Left test tone</button>
+            <div class="diag-answers" role="group" aria-label="What did you hear?">
+              <button type="button" class="mini-btn" data-hear="only">Only <span id="diagOnlyLabel">left</span></button>
+              <button type="button" class="mini-btn" data-hear="both">Both sides</button>
+              <button type="button" class="mini-btn" data-hear="none">Nothing</button>
+            </div>
+            <p class="diag-result" id="diagResult" aria-live="polite"></p>
+          </div>
           <ul>
-            <li><strong>Headphone check:</strong> play a test tone at low volume. Left should be left ear only; Right should be right ear only.</li>
+            <li><strong>Headphone check:</strong> use headphones at low volume. Left should be left ear only; Right should be right ear only.</li>
             <li><strong>Turn off Mono Audio:</strong> iPhone: Settings → Accessibility → Audio &amp; Visual. Android: Settings → Accessibility → Hearing. Windows: Settings → Accessibility → Audio.</li>
-            <li><strong>Single-speaker or mono devices</strong> — many budget phones, monitors and hands-free Bluetooth outputs cannot separate channels. Use <em>Both</em> for cleaning.</li>
+            <li><strong>Single-speaker or mono outputs</strong> — many phone loudspeakers, monitors and hands-free Bluetooth devices mix stereo to both. Use <em>Both</em> for cleaning there.</li>
           </ul>
         </details>
       </div>
