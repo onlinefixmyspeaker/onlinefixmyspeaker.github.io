@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://onlinefixmyspeaker.github.io/sitemap.xml

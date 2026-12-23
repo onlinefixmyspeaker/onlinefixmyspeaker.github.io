@@ -1,0 +1,21 @@
+# Online Fix My Speaker
+
+> Free, browser-based speaker first-aid tool: guided water-eject, dust, deep-clean and call-speaker sound cycles, with a built-in speaker test. Sound is synthesized locally with the Web Audio API — no app, no signup, no microphone access, no audio uploads. Honest limits included.
+
+## Core tool
+
+- [Online Fix My Speaker](https://onlinefixmyspeaker.github.io/): Free speaker cleaning tool with four modes — Water Eject (pulsed 165 Hz, 60s), Dust Clean (200–1,200 Hz sweep, 45s), Deep Clean (alternating, 90s) and Call Speaker (gentle 300–600 Hz sweep, 45s). Includes Both/Left/Right targeting, volume control, pause/resume, progress timer, result panel and next-mode suggestion.
+- [Speaker test](https://onlinefixmyspeaker.github.io/#speaker-test): Left, both and right test tones plus a system voice test.
+- [FAQ](https://onlinefixmyspeaker.github.io/#faq): Honest answers on effectiveness, mode choice, duration, volume and when to stop.
+
+## Scope and safety
+
+- Reasonable first tries: light fresh water at the speaker grille after rain/splash, loose dust or pocket lint, and a quick stereo/voice check.
+- Not fixed by sound: salt/chlorinated/sticky liquids, liquid in the charging port, torn diaphragms, blown drivers, corrosion, microphone/Bluetooth/software faults, or an earpiece on single-speaker phones.
+- Keep the phone speaker facing down over a dry cloth, away from ears and face; use about 70–80% media volume; stop if sound becomes harsh. Do not charge a wet phone.
+
+## Technical notes
+
+- Static HTML/CSS/JS; no build step; zero third-party requests; no analytics at this stage.
+- Web Audio API synthesis on-device; no MP3 downloads; audio-side scheduled stop prevents over-running in background tabs.
+- Canonical URL: https://onlinefixmyspeaker.github.io/ · Content updated 23 December 2026.
