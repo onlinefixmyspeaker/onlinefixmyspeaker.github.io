@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phone Sensor Test – Accelerometer, Gyroscope &amp; Compass</title>
+<meta name="description" content="Test phone motion sensors online: live accelerometer, gyroscope, tilt level and compass heading. Works on Android and iPhone Safari — nothing uploaded.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="SHiXDtI53SYYm8fTX3sc0krsWfOMtBkuvkVCVTslmsc">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="canonical" href="https://onlinefixmyspeaker.github.io/sensor-test/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Online Fix My Speaker">
+<meta property="og:title" content="Phone Sensor Test – Accelerometer, Gyroscope &amp; Compass">
+<meta property="og:description" content="Test phone motion sensors online: live accelerometer, gyroscope, tilt level and compass heading. Works on Android and iPhone Safari — nothing uploaded.">
+<meta property="og:url" content="https://onlinefixmyspeaker.github.io/sensor-test/">
+<meta property="og:image" content="https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Online Fix My Speaker — free browser speaker cleaning tool">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Phone Sensor Test – Accelerometer, Gyroscope &amp; Compass">
+<meta name="twitter:description" content="Test phone motion sensors online: live accelerometer, gyroscope, tilt level and compass heading. Works on Android and iPhone Safari — nothing uploaded.">
+<meta name="twitter:image" content="https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Fix My Speaker">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preload" href="/assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://onlinefixmyspeaker.github.io/#website",
+      "url": "https://onlinefixmyspeaker.github.io/",
+      "name": "Online Fix My Speaker",
+      "alternateName": [
+        "Fix My Speaker Online",
+        "Online Speaker Repair",
+        "Speaker Fixer",
+        "Fix Speaker Online",
+        "Speaker Repair Tool",
+        "Online Audio Fix",
+        "Sound Fix Online",
+        "Speaker Troubleshooter",
+        "Audio Repair Online",
+        "Fix My Audio",
+        "Speaker Test & Fix",
+        "Online Sound Repair",
+        "Audio Problem Solver",
+        "Speaker Doctor",
+        "Sound Doctor Online",
+        "Speaker Rescue",
+        "Audio Fixer Online",
+        "Fix My Sound",
+        "Speaker Helper",
+        "Sound Repair Tool"
+      ],
+      "description": "Free browser tools to clean and test phone, laptop and Bluetooth speakers.",
+      "publisher": {
+        "@id": "https://onlinefixmyspeaker.github.io/#org"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://onlinefixmyspeaker.github.io/#org",
+      "name": "Online Fix My Speaker",
+      "alternateName": [
+        "Fix My Speaker Online",
+        "Online Speaker Repair",
+        "Speaker Fixer",
+        "Fix Speaker Online",
+        "Speaker Repair Tool",
+        "Online Audio Fix",
+        "Sound Fix Online",
+        "Speaker Troubleshooter",
+        "Audio Repair Online",
+        "Fix My Audio",
+        "Speaker Test & Fix",
+        "Online Sound Repair",
+        "Audio Problem Solver",
+        "Speaker Doctor",
+        "Sound Doctor Online",
+        "Speaker Rescue",
+        "Audio Fixer Online",
+        "Fix My Sound",
+        "Speaker Helper",
+        "Sound Repair Tool"
+      ],
+      "url": "https://onlinefixmyspeaker.github.io/",
+      "description": "Independent, ad-free project building open, browser-based speaker first-aid and testing tools.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://onlinefixmyspeaker.github.io/assets/img/logo-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/onlinefixmyspeaker/onlinefixmyspeaker.github.io"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://onlinefixmyspeaker.github.io/sensor-test/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://onlinefixmyspeaker.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://onlinefixmyspeaker.github.io/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Phone Sensor Test: Check Accelerometer, Gyroscope and Compass",
+          "item": "https://onlinefixmyspeaker.github.io/sensor-test/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://onlinefixmyspeaker.github.io/sensor-test/#app",
+      "name": "Phone Sensor Test",
+      "url": "https://onlinefixmyspeaker.github.io/sensor-test/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any modern web browser (iOS, Android, Windows, macOS, ChromeOS)",
+      "browserRequirements": "Requires JavaScript and the Web Audio API",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Live tilt level bubble, roll and pitch readouts",
+        "Accelerometer X/Y/Z and gyroscope rotation rate",
+        "Compass heading where the device has a magnetometer"
+      ],
+      "screenshot": "https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png",
+      "publisher": {
+        "@id": "https://onlinefixmyspeaker.github.io/#org"
+      },
+      "isPartOf": {
+        "@id": "https://onlinefixmyspeaker.github.io/#website"
+      },
+      "alternateName": [
+        "Accelerometer Test Online",
+        "Gyroscope Test",
+        "Compass Test Online"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://onlinefixmyspeaker.github.io/sensor-test/#webpage",
+      "url": "https://onlinefixmyspeaker.github.io/sensor-test/",
+      "name": "Phone Sensor Test – Accelerometer, Gyroscope & Compass",
+      "description": "Test phone motion sensors online: live accelerometer, gyroscope, tilt level and compass heading. Works on Android and iPhone Safari — nothing uploaded.",
+      "isPartOf": {
+        "@id": "https://onlinefixmyspeaker.github.io/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png",
+        "width": 1200,
+        "height": 630
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "breadcrumb": {
+        "@id": "https://onlinefixmyspeaker.github.io/sensor-test/#breadcrumb"
+      },
+      "about": {
+        "@id": "https://onlinefixmyspeaker.github.io/sensor-test/#app"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://onlinefixmyspeaker.github.io/sensor-test/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I test my phone’s sensors online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open this page on the phone, tap Enable sensors and allow motion access if prompted. Lay the phone flat on a table: the level dot should sit near the centre and tilt should read close to 0° / 0°. Tilt left and right, forward and back, and rotate the phone — roll/pitch, accelerometer values and rotation rate should respond immediately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does it say no motion data on my computer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most desktop and laptop computers have no accelerometer, gyroscope or magnetometer, so the browser receives no motion events. Some tablets and budget phones also omit one or more sensors. Open the page on a phone to test them. On iPhone and iPad the page must be open in Safari over HTTPS."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I allow motion sensors on iPhone or iPad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tap Enable sensors; iOS shows a permission prompt for Motion & Orientation Access — choose Allow. If it was denied, open Settings → Apps → Safari → Motion & Orientation Access (or Settings → Safari) and enable it, then reload. Allowing motion access to websites is a Safari setting and must start from a direct tap."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The compass heading looks wrong or does not move — why?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A true compass needs a magnetometer. If the label says “relative heading”, the device is only reporting gyroscope rotation, not magnetic north. Near metal, speakers, magnets or magnetic cases, even a real compass can drift — move away and wave the phone in a figure-eight to recalibrate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are motion sensors used for, and what do these numbers mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Accelerometers measure acceleration including gravity (about 9.8 m/s² at rest) and power auto-rotate, step counting and raise-to-wake. Gyroscopes measure rotation rate in degrees per second for games, AR and stabilisation. The magnetometer gives compass heading. Compare resting values with the gravity reference: if one axis is stuck at 0, that sensor may be faulty."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://onlinefixmyspeaker.github.io/sensor-test/#howto",
+      "name": "Phone Sensor Test: Check Accelerometer, Gyroscope and Compass",
+      "description": "Test phone motion sensors online: live accelerometer, gyroscope, tilt level and compass heading. Works on Android and iPhone Safari — nothing uploaded.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Open on a phone and tap Enable sensors",
+          "text": "Allow motion access when asked. On iPhone/iPad this prompt comes from Safari and needs a direct tap on the button."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Lay the phone flat",
+          "text": "Place it face-up on a level table. The bubble should sit near the centre and tilt should read close to 0° / 0°."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Tilt and rotate",
+          "text": "Tip it left/right and forward/back while watching roll/pitch and the accelerometer values; twist it to see rotation rate and compass heading change."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Check for stuck values",
+          "text": "Every axis should move smoothly and return near its resting value. A sensor that stays at zero or jumps wildly may be faulty — restart the phone and test again before repair."
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DH3CKL335"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-4DH3CKL335");
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/" aria-label="Online Fix My Speaker home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.8 6.4a8 8 0 0 1 0 11.2"/></svg></span>
+      <span class="brand-text">Online Fix My Speaker<small>Speaker fix &amp; device tests</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <details class="nav-dd">
+        <summary>Speaker Fix<svg class="dd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary>
+        <div class="nav-panel nav-panel-sm"><a href="/#tool"><span>Speaker Cleaning Tool</span><small>Water, dust, deep &amp; call cycles</small></a><a href="/water-eject-sound/"><span>Water Eject Sound</span><small>After rain, a splash or spill</small></a><a href="/speaker-dust-cleaner/"><span>Speaker Dust Cleaner</span><small>Gradual muffled sound</small></a><a href="/deep-clean/"><span>Deep Clean Speaker</span><small>Still muffled after one cycle</small></a><a href="/call-speaker-cleaner/"><span>Call Speaker Cleaner</span><small>Quiet calls, music sounds fine</small></a><a href="/speaker-test/"><span>Speaker Test</span><small>Left, right, both &amp; voice check</small></a><a href="/fix-my-speaker-iphone/"><span>Fix My iPhone Speaker</span><small>Silent mode, water &amp; routing</small></a><a href="/fix-my-speaker-android/"><span>Fix My Speaker on Android</span><small>Chrome, stereo &amp; settings</small></a></div>
+      </details>
+      <details class="nav-dd nav-dd-wide is-current">
+        <summary>Device Tests<svg class="dd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary>
+        <div class="nav-panel nav-panel-wide">
+          <div class="nav-panel-col"><span class="nav-eyebrow">Audio &amp; mic</span><a href="/mic-test/">Mic Test</a><a href="/tone-generator/">Tone Generator</a><a href="/speaker-sweep-test/">Speaker Sweep Test</a><a href="/bass-test/">Bass Test</a><a href="/stereo-test/">Stereo Test</a><a href="/headphone-test/">Headphone Test</a><a href="/decibel-meter/">Decibel Meter</a><a href="/hearing-test/">Hearing Test</a><a href="/vibration-test/">Vibration Test</a><a href="/white-noise-generator/">White Noise Generator</a><a href="/voice-recorder/">Voice Recorder</a></div><div class="nav-panel-col"><span class="nav-eyebrow">Display &amp; camera</span><a href="/screen-resolution-checker/">Screen Resolution Checker</a><a href="/refresh-rate-test/">Refresh Rate Test</a><a href="/monitor-color-test/">Monitor Color Test</a><a href="/backlight-bleed-test/">Backlight Bleed Test</a><a href="/dead-pixel-test/">Dead Pixel Test</a><a href="/touchscreen-test/">Touchscreen Test</a><a href="/ppi-calculator/">PPI Calculator</a><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a><a href="/webcam-test/">Webcam Test</a></div><div class="nav-panel-col"><span class="nav-eyebrow">Input &amp; system</span><a href="/keyboard-tester/">Keyboard Tester</a><a href="/mouse-test/">Mouse Test</a><a href="/gamepad-test/">Gamepad Tester</a><a href="/mouse-dpi-calculator/">Mouse DPI &amp; eDPI Calculator</a><a href="/mouse-polling-rate-test/">Mouse Polling Rate Test</a><a href="/cps-test/">CPS Test</a><a href="/spacebar-counter/">Spacebar Counter</a><a href="/sensor-test/" aria-current="page">Phone Sensor Test</a><a href="/what-is-my-browser/">What Is My Browser?</a></div>
+          <a class="nav-panel-all" href="/tools/" data-title="All device tools"><span>Browse all 29 device tools</span><small>Compare every audio, display, input and camera test</small></a>
+        </div>
+      </details>
+      <a href="/guides/">Guides</a>
+      <a href="/about/">About</a>
+      <a class="nav-cta" href="/#tool">Open cleaning tool<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </nav>
+    <details class="mobile-menu">
+      <summary aria-label="Open menu"><span></span></summary>
+      <nav aria-label="Mobile">
+      <a class="m-cta" href="/#tool"><span>Open cleaning tool</span><span aria-hidden="true">→</span></a>
+      <div class="m-group"><span class="m-eyebrow">Speaker fix</span><div class="m-grid"><a href="/#tool">Cleaning tool</a><a href="/water-eject-sound/">Water Eject</a><a href="/speaker-dust-cleaner/">Dust Cleaner</a><a href="/deep-clean/">Deep Clean</a><a href="/call-speaker-cleaner/">Call Speaker</a><a href="/speaker-test/">Speaker Test</a><a href="/fix-my-speaker-iphone/">Fix iPhone</a><a href="/fix-my-speaker-android/">Fix Android</a></div></div>
+      <div class="m-group"><span class="m-eyebrow">Device tests</span><div class="m-grid"><a href="/tools/">All 29 tools</a><a href="/mic-test/">Mic Test</a><a href="/tone-generator/">Tone Generator</a><a href="/keyboard-tester/">Keyboard Tester</a><a href="/mouse-test/">Mouse Test</a><a href="/gamepad-test/">Gamepad Tester</a><a href="/dead-pixel-test/">Dead Pixel Test</a><a href="/decibel-meter/">Decibel Meter</a></div></div>
+      <div class="m-group"><span class="m-eyebrow">More</span><div class="m-grid"><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div></div>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+<section class="hero tool-hero utility-hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-crumbs"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span> <a href="/tools/">Tools</a><span aria-hidden="true">/</span> <span aria-current="page">Phone Sensor Test: Check Accelerometer, Gyroscope and Compass</span></nav></div>
+    <div class="hero-tool-wrap"><div class="tool-card util-card" id="sensorTool" data-state="idle">
+  <div class="tool-top">
+    <div class="tool-heading"><span class="tool-live" aria-hidden="true"></span><strong>Phone Sensor &amp; Motion Test</strong></div>
+    <span class="privacy-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>Runs locally<span class="pill-extra"> · No uploads</span></span>
+  </div>
+  <div class="util-body">
+    <p class="util-status" id="sensorStatus" aria-live="polite">Tap Enable sensors, then tilt and rotate your phone.</p>
+    <div class="sensor-layout">
+      <div class="level-stage" aria-hidden="true">
+        <span class="level-axis level-axis-x"></span>
+        <span class="level-axis level-axis-y"></span>
+        <span class="level-ring"></span>
+        <span class="level-dot" id="levelDot"></span>
+      </div>
+      <div class="sensor-readouts">
+        <div class="res-main"><span>Tilt · roll / pitch</span><b id="tiltOut">—</b><small id="tiltNote">Tilt the phone to see pitch and roll</small></div>
+        <div class="res-main"><span>Compass heading</span><b id="headingOut">—°</b><small id="headingNote">Needs a magnetometer for true north</small></div>
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="mini-stat"><span>Accelerometer X</span><b id="accX">—</b></div>
+      <div class="mini-stat"><span>Accelerometer Y</span><b id="accY">—</b></div>
+      <div class="mini-stat"><span>Accelerometer Z</span><b id="accZ">—</b></div>
+      <div class="mini-stat"><span>Rotation rate</span><b id="gyroMag">—</b></div>
+    </div>
+    <div class="acc-bars" aria-hidden="true">
+      <div class="meter-wrap"><div class="field-label"><span>Acceleration X</span></div><div class="progress-track"><div class="progress-fill" id="accBarX"></div></div></div>
+      <div class="meter-wrap"><div class="field-label"><span>Acceleration Y</span></div><div class="progress-track"><div class="progress-fill" id="accBarY"></div></div></div>
+    </div>
+    <div class="actions util-actions">
+      <button class="btn btn-primary" id="sensorStart" type="button">▶ Enable sensors</button>
+      <button class="btn btn-ghost" id="sensorStop" type="button" disabled>■ Stop</button>
+    </div>
+    <p class="util-note">Readings update live from your device’s motion sensors. This tool needs an HTTPS page and a phone or tablet with an accelerometer, gyroscope and (for compass) magnetometer. Nothing is uploaded.</p>
+  </div>
+</div>
+<ul class="under-tool"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Accelerometer</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gyroscope</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tilt &amp; compass</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free</li></ul></div>
+    <div class="hero-copy center">
+      <h1 id="h1">Phone Sensor Test: Check Accelerometer, Gyroscope and Compass</h1>
+      <p class="lede">Is your phone’s tilt sensor, gyroscope or compass working? Enable sensors, lay the phone flat and tilt it in every direction — the level bubble, X/Y/Z accelerometer values, rotation rate and compass heading update live.</p>
+      <div class="hero-trust"><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Live tilt level bubble, roll and pitch readouts</span><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Accelerometer X/Y/Z and gyroscope rotation rate</span><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Compass heading where the device has a magnetometer</span></div>
+      <p class="hero-updated">Updated 24 December 2026 · Free · No signup · Runs on your device</p>
+    </div>
+  </div>
+</section><section class="article-section"><div class="wrap"><div class="article-layout">
+  <article class="article-body"><p class="lead-in">Your phone knows which way it is tilted, how fast it is turning and where north is — until a sensor fails. This free phone sensor test shows a live tilt level, roll and pitch, accelerometer X/Y/Z values, gyroscope rotation rate and compass heading. No app, nothing uploaded; just allow motion access and move your phone.</p>
+<h2 id="how-to-use">How to test your phone sensors</h2>
+<div class="step-list">
+<div class="step-item"><div class="num">1</div><div><h3>Open on your phone and tap Enable sensors</h3><p>Use Chrome on Android or Safari on iPhone/iPad. On iPhone, Safari asks for <strong>Motion &amp; Orientation Access</strong> — choose Allow. The button tap is required to start sensor access.</p></div></div>
+<div class="step-item"><div class="num">2</div><div><h3>Lay the phone flat</h3><p>Place it face-up on a level table. The blue dot in the level circle should sit near the centre, tilt should read close to <strong>0° / 0°</strong>, and one accelerometer axis should show about 9.8 m/s² (gravity).</p></div></div>
+<div class="step-item"><div class="num">3</div><div><h3>Tilt and rotate</h3><p>Tip the phone left and right, then forward and back. Watch the dot move and the roll/pitch numbers change. Twist it like a steering wheel — rotation rate should jump and the compass heading should turn.</p></div></div>
+<div class="step-item"><div class="num">4</div><div><h3>Check for stuck or noisy values</h3><p>Every axis should respond smoothly and settle. A value frozen at zero or jumping erratically may point to a faulty sensor. Restart the phone and retest before considering repair.</p></div></div>
+</div>
+<h2 id="readings">What each reading means</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Reading</th><th>What it shows</th><th>Normal resting value</th></tr></thead>
+<tbody>
+<tr><td><strong>Roll / Pitch</strong></td><td>Side-to-side tilt (roll) and front-to-back tilt (pitch) from DeviceOrientation.</td><td>≈ 0° / 0° flat on a table</td></tr>
+<tr><td><strong>Level dot</strong></td><td>A visual bubble level driven by roll and pitch.</td><td>Centred when flat; reaches the edge at 45°</td></tr>
+<tr><td><strong>Accelerometer X / Y / Z</strong></td><td>Acceleration including gravity along each axis, in m/s².</td><td>One axis ≈ ±9.8 (varies with phone orientation), others ≈ 0</td></tr>
+<tr><td><strong>Rotation rate</strong></td><td>Combined gyroscope speed in degrees per second.</td><td>≈ 0 °/s still; spikes when you twist quickly</td></tr>
+<tr><td><strong>Compass heading</strong></td><td>Direction the top of the phone points, in degrees from north.</td><td>Changes as you turn; may say “relative” without a magnetometer</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="desktop">Why desktops show no motion data</h2>
+<p>Motion sensors are physical chips: an accelerometer, a gyroscope and often a magnetometer. Most desktop computers and many budget laptops do not have them, and some tablets omit the magnetometer. If no events arrive within about 1.6 seconds, the page says so honestly instead of showing fake numbers. Open the page on a phone to test its sensors. On iPhone and iPad the page must be served over HTTPS and opened in Safari, with Motion &amp; Orientation Access allowed.</p>
+<h2 id="troubleshooting">Sensor problems and fixes</h2>
+<ul>
+<li><strong>No data on iPhone:</strong> tap Enable sensors again and choose Allow, or enable Settings → Apps → Safari → Motion &amp; Orientation Access. Private browsing or content blockers can also interfere.</li>
+<li><strong>Compass heading wrong or drifting:</strong> move away from magnets, speakers, metal desks and magnetic cases. Draw a figure-eight with the phone to recalibrate the magnetometer. If the label says “relative heading”, the device has no magnetometer reference and only gyroscope rotation is available.</li>
+<li><strong>Auto-rotate stopped working:</strong> if tilt reads correctly here but the screen does not rotate, check that rotation lock is off and that the app you are using allows rotation.</li>
+<li><strong>Games or AR drift:</strong> a gyroscope that slowly drifts is common — calibration happens when the device is still or using the camera. If values jump while resting, restart the phone and try again.</li>
+<li><strong>Dropped phone:</strong> a sudden failure of all motion sensors after a fall can mean a loose connector or damaged sensor IC. Back up data and have it inspected.</li>
+</ul>
+<div class="callout blue">
+<h3>Privacy and local processing</h3>
+<p>Motion events are read directly in this browser tab and displayed only on screen. No accelerometer, gyroscope or compass data is recorded, stored or uploaded. Google Analytics on the page counts visits only and never receives sensor readings.</p>
+</div>
+<h2 id="uses">What motion sensors are used for</h2>
+<p>Accelerometers power step counting, auto-rotate, raise-to-wake and screen stabilisation. Gyroscopes track rotation for mobile games, AR and camera stabilisation. The magnetometer supplies compass headings for maps and navigation. Testing them with live numbers is the fastest way to tell a hardware fault from a settings problem — and to check a refurbished or second-hand phone before you buy it.</p>
+<h2 id="more">Related tools</h2>
+<p>Check your phone’s other hardware: <a href="/vibration-test/">vibration test</a>, <a href="/touchscreen-test/">touchscreen test</a>, <a href="/speaker-test/">speaker test</a>, <a href="/mic-test/">mic test</a>, <a href="/what-is-my-browser/">what is my browser</a>, or browse all <a href="/tools/">device test tools</a>.</p><hr><h2 id="faq">Frequently asked questions</h2>
+<div class="faq">
+<details class="faq-item" open>
+  <summary>How do I test my phone’s sensors online?</summary>
+  <div class="a"><p>Open this page on the phone, tap Enable sensors and allow motion access if prompted. Lay the phone flat on a table: the level dot should sit near the centre and tilt should read close to 0° / 0°. Tilt left and right, forward and back, and rotate the phone — roll/pitch, accelerometer values and rotation rate should respond immediately.</p></div>
+</details><details class="faq-item">
+  <summary>Why does it say no motion data on my computer?</summary>
+  <div class="a"><p>Most desktop and laptop computers have no accelerometer, gyroscope or magnetometer, so the browser receives no motion events. Some tablets and budget phones also omit one or more sensors. Open the page on a phone to test them. On iPhone and iPad the page must be open in Safari over HTTPS.</p></div>
+</details><details class="faq-item">
+  <summary>How do I allow motion sensors on iPhone or iPad?</summary>
+  <div class="a"><p>Tap Enable sensors; iOS shows a permission prompt for Motion & Orientation Access — choose Allow. If it was denied, open Settings → Apps → Safari → Motion & Orientation Access (or Settings → Safari) and enable it, then reload. Allowing motion access to websites is a Safari setting and must start from a direct tap.</p></div>
+</details><details class="faq-item">
+  <summary>The compass heading looks wrong or does not move — why?</summary>
+  <div class="a"><p>A true compass needs a magnetometer. If the label says “relative heading”, the device is only reporting gyroscope rotation, not magnetic north. Near metal, speakers, magnets or magnetic cases, even a real compass can drift — move away and wave the phone in a figure-eight to recalibrate.</p></div>
+</details><details class="faq-item">
+  <summary>What are motion sensors used for, and what do these numbers mean?</summary>
+  <div class="a"><p>Accelerometers measure acceleration including gravity (about 9.8 m/s² at rest) and power auto-rotate, step counting and raise-to-wake. Gyroscopes measure rotation rate in degrees per second for games, AR and stabilisation. The magnetometer gives compass heading. Compare resting values with the gravity reference: if one axis is stuck at 0, that sensor may be faulty.</p></div>
+</details>
+</div></article>
+  <aside class="aside-toc"><details class="toc-box"><summary>On this page</summary><ul><li><a href="#how-to-use">How to test your phone sensors</a></li><li><a href="#readings">What each reading means</a></li><li><a href="#desktop">Why desktops show no motion data</a></li><li><a href="#troubleshooting">Sensor problems and fixes</a></li><li><a href="#uses">What motion sensors are used for</a></li><li><a href="#more">Related tools</a></li><li><a href="#faq">Frequently asked questions</a></li></ul></details></aside>
+</div></div></section><section class="related" aria-labelledby="rel-h">
+  <div class="wrap">
+    <div class="sec-head"><p class="kicker">Keep going</p><h2 id="rel-h">Related fixes &amp; guides</h2></div>
+    <div class="page-cards">
+      <a class="page-card" href="/vibration-test/">
+  <span class="tag">Device tool</span>
+  <h3>Vibration Test Online</h3>
+  <p>Six vibration patterns to check your phone’s motor — with honest browser support detection.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/touchscreen-test/">
+  <span class="tag">Device tool</span>
+  <h3>Touchscreen Test Online</h3>
+  <p>Draw with multiple fingers, count active touches and map grid coverage for dead zones.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/screen-resolution-checker/">
+  <span class="tag">Display tool</span>
+  <h3>Screen Resolution Checker</h3>
+  <p>Screen resolution, physical pixels, viewport, DPR, aspect ratio and refresh estimate — live.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/what-is-my-browser/">
+  <span class="tag">Device tool</span>
+  <h3>What Is My Browser?</h3>
+  <p>Browser, OS, engine, screen, locale, CPU threads and more — local and copy-ready.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/webcam-test/">
+  <span class="tag">Camera tool</span>
+  <h3>Webcam Test Online</h3>
+  <p>Live preview, resolution and frame rate, camera switcher and snapshot — all local.</p>
+  <span class="more">Read more →</span>
+</a>
+    </div>
+  </div>
+</section><section class="cta-wrap" style="padding-top:6px">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Try the free speaker tool</h2>
+        <p>Four guided modes, left/right targeting, a built-in test and honest limits — all in your browser, with no app, upload or ad wall.</p>
+      </div>
+      <a class="btn" href="/#tool">Open the tool →</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-shell">
+      <div class="foot-cta">
+        <div class="foot-cta-copy">
+          <a class="foot-brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.8 6.4a8 8 0 0 1 0 11.2"/></svg></span>Online Fix My Speaker</a>
+          <p class="foot-mission">Free browser tools to clean, test and troubleshoot your speaker, microphone, screen and input devices. No app, no signup, nothing uploaded.</p>
+          <div class="foot-chips"><span>Runs on your device</span><span>29 test tools</span><span>No signup</span><span>Open source</span></div>
+        </div>
+        <div class="foot-cta-actions">
+          <a class="foot-btn" href="/#tool">Open cleaning tool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+          <a class="foot-textlink" href="/tools/">Browse all device tools</a>
+        </div>
+      </div>
+      <div class="foot-grid">
+        <div>
+          <h3 class="foot-h">Speaker fix</h3>
+          <ul>
+            <li><a href="/#tool">Speaker cleaning tool</a></li>
+            <li><a href="/water-eject-sound/">Water eject sound</a></li>
+            <li><a href="/speaker-dust-cleaner/">Speaker dust cleaner</a></li>
+            <li><a href="/deep-clean/">Deep clean speaker</a></li>
+            <li><a href="/call-speaker-cleaner/">Call speaker cleaner</a></li>
+            <li><a href="/speaker-test/">Speaker test</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="foot-h">Audio tests</h3>
+          <ul>
+            <li><a href="/mic-test/">Mic test</a></li>
+            <li><a href="/tone-generator/">Tone generator</a></li>
+            <li><a href="/bass-test/">Bass test</a></li>
+            <li><a href="/stereo-test/">Stereo test</a></li>
+            <li><a href="/headphone-test/">Headphone test</a></li>
+            <li><a href="/decibel-meter/">Decibel meter</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="foot-h">Device tests</h3>
+          <ul>
+            <li><a href="/tools/">All 29 device tools</a></li>
+            <li><a href="/keyboard-tester/">Keyboard tester</a></li>
+            <li><a href="/mouse-test/">Mouse test</a></li>
+            <li><a href="/gamepad-test/">Gamepad tester</a></li>
+            <li><a href="/dead-pixel-test/">Dead pixel test</a></li>
+            <li><a href="/touchscreen-test/">Touchscreen test</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="foot-h">Fix by device</h3>
+          <ul>
+            <li><a href="/fix-my-speaker-iphone/">Fix my iPhone speaker</a></li>
+            <li><a href="/fix-my-speaker-android/">Fix my speaker on Android</a></li>
+            <li><a href="/how-to-get-water-out-of-phone-speaker/">Get water out safely</a></li>
+            <li><a href="/speaker-muffled-after-water/">Muffled after water?</a></li>
+            <li><a href="/does-fix-my-speaker-work/">Does it actually work?</a></li>
+            <li><a href="/guides/">All guides</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="foot-h">Project</h3>
+          <ul>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/methodology/">Methodology</a></li>
+            <li><a href="/contact/">Contact &amp; support</a></li>
+            <li><a href="https://github.com/onlinefixmyspeaker/onlinefixmyspeaker.github.io" rel="noopener">GitHub source</a></li>
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="/terms/">Terms of use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Online Fix My Speaker · Independent project, not affiliated with Apple, Samsung or Google. Not a repair service.</span>
+        <span><a href="/disclaimer/">Disclaimer</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script defer src="/assets/ui.js"></script>
+<script defer src="/assets/sensor-test.js"></script>
+</body>
+</html>

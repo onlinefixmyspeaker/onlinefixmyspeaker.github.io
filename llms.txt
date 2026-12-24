@@ -41,6 +41,15 @@
 - [Online Voice Recorder](https://onlinefixmyspeaker.github.io/voice-recorder/): Local MediaRecorder voice recording with pause/resume, timer, playback and download; audio never uploaded.
 - [CPS Test](https://onlinefixmyspeaker.github.io/cps-test/): Clicks-per-second test for 1, 5, 10 and 30 seconds with live count, rating and local best score.
 - [Spacebar Counter](https://onlinefixmyspeaker.github.io/spacebar-counter/): Counts SPACEBAR presses (or pad taps on touchscreens) in 10, 30 or 60 seconds with live CPS and best score.
+- [Phone Sensor Test](https://onlinefixmyspeaker.github.io/sensor-test/): Live tilt level bubble, roll/pitch, accelerometer X/Y/Z, gyroscope rotation rate and compass heading on phones and tablets.
+- [What Is My Browser?](https://onlinefixmyspeaker.github.io/what-is-my-browser/): Browser, version, engine, OS, device type, screen, viewport, DPR, language, time zone, CPU threads, memory, touch, cookies, DNT and color scheme — local and copy-ready.
+
+## Situation checklists
+
+- [Before a Call](https://onlinefixmyspeaker.github.io/before-a-call/): 2-minute speaker, microphone and webcam check before Zoom, Meet, Teams or any call.
+- [Phone Audio Check](https://onlinefixmyspeaker.github.io/phone-audio-check/): Test a phone’s speaker, microphone and vibration motor with fixes by symptom.
+- [PC Audio Check](https://onlinefixmyspeaker.github.io/pc-audio-check/): Stereo, bass, headphones and microphone checks for Windows and macOS computers.
+- [New Monitor Check](https://onlinefixmyspeaker.github.io/new-monitor-check/): Five ordered tests for a new monitor — dead pixels, backlight bleed, colour, refresh rate and sharpness.
 
 ## Guides
 

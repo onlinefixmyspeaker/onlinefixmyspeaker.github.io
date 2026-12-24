@@ -4,13 +4,13 @@
 
 ![Online Fix My Speaker](og/fix-my-speaker.png)
 
-A free, independent, ad-free speaker first-aid tool and device-check suite: guided water-eject, dust, deep-clean and call-speaker sound cycles, a built-in speaker test, plus 27 browser tools covering audio (mic, tone, sweep, bass, stereo, headphone, decibel, hearing, white noise, voice recorder), display (resolution, refresh rate, dead pixel, monitor colour, backlight bleed, touchscreen, PPI & aspect calculators), input & gaming (keyboard, mouse, touchscreen, gamepad, eDPI, polling rate, CPS, spacebar counter), vibration and webcam — with honest limits. Audio and video are processed locally in your browser (Web Audio API + MediaDevices) — no app, no signup, no uploads, no ads. The speaker tools never touch your microphone; the optional Mic Test, Decibel Meter, Voice Recorder and Webcam Test ask permission only when you start them. We use Google Analytics 4 (G-4DH3CKL335) to count visits. The pages also carry the Google Search Console verification meta tag.
+A free, independent, ad-free speaker first-aid tool and device-check suite: guided water-eject, dust, deep-clean and call-speaker sound cycles, a built-in speaker test, plus 29 browser tools covering audio (mic, tone, sweep, bass, stereo, headphone, decibel, hearing, white noise, voice recorder), display (resolution, refresh rate, dead pixel, monitor colour, backlight bleed, touchscreen, PPI & aspect calculators), input & gaming (keyboard, mouse, gamepad, eDPI, polling rate, CPS, spacebar counter), sensors (phone accelerometer, gyroscope, tilt, compass), browser/device info and webcam — with honest limits, plus 4 situation checklists (before a call, phone audio, PC audio, new monitor). Audio and video are processed locally in your browser (Web Audio API + MediaDevices) — no app, no signup, no uploads, no ads. The speaker tools never touch your microphone; the optional Mic Test, Decibel Meter, Voice Recorder and Webcam Test ask permission only when you start them. We use Google Analytics 4 (G-4DH3CKL335) to count visits. The pages also carry the Google Search Console verification meta tag.
 
-**Interface:** light editorial utility design — warm paper background, self-hosted **Instrument Serif** headlines + **Instrument Sans** UI, flat borders, one blue accent, no gradients/glass/blur. Every tool page opens with the **tool centered first**, followed below by the **H1, subtitle and trust/data pills**, then the guide content. Shared design language across all 46 pages: sticky desktop TOC / collapsed mobile TOC, responsive down to 320px.
+**Interface:** light editorial utility design — warm paper background, self-hosted **Instrument Serif** headlines + **Instrument Sans** UI, flat borders, one blue accent, no gradients/glass/blur. Every tool page opens with the **tool centered first**, followed below by the **H1, subtitle and trust/data pills**, then the guide content. Shared design language across all 52 pages: sticky desktop TOC / collapsed mobile TOC, responsive down to 320px.
 
-**Navigation:** two grouped header dropdowns — **Speaker Fix** (cleaning tool, water eject, dust, deep clean, call speaker, speaker test, iPhone, Android) and **Device Tests** (mega-panel: Audio & mic, Display & camera, Input & gaming + “Browse all 27 device tools”), then Guides, About and the ink **Open cleaning tool →** CTA. Mobile menu uses grouped 2-column link grids. The footer is a rounded ink card with brand/mission/trust chips, a blue CTA, five balanced link columns (6 links each: Speaker fix, Audio tests, Device tests, Fix by device, Project) and a slim legal bar. The home page body shows three tool-card rows covering all 27 device tools (wave 1: Mic, Tone, Vibration, Screen Resolution, Dead Pixel, Keyboard, Mouse, Webcam + All tools; wave 2: Bass, Stereo, Headphone, Decibel, Hearing, Touchscreen, Gamepad, Mouse DPI & eDPI, Polling Rate; wave 3: Speaker Sweep, Refresh Rate, Monitor Color, Backlight Bleed, PPI Calculator, Aspect Ratio Calculator, White Noise, Voice Recorder, CPS Test, Spacebar Counter).
+**Navigation:** two grouped header dropdowns — **Speaker Fix** (cleaning tool, water eject, dust, deep clean, call speaker, speaker test, iPhone, Android) and **Device Tests** (mega-panel: Audio & mic, Display & camera, Input & system + “Browse all 29 device tools”), then Guides, About and the ink **Open cleaning tool →** CTA. Mobile menu uses grouped 2-column link grids. The footer is a rounded ink card with brand/mission/trust chips, a blue CTA, five balanced link columns (6 links each: Speaker fix, Audio tests, Device tests, Fix by device, Project) and a slim legal bar. The home page body shows three tool-card rows covering all 29 device tools (rows: wave 1, wave 2, wave 3+4) and a four-card quick-checklists strip (row 1: Mic, Tone, Vibration, Screen Resolution, Dead Pixel, Keyboard, Mouse, Webcam + All tools; row 2: Bass, Stereo, Headphone, Decibel, Hearing, Touchscreen, Gamepad, Mouse DPI & eDPI, Polling Rate; row 3: Speaker Sweep, Refresh Rate, Monitor Color, Backlight Bleed, PPI Calculator, Aspect Ratio Calculator, White Noise, Voice Recorder, CPS Test, Spacebar Counter, Phone Sensor Test, What Is My Browser) + a compact **Quick checklists** strip for Before a Call, Phone Audio Check, PC Audio Check and New Monitor Check.
 
-## What is on the site (46 pages)
+## What is on the site (52 pages)
 
 **Tool pages (tool embedded and preset to the right mode)**
 - `/` — Homepage + four-mode speaker cleaning tool + speaker test + FAQ
@@ -53,6 +53,14 @@ A free, independent, ad-free speaker first-aid tool and device-check suite: guid
 - `/voice-recorder/` — local MediaRecorder voice recorder with timer, mic level, pause/resume, playback, download and delete (WebM/Ogg/M4A)
 - `/cps-test/` — clicks-per-second test for 1/5/10/30 s with live count, rating, local best score
 - `/spacebar-counter/` — SPACEBAR or touch pad press counter for 10/30/60 s with live CPS and local best
+- `/sensor-test/` — phone accelerometer X/Y/Z, gyroscope rotation rate, tilt level bubble, roll/pitch and compass heading (DeviceOrientation/DeviceMotion; iOS permission supported; honest no-sensor message)
+- `/what-is-my-browser/` — browser & version, rendering engine, OS, device type, screen, viewport, DPR, language, time zone, CPU threads, memory, touch points, cookies, DNT, colour scheme and user agent — local, copy-ready
+
+**Situation checklists (high-intent landing pages)**
+- `/before-a-call/` — 2-minute speaker, mic and webcam check before Zoom, Meet, Teams or a call
+- `/phone-audio-check/` — phone speaker, mic and vibration tests with a symptom → fix table
+- `/pc-audio-check/` — PC stereo, bass, headphones and mic checks + Windows/macOS settings
+- `/new-monitor-check/` — 5 ordered tests for a new monitor before the return window closes
 
 **Guides & trust**
 - `/guides/` — hub for every guide
@@ -72,8 +80,8 @@ A free, independent, ad-free speaker first-aid tool and device-check suite: guid
 - **Vibration assist** on supported Android devices (Vibration API): toggle chip, repeating pulse patterns per mode, stops on pause/stop; honest “not supported” state on iPhone/Safari
 - **Fuller, louder output:** harmonic periodic wave + soft-clip WaveShaper limiter, 80% default tool volume, max 1.0, boosted test tones (offline Water Eject RMS 0.052 → 0.448; peak 0.106 → 0.759)
 - **Download 30s WAV:** on-device render of the current mode and speaker side (44.1 kHz, 16-bit stereo, same harmonics/limiter) for offline playback — no upload
-- **Offline PWA:** installable web app manifest + service worker precaching all 46 pages and assets (85 cache entries); the full site works offline after the first visit
-- **27 device-check tools** under `/tools/`: Mic Test, Tone Generator, Vibration Test, Screen Resolution Checker, Dead Pixel Test, Keyboard Tester, Mouse Test, Webcam Test, Bass Test, Stereo Test, Headphone Test, Decibel Meter, Hearing Test, Touchscreen Test, Gamepad Tester, Mouse DPI & eDPI Calculator, Mouse Polling Rate Test, Speaker Sweep Test, Refresh Rate Test, Monitor Color Test, Backlight Bleed Test, PPI Calculator, Aspect Ratio Calculator, White Noise Generator, Online Voice Recorder, CPS Test and Spacebar Counter — each with its own article, FAQ, JSON-LD (SoftwareApplication + FAQPage + HowTo), related cards and mobile layout
+- **Offline PWA:** installable web app manifest + service worker precaching all 52 pages and assets (93 cache entries); the full site works offline after the first visit
+- **29 device-check tools** under `/tools/`: Mic Test, Tone Generator, Vibration Test, Screen Resolution Checker, Dead Pixel Test, Keyboard Tester, Mouse Test, Webcam Test, Bass Test, Stereo Test, Headphone Test, Decibel Meter, Hearing Test, Touchscreen Test, Gamepad Tester, Mouse DPI & eDPI Calculator, Mouse Polling Rate Test, Speaker Sweep Test, Refresh Rate Test, Monitor Color Test, Backlight Bleed Test, PPI Calculator, Aspect Ratio Calculator, White Noise Generator, Online Voice Recorder, CPS Test, Spacebar Counter, Phone Sensor Test and What Is My Browser — each with its own article, FAQ, JSON-LD (SoftwareApplication + FAQPage + HowTo), related cards and mobile layout; plus 4 situation checklists with FAQ + HowTo schema
 - Both / Left / Right speaker targeting via explicit **ChannelMerger hard L/R channel routing** (Left sends only the left channel, Right only the right channel), volume slider with conservative ceiling, pause/resume/stop, progress ring, audio-side scheduled stop. The UI notes that phones/OS which mix stereo to mono may still play both physical speakers — no browser tool can override that hardware mixing.
 - Result panel with Test left / Test right / Test both and a suggested next mode
 - Speaker test page and inline test section: 1 kHz → 500 Hz → 300 Hz tones per side + system voice test
@@ -101,7 +109,8 @@ bass-test/  stereo-test/  headphone-test/  decibel-meter/  hearing-test/
 touchscreen-test/  gamepad-test/  mouse-dpi-calculator/  mouse-polling-rate-test/
 speaker-sweep-test/  refresh-rate-test/  monitor-color-test/  backlight-bleed-test/
 ppi-calculator/  aspect-ratio-calculator/  white-noise-generator/  voice-recorder/
-cps-test/  spacebar-counter/
+cps-test/  spacebar-counter/  sensor-test/  what-is-my-browser/
+before-a-call/  phone-audio-check/  pc-audio-check/  new-monitor-check/
 404.html
 assets/styles.css          Shared light editorial utility theme
 assets/fonts/instrument-sans-var.woff2     Self-hosted Instrument Sans variable (no external requests)
@@ -136,6 +145,8 @@ assets/noise-generator.js  White/pink/brown noise generator with sleep timer
 assets/voice-recorder.js   MediaRecorder voice recorder with pause, playback and download
 assets/cps-test.js         Clicks-per-second test with local best score
 assets/spacebar-counter.js Spacebar/touch press counter with local best score
+assets/sensor-test.js      Phone accelerometer/gyroscope/tilt/compass test
+assets/browser-info.js     Browser/OS/device info detection + copy summary
 assets/ui.js               Opens TOC on desktop / keeps it collapsed on mobile; header dropdowns; registers service worker
 assets/img/favicon.svg     Favicon
 assets/img/logo-512.png    Organization logo for schema
