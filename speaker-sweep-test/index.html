@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Speaker Sweep Test – 20 Hz to 20 kHz Frequency Sweep</title>
+<meta name="description" content="Play a smooth 20 Hz → 20 kHz frequency sweep in your browser to find speaker rattles, dead spots and buzzing. Adjustable range, duration and volume.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="SHiXDtI53SYYm8fTX3sc0krsWfOMtBkuvkVCVTslmsc">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="canonical" href="https://onlinefixmyspeaker.github.io/speaker-sweep-test/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Online Fix My Speaker">
+<meta property="og:title" content="Speaker Sweep Test – 20 Hz to 20 kHz Frequency Sweep">
+<meta property="og:description" content="Play a smooth 20 Hz → 20 kHz frequency sweep in your browser to find speaker rattles, dead spots and buzzing. Adjustable range, duration and volume.">
+<meta property="og:url" content="https://onlinefixmyspeaker.github.io/speaker-sweep-test/">
+<meta property="og:image" content="https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Online Fix My Speaker — free browser speaker cleaning tool">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Speaker Sweep Test – 20 Hz to 20 kHz Frequency Sweep">
+<meta name="twitter:description" content="Play a smooth 20 Hz → 20 kHz frequency sweep in your browser to find speaker rattles, dead spots and buzzing. Adjustable range, duration and volume.">
+<meta name="twitter:image" content="https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Fix My Speaker">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preload" href="/assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://onlinefixmyspeaker.github.io/#website",
+      "url": "https://onlinefixmyspeaker.github.io/",
+      "name": "Online Fix My Speaker",
+      "alternateName": [
+        "Fix My Speaker Online",
+        "Online Speaker Repair",
+        "Speaker Fixer",
+        "Fix Speaker Online",
+        "Speaker Repair Tool",
+        "Online Audio Fix",
+        "Sound Fix Online",
+        "Speaker Troubleshooter",
+        "Audio Repair Online",
+        "Fix My Audio",
+        "Speaker Test & Fix",
+        "Online Sound Repair",
+        "Audio Problem Solver",
+        "Speaker Doctor",
+        "Sound Doctor Online",
+        "Speaker Rescue",
+        "Audio Fixer Online",
+        "Fix My Sound",
+        "Speaker Helper",
+        "Sound Repair Tool"
+      ],
+      "description": "Free browser tools to clean and test phone, laptop and Bluetooth speakers.",
+      "publisher": {
+        "@id": "https://onlinefixmyspeaker.github.io/#org"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://onlinefixmyspeaker.github.io/#org",
+      "name": "Online Fix My Speaker",
+      "alternateName": [
+        "Fix My Speaker Online",
+        "Online Speaker Repair",
+        "Speaker Fixer",
+        "Fix Speaker Online",
+        "Speaker Repair Tool",
+        "Online Audio Fix",
+        "Sound Fix Online",
+        "Speaker Troubleshooter",
+        "Audio Repair Online",
+        "Fix My Audio",
+        "Speaker Test & Fix",
+        "Online Sound Repair",
+        "Audio Problem Solver",
+        "Speaker Doctor",
+        "Sound Doctor Online",
+        "Speaker Rescue",
+        "Audio Fixer Online",
+        "Fix My Sound",
+        "Speaker Helper",
+        "Sound Repair Tool"
+      ],
+      "url": "https://onlinefixmyspeaker.github.io/",
+      "description": "Independent, ad-free project building open, browser-based speaker first-aid and testing tools.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://onlinefixmyspeaker.github.io/assets/img/logo-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/onlinefixmyspeaker/onlinefixmyspeaker.github.io"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://onlinefixmyspeaker.github.io/speaker-sweep-test/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://onlinefixmyspeaker.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://onlinefixmyspeaker.github.io/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Speaker Sweep Test: Find Rattles and Dead Spots, 20 Hz to 20 kHz",
+          "item": "https://onlinefixmyspeaker.github.io/speaker-sweep-test/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://onlinefixmyspeaker.github.io/speaker-sweep-test/#app",
+      "name": "Speaker Sweep Test",
+      "url": "https://onlinefixmyspeaker.github.io/speaker-sweep-test/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any modern web browser (iOS, Android, Windows, macOS, ChromeOS)",
+      "browserRequirements": "Requires JavaScript and the Web Audio API",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Full 20 Hz – 20 kHz sweep or focused bass / treble ranges",
+        "10, 20, 30 or 60-second sweeps with live frequency readout",
+        "Safe volume cap and one-click stop"
+      ],
+      "screenshot": "https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png",
+      "publisher": {
+        "@id": "https://onlinefixmyspeaker.github.io/#org"
+      },
+      "isPartOf": {
+        "@id": "https://onlinefixmyspeaker.github.io/#website"
+      },
+      "alternateName": [
+        "Frequency Sweep Test",
+        "Speaker Rattle Test",
+        "20Hz to 20kHz Sweep"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://onlinefixmyspeaker.github.io/speaker-sweep-test/#webpage",
+      "url": "https://onlinefixmyspeaker.github.io/speaker-sweep-test/",
+      "name": "Speaker Sweep Test – 20 Hz to 20 kHz Frequency Sweep",
+      "description": "Play a smooth 20 Hz → 20 kHz frequency sweep in your browser to find speaker rattles, dead spots and buzzing. Adjustable range, duration and volume.",
+      "isPartOf": {
+        "@id": "https://onlinefixmyspeaker.github.io/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png",
+        "width": 1200,
+        "height": 630
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "breadcrumb": {
+        "@id": "https://onlinefixmyspeaker.github.io/speaker-sweep-test/#breadcrumb"
+      },
+      "about": {
+        "@id": "https://onlinefixmyspeaker.github.io/speaker-sweep-test/#app"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://onlinefixmyspeaker.github.io/speaker-sweep-test/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does a frequency sweep test reveal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A sweep plays every frequency in a range in order, so you hear a speaker’s behaviour across the whole spectrum in one pass. Rattles, buzzing panels, a case vibrating on a table, or a note that suddenly sounds much quieter than its neighbours all stand out clearly during a sweep."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use the full range or a focused range?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with the full 20 Hz – 20 kHz range at low volume to get an overview. Then repeat with 20 Hz – 1 kHz (bass to mid) to look for rattles and warmth issues, or 1 kHz – 20 kHz (treble) to check clarity and high-frequency response. The 20 – 200 Hz sub-bass range is useful for subwoofers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do some notes sound much quieter during the sweep?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Small speakers cannot reproduce every frequency equally. A phone or laptop speaker naturally rolls off below about 150 Hz and may peak around 1–4 kHz. Deep nulls at one frequency are normal; a sudden drop at a single point in the mids may point to a damaged driver or a resonance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a sweep safe for my speakers and ears?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At low to moderate volume, yes. Because the sweep passes through very high frequencies, keep the volume around 30% and never use headphones at a loud level. Stop immediately if a tone feels painful or if the speaker starts rattling or distorting."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is this different from the tone generator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The tone generator holds one frequency that you control — useful for isolation and careful checks. The sweep changes frequency automatically, which is faster for scanning the whole range for rattles and peaks."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://onlinefixmyspeaker.github.io/speaker-sweep-test/#howto",
+      "name": "Speaker Sweep Test: Find Rattles and Dead Spots, 20 Hz to 20 kHz",
+      "description": "Play a smooth 20 Hz → 20 kHz frequency sweep in your browser to find speaker rattles, dead spots and buzzing. Adjustable range, duration and volume.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Set a low volume",
+          "text": "Start at the default 30% and keep system volume low. Use speakers on a firm surface for rattle checks; turn the volume down or take off headphones before the sweep enters the treble."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Choose range and duration",
+          "text": "Pick full range for an overview, or bass-to-mid, treble or sub-bass to focus. A 20-second sweep is a good balance between speed and detail."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Start the sweep and listen",
+          "text": "Press Start sweep and watch the live frequency readout. Listen for buzzing, rattles, crackles or notes that disappear at particular points."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Repeat to confirm",
+          "text": "Stop or let it finish, then repeat with another range or lower volume. If a rattle persists at low volume on a firm surface, suspect the speaker, grille or case."
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DH3CKL335"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-4DH3CKL335");
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/" aria-label="Online Fix My Speaker home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.8 6.4a8 8 0 0 1 0 11.2"/></svg></span>
+      <span class="brand-text">Online Fix My Speaker<small>Speaker fix &amp; device tests</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <details class="nav-dd">
+        <summary>Speaker Fix<svg class="dd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary>
+        <div class="nav-panel nav-panel-sm"><a href="/#tool"><span>Speaker Cleaning Tool</span><small>Water, dust, deep &amp; call cycles</small></a><a href="/water-eject-sound/"><span>Water Eject Sound</span><small>After rain, a splash or spill</small></a><a href="/speaker-dust-cleaner/"><span>Speaker Dust Cleaner</span><small>Gradual muffled sound</small></a><a href="/deep-clean/"><span>Deep Clean Speaker</span><small>Still muffled after one cycle</small></a><a href="/call-speaker-cleaner/"><span>Call Speaker Cleaner</span><small>Quiet calls, music sounds fine</small></a><a href="/speaker-test/"><span>Speaker Test</span><small>Left, right, both &amp; voice check</small></a><a href="/fix-my-speaker-iphone/"><span>Fix My iPhone Speaker</span><small>Silent mode, water &amp; routing</small></a><a href="/fix-my-speaker-android/"><span>Fix My Speaker on Android</span><small>Chrome, stereo &amp; settings</small></a></div>
+      </details>
+      <details class="nav-dd nav-dd-wide is-current">
+        <summary>Device Tests<svg class="dd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary>
+        <div class="nav-panel nav-panel-wide">
+          <div class="nav-panel-col"><span class="nav-eyebrow">Audio &amp; mic</span><a href="/mic-test/">Mic Test</a><a href="/tone-generator/">Tone Generator</a><a href="/speaker-sweep-test/" aria-current="page">Speaker Sweep Test</a><a href="/bass-test/">Bass Test</a><a href="/stereo-test/">Stereo Test</a><a href="/headphone-test/">Headphone Test</a><a href="/decibel-meter/">Decibel Meter</a><a href="/hearing-test/">Hearing Test</a><a href="/vibration-test/">Vibration Test</a><a href="/white-noise-generator/">White Noise Generator</a><a href="/voice-recorder/">Voice Recorder</a></div><div class="nav-panel-col"><span class="nav-eyebrow">Display &amp; camera</span><a href="/screen-resolution-checker/">Screen Resolution Checker</a><a href="/refresh-rate-test/">Refresh Rate Test</a><a href="/monitor-color-test/">Monitor Color Test</a><a href="/backlight-bleed-test/">Backlight Bleed Test</a><a href="/dead-pixel-test/">Dead Pixel Test</a><a href="/touchscreen-test/">Touchscreen Test</a><a href="/ppi-calculator/">PPI Calculator</a><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a><a href="/webcam-test/">Webcam Test</a></div><div class="nav-panel-col"><span class="nav-eyebrow">Input &amp; gaming</span><a href="/keyboard-tester/">Keyboard Tester</a><a href="/mouse-test/">Mouse Test</a><a href="/gamepad-test/">Gamepad Tester</a><a href="/mouse-dpi-calculator/">Mouse DPI &amp; eDPI Calculator</a><a href="/mouse-polling-rate-test/">Mouse Polling Rate Test</a><a href="/cps-test/">CPS Test</a><a href="/spacebar-counter/">Spacebar Counter</a></div>
+          <a class="nav-panel-all" href="/tools/" data-title="All device tools"><span>Browse all 27 device tools</span><small>Compare every audio, display, input and camera test</small></a>
+        </div>
+      </details>
+      <a href="/guides/">Guides</a>
+      <a href="/about/">About</a>
+      <a class="nav-cta" href="/#tool">Open cleaning tool<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </nav>
+    <details class="mobile-menu">
+      <summary aria-label="Open menu"><span></span></summary>
+      <nav aria-label="Mobile">
+      <a class="m-cta" href="/#tool"><span>Open cleaning tool</span><span aria-hidden="true">→</span></a>
+      <div class="m-group"><span class="m-eyebrow">Speaker fix</span><div class="m-grid"><a href="/#tool">Cleaning tool</a><a href="/water-eject-sound/">Water Eject</a><a href="/speaker-dust-cleaner/">Dust Cleaner</a><a href="/deep-clean/">Deep Clean</a><a href="/call-speaker-cleaner/">Call Speaker</a><a href="/speaker-test/">Speaker Test</a><a href="/fix-my-speaker-iphone/">Fix iPhone</a><a href="/fix-my-speaker-android/">Fix Android</a></div></div>
+      <div class="m-group"><span class="m-eyebrow">Device tests</span><div class="m-grid"><a href="/tools/">All 27 tools</a><a href="/mic-test/">Mic Test</a><a href="/tone-generator/">Tone Generator</a><a href="/keyboard-tester/">Keyboard Tester</a><a href="/mouse-test/">Mouse Test</a><a href="/gamepad-test/">Gamepad Tester</a><a href="/dead-pixel-test/">Dead Pixel Test</a><a href="/decibel-meter/">Decibel Meter</a></div></div>
+      <div class="m-group"><span class="m-eyebrow">More</span><div class="m-grid"><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div></div>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+<section class="hero tool-hero utility-hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-crumbs"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span> <a href="/tools/">Tools</a><span aria-hidden="true">/</span> <span aria-current="page">Speaker Sweep Test: Find Rattles and Dead Spots, 20 Hz to 20 kHz</span></nav></div>
+    <div class="hero-tool-wrap"><div class="tool-card util-card" id="sweepTool" data-state="idle">
+  <div class="tool-top">
+    <div class="tool-heading"><span class="tool-live" aria-hidden="true"></span><strong>Speaker Frequency Sweep</strong></div>
+    <span class="privacy-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>Runs locally<span class="pill-extra"> · No uploads</span></span>
+  </div>
+  <div class="util-body">
+    <div class="res-grid">
+      <div class="res-main"><span>Range</span><b id="sweepNow">20 Hz → 20 kHz</b><small>Logarithmic sine sweep</small></div>
+      <div class="res-main"><span>Current frequency</span><b id="sweepHz">—</b><small>Live readout while sweeping</small></div>
+    </div>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="sweepBar"></div></div>
+    <div class="tone-opts">
+      <label class="util-select"><span>Range</span><select id="sweepRange"><option value="full">Full range · 20 Hz – 20 kHz</option><option value="low">Bass to mid · 20 Hz – 1 kHz</option><option value="high">Treble · 1 kHz – 20 kHz</option><option value="sub">Sub-bass · 20 – 200 Hz</option></select></label>
+      <label class="util-select"><span>Duration</span><select id="sweepDur"><option value="10">10 seconds</option><option value="20" selected>20 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option></select></label>
+    </div>
+    <div class="tone-vol"><div class="field-label"><label for="sweepVol">Volume</label><output id="sweepVolOut" for="sweepVol">30%</output></div><input id="sweepVol" type="range" min="5" max="100" step="5" value="30"></div>
+    <p class="safety" id="sweepWarn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.8 19a1.4 1.4 0 0 0 1.2 2h16a1.4 1.4 0 0 0 1.2-2L12 3z"/><path d="M12 9v4M12 17h.01"/></svg><span>Keep the volume low — the sweep passes through very high frequencies. Use speakers rather than headphones for rattle checks, and stop if a tone feels harsh or painful.</span></p>
+    <div class="actions util-actions">
+      <button class="btn btn-primary" id="sweepStart" type="button">▶ Start sweep</button>
+      <button class="btn btn-ghost" id="sweepStop" type="button" disabled>■ Stop</button>
+    </div>
+    <p class="util-note" id="sweepStatus" aria-live="polite">Ready — full range 20 Hz → 20 kHz over 20 seconds. Press Start sweep to begin.</p>
+    <div class="error-note" id="sweepError" role="alert"></div>
+  </div>
+</div>
+<ul class="under-tool"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Full-range sweep</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Rattle finder</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Safe volume cap</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free</li></ul></div>
+    <div class="hero-copy center">
+      <h1 id="h1">Speaker Sweep Test: Find Rattles and Dead Spots, 20 Hz to 20 kHz</h1>
+      <p class="lede">A slow logarithmic sweep through the audible range is the best way to hear where a speaker struggles. Choose the range and duration, keep the volume low, and listen for buzzes, rattles or frequencies that vanish.</p>
+      <div class="hero-trust"><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Full 20 Hz – 20 kHz sweep or focused bass / treble ranges</span><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>10, 20, 30 or 60-second sweeps with live frequency readout</span><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Safe volume cap and one-click stop</span></div>
+      <p class="hero-updated">Updated 24 December 2026 · Free · No signup · Runs on your device</p>
+    </div>
+  </div>
+</section><section class="article-section"><div class="wrap"><div class="article-layout">
+  <article class="article-body"><p class="lead-in">A frequency sweep plays every note from deep bass to the top of hearing in one continuous glide. This free speaker sweep test moves smoothly from 20 Hz to 20 kHz — or a focused bass, treble or sub-bass range — so you can hear exactly where a speaker rattles, buzzes or drops out.</p>
+<h2 id="how-to-use">How to run a frequency sweep</h2>
+<div class="step-list">
+<div class="step-item"><div class="num">1</div><div><h3>Set a low starting volume</h3><p>Keep the tool at its default 30% and your device volume low. The sweep passes through very high frequencies that can sound piercing, so start quiet and turn down rather than up if anything feels harsh.</p></div></div>
+<div class="step-item"><div class="num">2</div><div><h3>Choose range and duration</h3><p>Use <strong>Full range · 20 Hz – 20 kHz</strong> for an overview, or pick <strong>Bass to mid</strong>, <strong>Treble</strong> or <strong>Sub-bass</strong> to zoom in. A 20-second sweep is a good balance; 10 seconds is quicker, 30–60 seconds gives more time to listen at each note.</p></div></div>
+<div class="step-item"><div class="num">3</div><div><h3>Press Start sweep and listen</h3><p>The frequency rises smoothly and the live readout shows where you are. Listen for buzzing, rattles, crackles or a note that suddenly becomes much quieter than its neighbours.</p></div></div>
+<div class="step-item"><div class="num">4</div><div><h3>Repeat to confirm</h3><p>When the sweep finishes or you press Stop, repeat with another range or lower volume. Rattles caused by a loose case or table disappear once you fix the surface; a speaker problem stays.</p></div></div>
+</div>
+<h2 id="ranges">Which range should I sweep?</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Range</th><th>What it checks</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td><strong>Full range · 20 Hz – 20 kHz</strong></td><td>Overall tonal balance from sub-bass to treble.</td><td>A first quick check of any speaker or headphone.</td></tr>
+<tr><td><strong>Bass to mid · 20 Hz – 1 kHz</strong></td><td>Low-end extension, cabinet rattles and warmth.</td><td>Laptop speakers, soundbars, bookshelf speakers.</td></tr>
+<tr><td><strong>Sub-bass · 20 – 200 Hz</strong></td><td>Deep bass and subwoofer output.</td><td>Subwoofers and large woofers; phones will be nearly silent.</td></tr>
+<tr><td><strong>Treble · 1 kHz – 20 kHz</strong></td><td>Clarity, hiss, sibilance and high-frequency distortion.</td><td>Headphones, tweeters and checking for a dull or muffled top end.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="what-you-hear">What the sweep tells you</h2>
+<ul>
+<li><strong>Constant buzz or rattle across many notes:</strong> often a loose phone case, a vibrating desk, a damaged grille or a torn driver surround. Remove the case, move the device to a firm surface and retest at lower volume.</li>
+<li><strong>A rattle at one narrow range:</strong> a resonance in the enclosure or a loose internal part. Note the frequency and confirm with the <a href="/tone-generator/">tone generator</a> or <a href="/bass-test/">bass test</a>.</li>
+<li><strong>Deep bass is silent:</strong> phones and small laptops usually cannot play below about 100–150 Hz at an audible level — that is expected. Compare with another device before calling it a fault.</li>
+<li><strong>Sudden volume dips at a single point:</strong> can be normal crossover behaviour, but a sharp notch in the mids may indicate a failing driver or a damaged grille.</li>
+<li><strong>Harshness in the treble:</strong> a sweep passes through frequencies where the ear is most sensitive (around 2–5 kHz). Some brightness is normal; pain or sharp crackle is not.</li>
+</ul>
+<h2 id="safety">Volume and hearing safety</h2>
+<p>Keep the volume low throughout. The sweep contains high frequencies that feel much louder than bass at the same setting, and a sudden change of range can make a quiet tone jump to an unexpectedly loud one. Stop immediately if a tone feels painful or leaves your ears ringing. For rattle hunting, speakers on a firm surface are safer and more revealing than headphones.</p>
+<div class="callout">
+<h3>Why a logarithmic sweep?</h3>
+<p>Human hearing perceives pitch logarithmically — the step from 20 Hz to 40 Hz sounds as large as the step from 1,000 Hz to 2,000 Hz. This tool therefore sweeps logarithmically, spending equal time in each octave instead of racing through the bass and lingering in the top octave.</p>
+</div>
+<h2 id="next">Related speaker checks</h2>
+<p>Found a rattle around a low note? Isolate it with the <a href="/bass-test/">bass test</a>. Suspect a channel or wiring issue? Run the <a href="/stereo-test/">stereo test</a>. Want to check one ear or driver at a time? Use the <a href="/headphone-test/">headphone test</a>. For muffled phone speakers after water or dust, start with the <a href="/">speaker cleaning tool</a> or browse all <a href="/tools/">device test tools</a>.</p><hr><h2 id="faq">Frequently asked questions</h2>
+<div class="faq">
+<details class="faq-item" open>
+  <summary>What does a frequency sweep test reveal?</summary>
+  <div class="a"><p>A sweep plays every frequency in a range in order, so you hear a speaker’s behaviour across the whole spectrum in one pass. Rattles, buzzing panels, a case vibrating on a table, or a note that suddenly sounds much quieter than its neighbours all stand out clearly during a sweep.</p></div>
+</details><details class="faq-item">
+  <summary>Should I use the full range or a focused range?</summary>
+  <div class="a"><p>Start with the full 20 Hz – 20 kHz range at low volume to get an overview. Then repeat with 20 Hz – 1 kHz (bass to mid) to look for rattles and warmth issues, or 1 kHz – 20 kHz (treble) to check clarity and high-frequency response. The 20 – 200 Hz sub-bass range is useful for subwoofers.</p></div>
+</details><details class="faq-item">
+  <summary>Why do some notes sound much quieter during the sweep?</summary>
+  <div class="a"><p>Small speakers cannot reproduce every frequency equally. A phone or laptop speaker naturally rolls off below about 150 Hz and may peak around 1–4 kHz. Deep nulls at one frequency are normal; a sudden drop at a single point in the mids may point to a damaged driver or a resonance.</p></div>
+</details><details class="faq-item">
+  <summary>Is a sweep safe for my speakers and ears?</summary>
+  <div class="a"><p>At low to moderate volume, yes. Because the sweep passes through very high frequencies, keep the volume around 30% and never use headphones at a loud level. Stop immediately if a tone feels painful or if the speaker starts rattling or distorting.</p></div>
+</details><details class="faq-item">
+  <summary>How is this different from the tone generator?</summary>
+  <div class="a"><p>The <a href="/tone-generator/">tone generator</a> holds one frequency that you control — useful for isolation and careful checks. The sweep changes frequency automatically, which is faster for scanning the whole range for rattles and peaks.</p></div>
+</details>
+</div></article>
+  <aside class="aside-toc"><details class="toc-box"><summary>On this page</summary><ul><li><a href="#how-to-use">How to run a frequency sweep</a></li><li><a href="#ranges">Which range should I sweep?</a></li><li><a href="#what-you-hear">What the sweep tells you</a></li><li><a href="#safety">Volume and hearing safety</a></li><li><a href="#next">Related speaker checks</a></li><li><a href="#faq">Frequently asked questions</a></li></ul></details></aside>
+</div></div></section><section class="related" aria-labelledby="rel-h">
+  <div class="wrap">
+    <div class="sec-head"><p class="kicker">Keep going</p><h2 id="rel-h">Related fixes &amp; guides</h2></div>
+    <div class="page-cards">
+      <a class="page-card" href="/tone-generator/">
+  <span class="tag">Audio tool</span>
+  <h3>Online Tone Generator</h3>
+  <p>Play any frequency from 20 Hz to 20 kHz with four waveforms, presets and exact Hz input.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/bass-test/">
+  <span class="tag">Audio tool</span>
+  <h3>Bass Test Online</h3>
+  <p>20–200 Hz bass tone, presets and an automatic sweep to test subwoofers and find rattles.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/speaker-test/">
+  <span class="tag">Diagnostic</span>
+  <h3>Speaker Test Online</h3>
+  <p>Left, both and right test tones plus a voice test to check balance, clarity and channel faults.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/stereo-test/">
+  <span class="tag">Audio tool</span>
+  <h3>Stereo Test Online</h3>
+  <p>Hard left/right routing, centre and out-of-phase tests with 440 Hz, 1 kHz and 165 Hz tones.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/headphone-test/">
+  <span class="tag">Audio tool</span>
+  <h3>Headphone Test Online</h3>
+  <p>Left ear, right ear, centre, pan sweep and 40 Hz bass checks in one console.</p>
+  <span class="more">Read more →</span>
+</a>
+    </div>
+  </div>
+</section><section class="cta-wrap" style="padding-top:6px">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Try the free speaker tool</h2>
+        <p>Four guided modes, left/right targeting, a built-in test and honest limits — all in your browser, with no app, upload or ad wall.</p>
+      </div>
+      <a class="btn" href="/#tool">Open the tool →</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-shell">
+      <div class="foot-cta">
+        <div class="foot-cta-copy">
+          <a class="foot-brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.8 6.4a8 8 0 0 1 0 11.2"/></svg></span>Online Fix My Speaker</a>
+          <p class="foot-mission">Free browser tools to clean, test and troubleshoot your speaker, microphone, screen and input devices. No app, no signup, nothing uploaded.</p>
+          <div class="foot-chips"><span>Runs on your device</span><span>27 test tools</span><span>No signup</span><span>Open source</span></div>
+        </div>
+        <div class="foot-cta-actions">
+          <a class="foot-btn" href="/#tool">Open cleaning tool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+          <a class="foot-textlink" href="/tools/">Browse all device tools</a>
+        </div>
+      </div>
+      <div class="foot-grid">
+        <div>
+          <h3 class="foot-h">Speaker fix</h3>
+          <ul>
+            <li><a href="/#tool">Speaker cleaning tool</a></li>
+            <li><a href="/water-eject-sound/">Water eject sound</a></li>
+            <li><a href="/speaker-dust-cleaner/">Speaker dust cleaner</a></li>
+            <li><a href="/deep-clean/">Deep clean speaker</a></li>
+            <li><a href="/call-speaker-cleaner/">Call speaker cleaner</a></li>
+            <li><a href="/speaker-test/">Speaker test</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="foot-h">Audio tests</h3>
+          <ul>
+            <li><a href="/mic-test/">Mic test</a></li>
+            <li><a href="/tone-generator/">Tone generator</a></li>
+            <li><a href="/bass-test/">Bass test</a></li>
+            <li><a href="/stereo-test/">Stereo test</a></li>
+            <li><a href="/headphone-test/">Headphone test</a></li>
+            <li><a href="/decibel-meter/">Decibel meter</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="foot-h">Device tests</h3>
+          <ul>
+            <li><a href="/tools/">All 27 device tools</a></li>
+            <li><a href="/keyboard-tester/">Keyboard tester</a></li>
+            <li><a href="/mouse-test/">Mouse test</a></li>
+            <li><a href="/gamepad-test/">Gamepad tester</a></li>
+            <li><a href="/dead-pixel-test/">Dead pixel test</a></li>
+            <li><a href="/touchscreen-test/">Touchscreen test</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="foot-h">Fix by device</h3>
+          <ul>
+            <li><a href="/fix-my-speaker-iphone/">Fix my iPhone speaker</a></li>
+            <li><a href="/fix-my-speaker-android/">Fix my speaker on Android</a></li>
+            <li><a href="/how-to-get-water-out-of-phone-speaker/">Get water out safely</a></li>
+            <li><a href="/speaker-muffled-after-water/">Muffled after water?</a></li>
+            <li><a href="/does-fix-my-speaker-work/">Does it actually work?</a></li>
+            <li><a href="/guides/">All guides</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="foot-h">Project</h3>
+          <ul>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/methodology/">Methodology</a></li>
+            <li><a href="/contact/">Contact &amp; support</a></li>
+            <li><a href="https://github.com/onlinefixmyspeaker/onlinefixmyspeaker.github.io" rel="noopener">GitHub source</a></li>
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="/terms/">Terms of use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Online Fix My Speaker · Independent project, not affiliated with Apple, Samsung or Google. Not a repair service.</span>
+        <span><a href="/disclaimer/">Disclaimer</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script defer src="/assets/ui.js"></script>
+<script defer src="/assets/sweep-test.js"></script>
+</body>
+</html>

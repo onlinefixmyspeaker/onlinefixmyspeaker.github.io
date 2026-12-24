@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aspect Ratio Calculator – 16:9, 4:3, 21:9 &amp; Custom</title>
+<meta name="description" content="Calculate aspect ratio from any width and height, plus matching standard sizes for 16:9, 16:10, 4:3, 21:9, 9:16 and custom screen or video dimensions.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="SHiXDtI53SYYm8fTX3sc0krsWfOMtBkuvkVCVTslmsc">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="canonical" href="https://onlinefixmyspeaker.github.io/aspect-ratio-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Online Fix My Speaker">
+<meta property="og:title" content="Aspect Ratio Calculator – 16:9, 4:3, 21:9 &amp; Custom">
+<meta property="og:description" content="Calculate aspect ratio from any width and height, plus matching standard sizes for 16:9, 16:10, 4:3, 21:9, 9:16 and custom screen or video dimensions.">
+<meta property="og:url" content="https://onlinefixmyspeaker.github.io/aspect-ratio-calculator/">
+<meta property="og:image" content="https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Online Fix My Speaker — free browser speaker cleaning tool">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aspect Ratio Calculator – 16:9, 4:3, 21:9 &amp; Custom">
+<meta name="twitter:description" content="Calculate aspect ratio from any width and height, plus matching standard sizes for 16:9, 16:10, 4:3, 21:9, 9:16 and custom screen or video dimensions.">
+<meta name="twitter:image" content="https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Fix My Speaker">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preload" href="/assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://onlinefixmyspeaker.github.io/#website",
+      "url": "https://onlinefixmyspeaker.github.io/",
+      "name": "Online Fix My Speaker",
+      "alternateName": [
+        "Fix My Speaker Online",
+        "Online Speaker Repair",
+        "Speaker Fixer",
+        "Fix Speaker Online",
+        "Speaker Repair Tool",
+        "Online Audio Fix",
+        "Sound Fix Online",
+        "Speaker Troubleshooter",
+        "Audio Repair Online",
+        "Fix My Audio",
+        "Speaker Test & Fix",
+        "Online Sound Repair",
+        "Audio Problem Solver",
+        "Speaker Doctor",
+        "Sound Doctor Online",
+        "Speaker Rescue",
+        "Audio Fixer Online",
+        "Fix My Sound",
+        "Speaker Helper",
+        "Sound Repair Tool"
+      ],
+      "description": "Free browser tools to clean and test phone, laptop and Bluetooth speakers.",
+      "publisher": {
+        "@id": "https://onlinefixmyspeaker.github.io/#org"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://onlinefixmyspeaker.github.io/#org",
+      "name": "Online Fix My Speaker",
+      "alternateName": [
+        "Fix My Speaker Online",
+        "Online Speaker Repair",
+        "Speaker Fixer",
+        "Fix Speaker Online",
+        "Speaker Repair Tool",
+        "Online Audio Fix",
+        "Sound Fix Online",
+        "Speaker Troubleshooter",
+        "Audio Repair Online",
+        "Fix My Audio",
+        "Speaker Test & Fix",
+        "Online Sound Repair",
+        "Audio Problem Solver",
+        "Speaker Doctor",
+        "Sound Doctor Online",
+        "Speaker Rescue",
+        "Audio Fixer Online",
+        "Fix My Sound",
+        "Speaker Helper",
+        "Sound Repair Tool"
+      ],
+      "url": "https://onlinefixmyspeaker.github.io/",
+      "description": "Independent, ad-free project building open, browser-based speaker first-aid and testing tools.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://onlinefixmyspeaker.github.io/assets/img/logo-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/onlinefixmyspeaker/onlinefixmyspeaker.github.io"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://onlinefixmyspeaker.github.io/aspect-ratio-calculator/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://onlinefixmyspeaker.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://onlinefixmyspeaker.github.io/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Aspect Ratio Calculator: Ratio, Decimal and Matching Sizes",
+          "item": "https://onlinefixmyspeaker.github.io/aspect-ratio-calculator/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://onlinefixmyspeaker.github.io/aspect-ratio-calculator/#app",
+      "name": "Aspect Ratio Calculator",
+      "url": "https://onlinefixmyspeaker.github.io/aspect-ratio-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any modern web browser (iOS, Android, Windows, macOS, ChromeOS)",
+      "browserRequirements": "Requires JavaScript and the Web Audio API",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Simplified ratio and decimal (width ÷ height)",
+        "Landscape, portrait or square orientation",
+        "Matching standard sizes for resizing video and images"
+      ],
+      "screenshot": "https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png",
+      "publisher": {
+        "@id": "https://onlinefixmyspeaker.github.io/#org"
+      },
+      "isPartOf": {
+        "@id": "https://onlinefixmyspeaker.github.io/#website"
+      },
+      "alternateName": [
+        "Screen Ratio Calculator",
+        "Video Aspect Ratio Calculator",
+        "Resize Calculator"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://onlinefixmyspeaker.github.io/aspect-ratio-calculator/#webpage",
+      "url": "https://onlinefixmyspeaker.github.io/aspect-ratio-calculator/",
+      "name": "Aspect Ratio Calculator – 16:9, 4:3, 21:9 & Custom",
+      "description": "Calculate aspect ratio from any width and height, plus matching standard sizes for 16:9, 16:10, 4:3, 21:9, 9:16 and custom screen or video dimensions.",
+      "isPartOf": {
+        "@id": "https://onlinefixmyspeaker.github.io/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png",
+        "width": 1200,
+        "height": 630
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "breadcrumb": {
+        "@id": "https://onlinefixmyspeaker.github.io/aspect-ratio-calculator/#breadcrumb"
+      },
+      "about": {
+        "@id": "https://onlinefixmyspeaker.github.io/aspect-ratio-calculator/#app"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://onlinefixmyspeaker.github.io/aspect-ratio-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I calculate aspect ratio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide both the width and height by their greatest common divisor. For 1920 × 1080, the greatest common divisor is 120, giving 16 : 9. The decimal form is simply width ÷ height (1.778 for 16:9). This calculator reduces the ratio automatically and handles unusual ratios by showing a decimal : 1 form."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What aspect ratio should I use for YouTube, Reels and TikTok?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standard YouTube and most monitors use 16:9 (1920 × 1080 or 3840 × 2160). Vertical short-form video — TikTok, Reels, Shorts — uses 9:16 (1080 × 1920). Square posts are 1:1, portrait feed posts are often 4:5 (1080 × 1350), and cinematic ultrawide is 21:9."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between aspect ratio and resolution?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Aspect ratio is the shape — the relationship between width and height. Resolution is the actual pixel count. 1280 × 720, 1920 × 1080 and 3840 × 2160 are all 16:9 but contain very different numbers of pixels. Two screens can share a ratio and still differ in sharpness (see the PPI calculator)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I resize without stretching an image?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep the aspect ratio locked: pick your target width and multiply by the ratio’s height ÷ width to get the correct height. For example, 16:9 at 1280 wide needs 1280 × 9 ÷ 16 = 720 high. If the target frame has a different ratio, crop instead of stretching so circles stay round and faces are not distorted."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are there so many phone and monitor ratios?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Manufacturers balance physical size, manufacturing yield and content formats. Classic monitors were 4:3 or 16:10, then 16:9 became the standard for TV and video, and phones moved from 16:9 to taller 18:9, 19.5:9 and 20:9 for more screen area in a hand-friendly width. Ultrawide monitors use 21:9 or 32:9 for immersive gaming and multitasking."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://onlinefixmyspeaker.github.io/aspect-ratio-calculator/#howto",
+      "name": "Aspect Ratio Calculator: Ratio, Decimal and Matching Sizes",
+      "description": "Calculate aspect ratio from any width and height, plus matching standard sizes for 16:9, 16:10, 4:3, 21:9, 9:16 and custom screen or video dimensions.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter width and height",
+          "text": "Type any pixel dimensions, such as 1920 and 1080 for Full HD, or 1080 and 1350 for a 4:5 portrait post."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Or tap a common ratio",
+          "text": "Use the preset buttons to load 16:9, 16:10, 4:3, 21:9, 3:2, 9:16, 4:5 or 1:1 instantly."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Read the ratio and orientation",
+          "text": "The simplified ratio, decimal value and orientation (landscape, portrait or square) update live."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Pick a matching size",
+          "text": "Use the size chips below to find standard sizes with the same shape for resizing video, thumbnails or wallpapers without distortion."
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DH3CKL335"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-4DH3CKL335");
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/" aria-label="Online Fix My Speaker home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.8 6.4a8 8 0 0 1 0 11.2"/></svg></span>
+      <span class="brand-text">Online Fix My Speaker<small>Speaker fix &amp; device tests</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <details class="nav-dd">
+        <summary>Speaker Fix<svg class="dd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary>
+        <div class="nav-panel nav-panel-sm"><a href="/#tool"><span>Speaker Cleaning Tool</span><small>Water, dust, deep &amp; call cycles</small></a><a href="/water-eject-sound/"><span>Water Eject Sound</span><small>After rain, a splash or spill</small></a><a href="/speaker-dust-cleaner/"><span>Speaker Dust Cleaner</span><small>Gradual muffled sound</small></a><a href="/deep-clean/"><span>Deep Clean Speaker</span><small>Still muffled after one cycle</small></a><a href="/call-speaker-cleaner/"><span>Call Speaker Cleaner</span><small>Quiet calls, music sounds fine</small></a><a href="/speaker-test/"><span>Speaker Test</span><small>Left, right, both &amp; voice check</small></a><a href="/fix-my-speaker-iphone/"><span>Fix My iPhone Speaker</span><small>Silent mode, water &amp; routing</small></a><a href="/fix-my-speaker-android/"><span>Fix My Speaker on Android</span><small>Chrome, stereo &amp; settings</small></a></div>
+      </details>
+      <details class="nav-dd nav-dd-wide is-current">
+        <summary>Device Tests<svg class="dd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary>
+        <div class="nav-panel nav-panel-wide">
+          <div class="nav-panel-col"><span class="nav-eyebrow">Audio &amp; mic</span><a href="/mic-test/">Mic Test</a><a href="/tone-generator/">Tone Generator</a><a href="/speaker-sweep-test/">Speaker Sweep Test</a><a href="/bass-test/">Bass Test</a><a href="/stereo-test/">Stereo Test</a><a href="/headphone-test/">Headphone Test</a><a href="/decibel-meter/">Decibel Meter</a><a href="/hearing-test/">Hearing Test</a><a href="/vibration-test/">Vibration Test</a><a href="/white-noise-generator/">White Noise Generator</a><a href="/voice-recorder/">Voice Recorder</a></div><div class="nav-panel-col"><span class="nav-eyebrow">Display &amp; camera</span><a href="/screen-resolution-checker/">Screen Resolution Checker</a><a href="/refresh-rate-test/">Refresh Rate Test</a><a href="/monitor-color-test/">Monitor Color Test</a><a href="/backlight-bleed-test/">Backlight Bleed Test</a><a href="/dead-pixel-test/">Dead Pixel Test</a><a href="/touchscreen-test/">Touchscreen Test</a><a href="/ppi-calculator/">PPI Calculator</a><a href="/aspect-ratio-calculator/" aria-current="page">Aspect Ratio Calculator</a><a href="/webcam-test/">Webcam Test</a></div><div class="nav-panel-col"><span class="nav-eyebrow">Input &amp; gaming</span><a href="/keyboard-tester/">Keyboard Tester</a><a href="/mouse-test/">Mouse Test</a><a href="/gamepad-test/">Gamepad Tester</a><a href="/mouse-dpi-calculator/">Mouse DPI &amp; eDPI Calculator</a><a href="/mouse-polling-rate-test/">Mouse Polling Rate Test</a><a href="/cps-test/">CPS Test</a><a href="/spacebar-counter/">Spacebar Counter</a></div>
+          <a class="nav-panel-all" href="/tools/" data-title="All device tools"><span>Browse all 27 device tools</span><small>Compare every audio, display, input and camera test</small></a>
+        </div>
+      </details>
+      <a href="/guides/">Guides</a>
+      <a href="/about/">About</a>
+      <a class="nav-cta" href="/#tool">Open cleaning tool<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </nav>
+    <details class="mobile-menu">
+      <summary aria-label="Open menu"><span></span></summary>
+      <nav aria-label="Mobile">
+      <a class="m-cta" href="/#tool"><span>Open cleaning tool</span><span aria-hidden="true">→</span></a>
+      <div class="m-group"><span class="m-eyebrow">Speaker fix</span><div class="m-grid"><a href="/#tool">Cleaning tool</a><a href="/water-eject-sound/">Water Eject</a><a href="/speaker-dust-cleaner/">Dust Cleaner</a><a href="/deep-clean/">Deep Clean</a><a href="/call-speaker-cleaner/">Call Speaker</a><a href="/speaker-test/">Speaker Test</a><a href="/fix-my-speaker-iphone/">Fix iPhone</a><a href="/fix-my-speaker-android/">Fix Android</a></div></div>
+      <div class="m-group"><span class="m-eyebrow">Device tests</span><div class="m-grid"><a href="/tools/">All 27 tools</a><a href="/mic-test/">Mic Test</a><a href="/tone-generator/">Tone Generator</a><a href="/keyboard-tester/">Keyboard Tester</a><a href="/mouse-test/">Mouse Test</a><a href="/gamepad-test/">Gamepad Tester</a><a href="/dead-pixel-test/">Dead Pixel Test</a><a href="/decibel-meter/">Decibel Meter</a></div></div>
+      <div class="m-group"><span class="m-eyebrow">More</span><div class="m-grid"><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div></div>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+<section class="hero tool-hero utility-hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-crumbs"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span> <a href="/tools/">Tools</a><span aria-hidden="true">/</span> <span aria-current="page">Aspect Ratio Calculator: Ratio, Decimal and Matching Sizes</span></nav></div>
+    <div class="hero-tool-wrap"><div class="tool-card util-card" id="aspTool" data-state="idle">
+  <div class="tool-top">
+    <div class="tool-heading"><span class="tool-live" aria-hidden="true"></span><strong>Aspect Ratio Calculator</strong></div>
+    <span class="privacy-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>Runs locally<span class="pill-extra"> · No uploads</span></span>
+  </div>
+  <div class="util-body">
+    <div class="edpi-grid">
+      <label class="edpi-field"><span>Width (pixels)</span><input id="aspW" class="num-input" type="number" min="1" step="1" value="1920" inputmode="numeric"></label>
+      <label class="edpi-field"><span>Height (pixels)</span><input id="aspH" class="num-input" type="number" min="1" step="1" value="1080" inputmode="numeric"></label>
+    </div>
+    <div class="tone-presets" role="group" aria-label="Common aspect ratios"><button type="button" class="mini-btn" data-aspect="16:9">16 : 9</button><button type="button" class="mini-btn" data-aspect="16:10">16 : 10</button><button type="button" class="mini-btn" data-aspect="4:3">4 : 3</button><button type="button" class="mini-btn" data-aspect="21:9">21 : 9</button><button type="button" class="mini-btn" data-aspect="3:2">3 : 2</button><button type="button" class="mini-btn" data-aspect="9:16">9 : 16</button><button type="button" class="mini-btn" data-aspect="4:5">4 : 5</button><button type="button" class="mini-btn" data-aspect="1:1">1 : 1</button></div>
+    <div class="res-grid">
+      <div class="res-main"><span>Aspect ratio</span><b id="aspRatio">16 : 9</b><small id="aspDec">1.778 (width ÷ height)</small></div>
+      <div class="res-main"><span>Orientation</span><b id="aspOrient">Landscape</b><small>Matching standard sizes below</small></div>
+    </div>
+    <div class="size-chips" id="aspSizes" aria-live="polite"></div>
+    <p class="util-note">Type any width and height, or tap a common ratio. The chips show standard sizes that share the same shape — useful for resizing video, thumbnails and wallpapers without stretching.</p>
+  </div>
+</div>
+<ul class="under-tool"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ratio &amp; decimal</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Matching sizes</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No app</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free</li></ul></div>
+    <div class="hero-copy center">
+      <h1 id="h1">Aspect Ratio Calculator: Ratio, Decimal and Matching Sizes</h1>
+      <p class="lede">Need to know whether a size is 16:9, 21:9 or something unusual, or what height matches a given width? Enter width and height to get the simplified ratio and decimal, plus a set of standard sizes that share the same shape.</p>
+      <div class="hero-trust"><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Simplified ratio and decimal (width ÷ height)</span><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Landscape, portrait or square orientation</span><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Matching standard sizes for resizing video and images</span></div>
+      <p class="hero-updated">Updated 24 December 2026 · Free · No signup · Runs on your device</p>
+    </div>
+  </div>
+</section><section class="article-section"><div class="wrap"><div class="article-layout">
+  <article class="article-body"><p class="lead-in">Is that size 16:9 or 16:10? What height matches a 1280-pixel-wide thumbnail? This free aspect ratio calculator turns any width and height into a simplified ratio and decimal, tells you the orientation, and lists standard sizes that share the same shape so you can resize without stretching.</p>
+<h2 id="how-to-use">How to use the aspect ratio calculator</h2>
+<div class="step-list">
+<div class="step-item"><div class="num">1</div><div><h3>Enter width and height</h3><p>Type any dimensions in pixels — for example 1920 × 1080 for Full HD, 1080 × 1350 for a 4:5 portrait post, or 3440 × 1440 for an ultrawide monitor.</p></div></div>
+<div class="step-item"><div class="num">2</div><div><h3>Or tap a common ratio</h3><p>The preset buttons load 16:9, 16:10, 4:3, 21:9, 3:2, 9:16, 4:5 and 1:1 instantly — handy when you want to see matching sizes for a known shape.</p></div></div>
+<div class="step-item"><div class="num">3</div><div><h3>Read the ratio and orientation</h3><p>The simplified ratio (like 16 : 9), the decimal value (width ÷ height) and whether the shape is landscape, portrait or square update live.</p></div></div>
+<div class="step-item"><div class="num">4</div><div><h3>Use the matching size chips</h3><p>The chips show standard sizes with the same ratio based on 720, 1080, 1440 and 2160 pixels on the short side — ready to reuse for wallpapers, video exports or thumbnails.</p></div></div>
+</div>
+<h2 id="formula">How aspect ratio is calculated</h2>
+<div class="callout">
+<h3>Reduce the ratio with the greatest common divisor</h3>
+<p>Find the largest number that divides both width and height evenly, then divide both by it.</p>
+<p><strong>1920 × 1080:</strong> GCD is 120 → 1920 ÷ 120 = 16 and 1080 ÷ 120 = 9 → <strong>16 : 9</strong>. Decimal: 1920 ÷ 1080 = <strong>1.778</strong>.</p>
+<p><strong>1080 × 1920:</strong> the same shape rotated → <strong>9 : 16</strong>, decimal 0.5625. For a target width, multiply by height ÷ width to keep the shape: 1280 × (9 ÷ 16) = 720 → <strong>1280 × 720</strong>.</p>
+</div>
+<h2 id="common-ratios">Common aspect ratios and where they are used</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Ratio</th><th>Decimal</th><th>Typical use</th><th>Common sizes</th></tr></thead>
+<tbody>
+<tr><td><strong>16 : 9</strong></td><td>1.778</td><td>Monitors, TVs, YouTube, most video</td><td>1280 × 720 · 1920 × 1080 · 2560 × 1440 · 3840 × 2160</td></tr>
+<tr><td><strong>16 : 10</strong></td><td>1.600</td><td>Productivity laptops and monitors</td><td>1280 × 800 · 1920 × 1200 · 2560 × 1600</td></tr>
+<tr><td><strong>4 : 3</strong></td><td>1.333</td><td>Older monitors, tablets, presentations</td><td>1024 × 768 · 1600 × 1200</td></tr>
+<tr><td><strong>21 : 9</strong></td><td>2.333</td><td>Ultrawide gaming and cinema monitors</td><td>2560 × 1080 · 3440 × 1440</td></tr>
+<tr><td><strong>3 : 2</strong></td><td>1.500</td><td>DSLR photos, some tablets and laptops</td><td>1500 × 1000 · 3000 × 2000</td></tr>
+<tr><td><strong>9 : 16</strong></td><td>0.563</td><td>TikTok, Reels, Shorts, phone screens</td><td>720 × 1280 · 1080 × 1920</td></tr>
+<tr><td><strong>4 : 5</strong></td><td>0.800</td><td>Portrait social feed posts</td><td>864 × 1080 · 1080 × 1350</td></tr>
+<tr><td><strong>1 : 1</strong></td><td>1.000</td><td>Square posts and profile images</td><td>1080 × 1080 · 2048 × 2048</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="resolution-vs-ratio">Aspect ratio is not resolution</h2>
+<p>Aspect ratio is the shape; resolution is how many pixels fill it. A 1280 × 720 webcam, a 1920 × 1080 monitor and a 4K TV are all 16:9, but the 4K screen has nine times as many pixels as the 720p one. The amount of detail depends on resolution and pixel density — check the <a href="/ppi-calculator/">PPI calculator</a> to compare sharpness between screens. Aspect ratio tells you whether content fits without black bars or stretching.</p>
+<h2 id="resize">Resizing and cropping without distortion</h2>
+<ul>
+<li><strong>To keep the whole image:</strong> lock the ratio. Choose a target width and compute the height (height = width × ratio height ÷ width), or use the chips above.</li>
+<li><strong>To fit a different frame (letterboxing or pillarboxing):</strong> keep the full image and add black or blurred bars. Standard video players and editors do this automatically when they “fit” content.</li>
+<li><strong>To fill a different frame:</strong> crop the excess instead of stretching. For example, turning 16:9 into 9:16 means cropping the sides heavily — frame the subject in the centre before shooting vertical video.</li>
+<li><strong>Wallpapers:</strong> match the display’s exact ratio (1920 × 1080 for 16:9, 3440 × 1440 for 21:9). A slightly different ratio gets cropped or stretched.</li>
+</ul>
+<div class="callout blue">
+<h3>Why phones are taller than 16:9</h3>
+<p>Modern phones use ratios like 19.5:9 or 20:9 to fit a larger screen into a hand-friendly width when held upright. Nearly all video is still 16:9, so vertical videos and apps fill the screen while landscape movies show slim black bars at the sides. That is normal, not a bug in the phone.</p>
+</div>
+<h2 id="more">Related tools</h2>
+<p>See what your screen reports with the <a href="/screen-resolution-checker/">screen resolution checker</a>, calculate sharpness with the <a href="/ppi-calculator/">PPI calculator</a>, inspect a panel with the <a href="/dead-pixel-test/">dead pixel test</a>, or explore all <a href="/tools/">device test tools</a>.</p><hr><h2 id="faq">Frequently asked questions</h2>
+<div class="faq">
+<details class="faq-item" open>
+  <summary>How do I calculate aspect ratio?</summary>
+  <div class="a"><p>Divide both the width and height by their greatest common divisor. For 1920 × 1080, the greatest common divisor is 120, giving 16 : 9. The decimal form is simply width ÷ height (1.778 for 16:9). This calculator reduces the ratio automatically and handles unusual ratios by showing a decimal : 1 form.</p></div>
+</details><details class="faq-item">
+  <summary>What aspect ratio should I use for YouTube, Reels and TikTok?</summary>
+  <div class="a"><p>Standard YouTube and most monitors use 16:9 (1920 × 1080 or 3840 × 2160). Vertical short-form video — TikTok, Reels, Shorts — uses 9:16 (1080 × 1920). Square posts are 1:1, portrait feed posts are often 4:5 (1080 × 1350), and cinematic ultrawide is 21:9.</p></div>
+</details><details class="faq-item">
+  <summary>What is the difference between aspect ratio and resolution?</summary>
+  <div class="a"><p>Aspect ratio is the shape — the relationship between width and height. Resolution is the actual pixel count. 1280 × 720, 1920 × 1080 and 3840 × 2160 are all 16:9 but contain very different numbers of pixels. Two screens can share a ratio and still differ in sharpness (see the <a href="/ppi-calculator/">PPI calculator</a>).</p></div>
+</details><details class="faq-item">
+  <summary>How do I resize without stretching an image?</summary>
+  <div class="a"><p>Keep the aspect ratio locked: pick your target width and multiply by the ratio’s height ÷ width to get the correct height. For example, 16:9 at 1280 wide needs 1280 × 9 ÷ 16 = 720 high. If the target frame has a different ratio, crop instead of stretching so circles stay round and faces are not distorted.</p></div>
+</details><details class="faq-item">
+  <summary>Why are there so many phone and monitor ratios?</summary>
+  <div class="a"><p>Manufacturers balance physical size, manufacturing yield and content formats. Classic monitors were 4:3 or 16:10, then 16:9 became the standard for TV and video, and phones moved from 16:9 to taller 18:9, 19.5:9 and 20:9 for more screen area in a hand-friendly width. Ultrawide monitors use 21:9 or 32:9 for immersive gaming and multitasking.</p></div>
+</details>
+</div></article>
+  <aside class="aside-toc"><details class="toc-box"><summary>On this page</summary><ul><li><a href="#how-to-use">How to use the aspect ratio calculator</a></li><li><a href="#formula">How aspect ratio is calculated</a></li><li><a href="#common-ratios">Common aspect ratios and where they are used</a></li><li><a href="#resolution-vs-ratio">Aspect ratio is not resolution</a></li><li><a href="#resize">Resizing and cropping without distortion</a></li><li><a href="#more">Related tools</a></li><li><a href="#faq">Frequently asked questions</a></li></ul></details></aside>
+</div></div></section><section class="related" aria-labelledby="rel-h">
+  <div class="wrap">
+    <div class="sec-head"><p class="kicker">Keep going</p><h2 id="rel-h">Related fixes &amp; guides</h2></div>
+    <div class="page-cards">
+      <a class="page-card" href="/screen-resolution-checker/">
+  <span class="tag">Display tool</span>
+  <h3>Screen Resolution Checker</h3>
+  <p>Screen resolution, physical pixels, viewport, DPR, aspect ratio and refresh estimate — live.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/ppi-calculator/">
+  <span class="tag">Display tool</span>
+  <h3>PPI Calculator</h3>
+  <p>Pixels per inch, dot pitch and megapixels from resolution and diagonal — plus presets.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/dead-pixel-test/">
+  <span class="tag">Display tool</span>
+  <h3>Dead Pixel Test</h3>
+  <p>Fullscreen solid colours to spot dead or stuck pixels, plus a 20-second stuck-pixel fixer.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/refresh-rate-test/">
+  <span class="tag">Display tool</span>
+  <h3>Refresh Rate Test</h3>
+  <p>Measure your display’s Hz, frame interval and watch a moving-block smoothness test.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/monitor-color-test/">
+  <span class="tag">Display tool</span>
+  <h3>Monitor Color Test</h3>
+  <p>Gray ramps, 11 steps, RGB color bars and black/white clipping patterns in fullscreen.</p>
+  <span class="more">Read more →</span>
+</a>
+    </div>
+  </div>
+</section><section class="cta-wrap" style="padding-top:6px">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Try the free speaker tool</h2>
+        <p>Four guided modes, left/right targeting, a built-in test and honest limits — all in your browser, with no app, upload or ad wall.</p>
+      </div>
+      <a class="btn" href="/#tool">Open the tool →</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-shell">
+      <div class="foot-cta">
+        <div class="foot-cta-copy">
+          <a class="foot-brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.8 6.4a8 8 0 0 1 0 11.2"/></svg></span>Online Fix My Speaker</a>
+          <p class="foot-mission">Free browser tools to clean, test and troubleshoot your speaker, microphone, screen and input devices. No app, no signup, nothing uploaded.</p>
+          <div class="foot-chips"><span>Runs on your device</span><span>27 test tools</span><span>No signup</span><span>Open source</span></div>
+        </div>
+        <div class="foot-cta-actions">
+          <a class="foot-btn" href="/#tool">Open cleaning tool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+          <a class="foot-textlink" href="/tools/">Browse all device tools</a>
+        </div>
+      </div>
+      <div class="foot-grid">
+        <div>
+          <h3 class="foot-h">Speaker fix</h3>
+          <ul>
+            <li><a href="/#tool">Speaker cleaning tool</a></li>
+            <li><a href="/water-eject-sound/">Water eject sound</a></li>
+            <li><a href="/speaker-dust-cleaner/">Speaker dust cleaner</a></li>
+            <li><a href="/deep-clean/">Deep clean speaker</a></li>
+            <li><a href="/call-speaker-cleaner/">Call speaker cleaner</a></li>
+            <li><a href="/speaker-test/">Speaker test</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="foot-h">Audio tests</h3>
+          <ul>
+            <li><a href="/mic-test/">Mic test</a></li>
+            <li><a href="/tone-generator/">Tone generator</a></li>
+            <li><a href="/bass-test/">Bass test</a></li>
+            <li><a href="/stereo-test/">Stereo test</a></li>
+            <li><a href="/headphone-test/">Headphone test</a></li>
+            <li><a href="/decibel-meter/">Decibel meter</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="foot-h">Device tests</h3>
+          <ul>
+            <li><a href="/tools/">All 27 device tools</a></li>
+            <li><a href="/keyboard-tester/">Keyboard tester</a></li>
+            <li><a href="/mouse-test/">Mouse test</a></li>
+            <li><a href="/gamepad-test/">Gamepad tester</a></li>
+            <li><a href="/dead-pixel-test/">Dead pixel test</a></li>
+            <li><a href="/touchscreen-test/">Touchscreen test</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="foot-h">Fix by device</h3>
+          <ul>
+            <li><a href="/fix-my-speaker-iphone/">Fix my iPhone speaker</a></li>
+            <li><a href="/fix-my-speaker-android/">Fix my speaker on Android</a></li>
+            <li><a href="/how-to-get-water-out-of-phone-speaker/">Get water out safely</a></li>
+            <li><a href="/speaker-muffled-after-water/">Muffled after water?</a></li>
+            <li><a href="/does-fix-my-speaker-work/">Does it actually work?</a></li>
+            <li><a href="/guides/">All guides</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="foot-h">Project</h3>
+          <ul>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/methodology/">Methodology</a></li>
+            <li><a href="/contact/">Contact &amp; support</a></li>
+            <li><a href="https://github.com/onlinefixmyspeaker/onlinefixmyspeaker.github.io" rel="noopener">GitHub source</a></li>
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="/terms/">Terms of use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Online Fix My Speaker · Independent project, not affiliated with Apple, Samsung or Google. Not a repair service.</span>
+        <span><a href="/disclaimer/">Disclaimer</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script defer src="/assets/ui.js"></script>
+<script defer src="/assets/aspect-calc.js"></script>
+</body>
+</html>

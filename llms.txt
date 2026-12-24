@@ -31,6 +31,16 @@
 - [Gamepad Tester Online](https://onlinefixmyspeaker.github.io/gamepad-test/): Gamepad API buttons, analog sticks/triggers, drift readout, controller name and mapping, and a 400 ms dual-rumble test where supported.
 - [Mouse DPI & eDPI Calculator](https://onlinefixmyspeaker.github.io/mouse-dpi-calculator/): Converts DPI × in-game sensitivity into eDPI and cm/360° for Valorant, CS2, Overwatch 2 and Apex Legends.
 - [Mouse Polling Rate Test](https://onlinefixmyspeaker.github.io/mouse-polling-rate-test/): 2.5-second raw pointer event test that estimates mouse report rate and snaps to 125–8000 Hz common values.
+- [Speaker Sweep Test](https://onlinefixmyspeaker.github.io/speaker-sweep-test/): Logarithmic 20 Hz → 20 kHz sweep with full/bass/treble/sub ranges, 10–60 s duration and live frequency readout for finding rattles and dead spots.
+- [Refresh Rate Test](https://onlinefixmyspeaker.github.io/refresh-rate-test/): 1.5-second animation-frame measurement in Hz with median frame interval and a moving-block motion smoothness check.
+- [Monitor Color Test](https://onlinefixmyspeaker.github.io/monitor-color-test/): Fullscreen gray ramp, 11 gray steps, RGB color bars, single-channel ramps, shadow and highlight clipping patterns.
+- [Backlight Bleed Test](https://onlinefixmyspeaker.github.io/backlight-bleed-test/): Fullscreen black, dark gray, gray and white screens to inspect backlight bleed, IPS glow, clouding and dust.
+- [PPI Calculator](https://onlinefixmyspeaker.github.io/ppi-calculator/): Pixels per inch, dot pitch in mm, megapixels and aspect ratio from resolution and diagonal, with monitor presets.
+- [Aspect Ratio Calculator](https://onlinefixmyspeaker.github.io/aspect-ratio-calculator/): Simplified ratio, decimal, orientation and matching standard sizes for any width and height.
+- [White Noise Generator](https://onlinefixmyspeaker.github.io/white-noise-generator/): Live white, pink and brown noise generated with Web Audio, volume control and a 5–60 minute sleep timer.
+- [Online Voice Recorder](https://onlinefixmyspeaker.github.io/voice-recorder/): Local MediaRecorder voice recording with pause/resume, timer, playback and download; audio never uploaded.
+- [CPS Test](https://onlinefixmyspeaker.github.io/cps-test/): Clicks-per-second test for 1, 5, 10 and 30 seconds with live count, rating and local best score.
+- [Spacebar Counter](https://onlinefixmyspeaker.github.io/spacebar-counter/): Counts SPACEBAR presses (or pad taps on touchscreens) in 10, 30 or 60 seconds with live CPS and best score.
 
 ## Guides
 
@@ -46,7 +56,7 @@
 - [About](https://onlinefixmyspeaker.github.io/about/): Independent, ad-free, open-source project and editorial principles.
 - [Methodology](https://onlinefixmyspeaker.github.io/methodology/): How frequencies, claims, sources, safety limits and corrections are handled.
 - [Contact & support](https://onlinefixmyspeaker.github.io/contact/): Public GitHub issue tracker for bugs, corrections and features.
-- [Privacy Policy](https://onlinefixmyspeaker.github.io/privacy/): No accounts, ads or uploads; optional Mic Test, Decibel Meter and Webcam Test request permission only when started and process locally; Google Analytics 4 (G-4DH3CKL335) counts visits; settings stay in localStorage.
+- [Privacy Policy](https://onlinefixmyspeaker.github.io/privacy/): No accounts, ads or uploads; optional Mic Test, Decibel Meter, Voice Recorder and Webcam Test request permission only when started and process locally; Google Analytics 4 (G-4DH3CKL335) counts visits; settings stay in localStorage.
 - [Terms of Use](https://onlinefixmyspeaker.github.io/terms/) · [Disclaimer](https://onlinefixmyspeaker.github.io/disclaimer/)
 
 ## Scope and safety

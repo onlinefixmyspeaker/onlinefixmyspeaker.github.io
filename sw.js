@@ -1,7 +1,7 @@
 /* Online Fix My Speaker — offline service worker.
    Pages: network-first so updates show immediately, cached copy as offline fallback.
    Static assets: cache-first (versioned cache name changes on every build). */
-const VERSION = "900758b794";
+const VERSION = "f7ec60885a";
 const CACHE = "ofms-" + VERSION;
 const CORE = [
   "/",
@@ -28,6 +28,16 @@ const CORE = [
   "/gamepad-test/",
   "/mouse-dpi-calculator/",
   "/mouse-polling-rate-test/",
+  "/speaker-sweep-test/",
+  "/refresh-rate-test/",
+  "/monitor-color-test/",
+  "/backlight-bleed-test/",
+  "/ppi-calculator/",
+  "/aspect-ratio-calculator/",
+  "/white-noise-generator/",
+  "/voice-recorder/",
+  "/cps-test/",
+  "/spacebar-counter/",
   "/fix-my-speaker-iphone/",
   "/fix-my-speaker-android/",
   "/does-fix-my-speaker-work/",
@@ -63,6 +73,16 @@ const CORE = [
   "/assets/gamepad-test.js",
   "/assets/edpi-calc.js",
   "/assets/polling-test.js",
+  "/assets/sweep-test.js",
+  "/assets/refresh-test.js",
+  "/assets/monitor-color.js",
+  "/assets/backlight-test.js",
+  "/assets/ppi-calc.js",
+  "/assets/aspect-calc.js",
+  "/assets/noise-generator.js",
+  "/assets/voice-recorder.js",
+  "/assets/cps-test.js",
+  "/assets/spacebar-counter.js",
   "/assets/img/favicon.svg",
   "/assets/img/icon-192.png",
   "/assets/img/icon-512.png",
