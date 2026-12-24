@@ -1,7 +1,7 @@
 /* Online Fix My Speaker — offline service worker.
    Pages: network-first so updates show immediately, cached copy as offline fallback.
    Static assets: cache-first (versioned cache name changes on every build). */
-const VERSION = "14be3adf1a";
+const VERSION = "fc7c0b4ed9";
 const CACHE = "ofms-" + VERSION;
 const CORE = [
   "/",
@@ -44,6 +44,18 @@ const CORE = [
   "/phone-audio-check/",
   "/pc-audio-check/",
   "/new-monitor-check/",
+  "/how-to-enable-microphone-permission/",
+  "/mic-sounds-muffled-or-quiet/",
+  "/test-mic-before-online-class/",
+  "/how-to-check-monitor-before-buying/",
+  "/keyboard-not-typing/",
+  "/mouse-double-clicking-fix/",
+  "/webcam-black-screen-fix/",
+  "/touchscreen-not-responding/",
+  "/bluetooth-speaker-muffled/",
+  "/laptop-speaker-muffled-windows/",
+  "/headphones-one-side-not-working/",
+  "/speaker-rattling-frequency/",
   "/fix-my-speaker-iphone/",
   "/fix-my-speaker-android/",
   "/does-fix-my-speaker-work/",

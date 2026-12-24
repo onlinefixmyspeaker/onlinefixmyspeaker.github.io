@@ -4,13 +4,13 @@
 
 ![Online Fix My Speaker](og/fix-my-speaker.png)
 
-A free, independent, ad-free speaker first-aid tool and device-check suite: guided water-eject, dust, deep-clean and call-speaker sound cycles, a built-in speaker test, plus 29 browser tools covering audio (mic, tone, sweep, bass, stereo, headphone, decibel, hearing, white noise, voice recorder), display (resolution, refresh rate, dead pixel, monitor colour, backlight bleed, touchscreen, PPI & aspect calculators), input & gaming (keyboard, mouse, gamepad, eDPI, polling rate, CPS, spacebar counter), sensors (phone accelerometer, gyroscope, tilt, compass), browser/device info and webcam — with honest limits, plus 4 situation checklists (before a call, phone audio, PC audio, new monitor). Audio and video are processed locally in your browser (Web Audio API + MediaDevices) — no app, no signup, no uploads, no ads. The speaker tools never touch your microphone; the optional Mic Test, Decibel Meter, Voice Recorder and Webcam Test ask permission only when you start them. We use Google Analytics 4 (G-4DH3CKL335) to count visits. The pages also carry the Google Search Console verification meta tag.
+A free, independent, ad-free speaker first-aid tool and device-check suite: guided water-eject, dust, deep-clean and call-speaker sound cycles, a built-in speaker test, plus 29 browser tools covering audio, display, input/gaming, sensors, browser info and webcam — with honest limits, 4 situation checklists (before a call, phone audio, PC audio, new monitor) and 12 troubleshooting guides (microphone permission, quiet/muffled mic, pre-class mic check, monitor buying, keyboard, mouse double-click, webcam black screen, touchscreen/ghost touch, Bluetooth speaker, laptop speaker on Windows, one-sided headphones, speaker rattling). Audio and video are processed locally in your browser (Web Audio API + MediaDevices) — no app, no signup, no uploads, no ads. The speaker tools never touch your microphone; the optional Mic Test, Decibel Meter, Voice Recorder and Webcam Test ask permission only when you start them. We use Google Analytics 4 (G-4DH3CKL335) to count visits. The pages also carry the Google Search Console verification meta tag.
 
-**Interface:** light editorial utility design — warm paper background, self-hosted **Instrument Serif** headlines + **Instrument Sans** UI, flat borders, one blue accent, no gradients/glass/blur. Every tool page opens with the **tool centered first**, followed below by the **H1, subtitle and trust/data pills**, then the guide content. Shared design language across all 52 pages: sticky desktop TOC / collapsed mobile TOC, responsive down to 320px.
+**Interface:** light editorial utility design — warm paper background, self-hosted **Instrument Serif** headlines + **Instrument Sans** UI, flat borders, one blue accent, no gradients/glass/blur. Every tool page opens with the **tool centered first**, followed below by the **H1, subtitle and trust/data pills**, then the guide content. Shared design language across all 64 pages: sticky desktop TOC / collapsed mobile TOC, responsive down to 320px.
 
 **Navigation:** two grouped header dropdowns — **Speaker Fix** (cleaning tool, water eject, dust, deep clean, call speaker, speaker test, iPhone, Android) and **Device Tests** (mega-panel: Audio & mic, Display & camera, Input & system + “Browse all 29 device tools”), then Guides, About and the ink **Open cleaning tool →** CTA. Mobile menu uses grouped 2-column link grids. The footer is a rounded ink card with brand/mission/trust chips, a blue CTA, five balanced link columns (6 links each: Speaker fix, Audio tests, Device tests, Fix by device, Project) and a slim legal bar. The home page body shows three tool-card rows covering all 29 device tools (rows: wave 1, wave 2, wave 3+4) and a four-card quick-checklists strip (row 1: Mic, Tone, Vibration, Screen Resolution, Dead Pixel, Keyboard, Mouse, Webcam + All tools; row 2: Bass, Stereo, Headphone, Decibel, Hearing, Touchscreen, Gamepad, Mouse DPI & eDPI, Polling Rate; row 3: Speaker Sweep, Refresh Rate, Monitor Color, Backlight Bleed, PPI Calculator, Aspect Ratio Calculator, White Noise, Voice Recorder, CPS Test, Spacebar Counter, Phone Sensor Test, What Is My Browser) + a compact **Quick checklists** strip for Before a Call, Phone Audio Check, PC Audio Check and New Monitor Check.
 
-## What is on the site (52 pages)
+## What is on the site (64 pages)
 
 **Tool pages (tool embedded and preset to the right mode)**
 - `/` — Homepage + four-mode speaker cleaning tool + speaker test + FAQ
@@ -62,6 +62,20 @@ A free, independent, ad-free speaker first-aid tool and device-check suite: guid
 - `/pc-audio-check/` — PC stereo, bass, headphones and mic checks + Windows/macOS settings
 - `/new-monitor-check/` — 5 ordered tests for a new monitor before the return window closes
 
+**Troubleshooting guides (12)**
+- `/how-to-enable-microphone-permission/` — Chrome/Edge/Firefox/Safari/Android/iPhone + OS privacy
+- `/mic-sounds-muffled-or-quiet/` — dBFS diagnosis, causes table, Windows/macOS/Android/iPhone fixes
+- `/test-mic-before-online-class/` — 60-second pre-class routine + Zoom/Meet/Teams settings
+- `/how-to-check-monitor-before-buying/` — PPI, panel types, refresh rate, ports, arrival test plan
+- `/keyboard-not-typing/` — tester, connection table, accessibility filters, layout, cleaning, drivers
+- `/mouse-double-clicking-fix/` — click-gap bounce test, settings, cleaning, replace
+- `/webcam-black-screen-fix/` — shutter, busy camera, permissions, meeting apps, drivers
+- `/touchscreen-not-responding/` — dead zone / ghost touch test, protector, charger, software
+- `/bluetooth-speaker-muffled/` — dual volume, A2DP vs HFP call mode, water/dust, isolation
+- `/laptop-speaker-muffled-windows/` — output, mixer, enhancements/spatial, audio service, drivers, dust
+- `/headphones-one-side-not-working/` — mono/balance, plug/jack lint, cable, earbud mesh, pairing
+- `/speaker-rattling-frequency/` — sweep to exact tone, isolate case/desk/driver, safe limits
+
 **Guides & trust**
 - `/guides/` — hub for every guide
 - `/does-fix-my-speaker-work/` — honest evidence review (what is supported, what is not, how to judge one cycle)
@@ -80,7 +94,7 @@ A free, independent, ad-free speaker first-aid tool and device-check suite: guid
 - **Vibration assist** on supported Android devices (Vibration API): toggle chip, repeating pulse patterns per mode, stops on pause/stop; honest “not supported” state on iPhone/Safari
 - **Fuller, louder output:** harmonic periodic wave + soft-clip WaveShaper limiter, 80% default tool volume, max 1.0, boosted test tones (offline Water Eject RMS 0.052 → 0.448; peak 0.106 → 0.759)
 - **Download 30s WAV:** on-device render of the current mode and speaker side (44.1 kHz, 16-bit stereo, same harmonics/limiter) for offline playback — no upload
-- **Offline PWA:** installable web app manifest + service worker precaching all 52 pages and assets (93 cache entries); the full site works offline after the first visit
+- **Offline PWA:** installable web app manifest + service worker precaching all 64 pages and assets (105 cache entries); the full site works offline after the first visit
 - **29 device-check tools** under `/tools/`: Mic Test, Tone Generator, Vibration Test, Screen Resolution Checker, Dead Pixel Test, Keyboard Tester, Mouse Test, Webcam Test, Bass Test, Stereo Test, Headphone Test, Decibel Meter, Hearing Test, Touchscreen Test, Gamepad Tester, Mouse DPI & eDPI Calculator, Mouse Polling Rate Test, Speaker Sweep Test, Refresh Rate Test, Monitor Color Test, Backlight Bleed Test, PPI Calculator, Aspect Ratio Calculator, White Noise Generator, Online Voice Recorder, CPS Test, Spacebar Counter, Phone Sensor Test and What Is My Browser — each with its own article, FAQ, JSON-LD (SoftwareApplication + FAQPage + HowTo), related cards and mobile layout; plus 4 situation checklists with FAQ + HowTo schema
 - Both / Left / Right speaker targeting via explicit **ChannelMerger hard L/R channel routing** (Left sends only the left channel, Right only the right channel), volume slider with conservative ceiling, pause/resume/stop, progress ring, audio-side scheduled stop. The UI notes that phones/OS which mix stereo to mono may still play both physical speakers — no browser tool can override that hardware mixing.
 - Result panel with Test left / Test right / Test both and a suggested next mode
@@ -111,6 +125,10 @@ speaker-sweep-test/  refresh-rate-test/  monitor-color-test/  backlight-bleed-te
 ppi-calculator/  aspect-ratio-calculator/  white-noise-generator/  voice-recorder/
 cps-test/  spacebar-counter/  sensor-test/  what-is-my-browser/
 before-a-call/  phone-audio-check/  pc-audio-check/  new-monitor-check/
+how-to-enable-microphone-permission/  mic-sounds-muffled-or-quiet/  test-mic-before-online-class/
+how-to-check-monitor-before-buying/  keyboard-not-typing/  mouse-double-clicking-fix/
+webcam-black-screen-fix/  touchscreen-not-responding/  bluetooth-speaker-muffled/
+laptop-speaker-muffled-windows/  headphones-one-side-not-working/  speaker-rattling-frequency/
 404.html
 assets/styles.css          Shared light editorial utility theme
 assets/fonts/instrument-sans-var.woff2     Self-hosted Instrument Sans variable (no external requests)

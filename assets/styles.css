@@ -907,3 +907,6 @@ footer.site-foot .foot-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:22
   .acc-bars{grid-template-columns:1fr}
   .home-checklists .check-grid{grid-template-columns:1fr}
 }
+
+.callout-h{margin:0 0 6px;font-size:.95rem;font-weight:650;line-height:1.4;color:inherit}
+.callout-h strong{font-weight:650}

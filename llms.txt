@@ -51,6 +51,21 @@
 - [PC Audio Check](https://onlinefixmyspeaker.github.io/pc-audio-check/): Stereo, bass, headphones and microphone checks for Windows and macOS computers.
 - [New Monitor Check](https://onlinefixmyspeaker.github.io/new-monitor-check/): Five ordered tests for a new monitor — dead pixels, backlight bleed, colour, refresh rate and sharpness.
 
+## Troubleshooting guides
+
+- [Enable Microphone Permission](https://onlinefixmyspeaker.github.io/how-to-enable-microphone-permission/): Allow mic access in Chrome, Edge, Firefox, Safari, Android and iPhone + system privacy settings.
+- [Mic Sounds Muffled or Too Quiet](https://onlinefixmyspeaker.github.io/mic-sounds-muffled-or-quiet/): Fix quiet or muffled mics on Android, iPhone, Windows and macOS — device selection, dBFS targets, cleaning, noise processing.
+- [Test Your Mic Before an Online Class](https://onlinefixmyspeaker.github.io/test-mic-before-online-class/): 60-second pre-class routine for mic, headphones and camera plus meeting-app settings.
+- [How to Check a Monitor Before Buying](https://onlinefixmyspeaker.github.io/how-to-check-monitor-before-buying/): Panel types, PPI, refresh rate, ports and the 10-minute arrival test plan.
+- [Keyboard Not Typing?](https://onlinefixmyspeaker.github.io/keyboard-not-typing/): Keyboard tester, connection, Filter Keys/Sticky Keys, layout mix-ups and cleaning order.
+- [Mouse Double-Clicking By Itself?](https://onlinefixmyspeaker.github.io/mouse-double-clicking-fix/): Confirm switch bounce with a click-gap test, rule out settings, clean or replace.
+- [Webcam Black Screen Fix](https://onlinefixmyspeaker.github.io/webcam-black-screen-fix/): Shutter, busy camera, permission, wrong device and meeting-app camera settings.
+- [Touchscreen Not Responding or Ghost Touch?](https://onlinefixmyspeaker.github.io/touchscreen-not-responding/): Test dead zones and ghost touch, then fix protector, charger, moisture and hardware causes.
+- [Bluetooth Speaker Sounds Muffled or Quiet?](https://onlinefixmyspeaker.github.io/bluetooth-speaker-muffled/): Dual volumes, call codec (A2DP vs HFP), distance, grille dust and water.
+- [Laptop Speaker Muffled or No Sound on Windows](https://onlinefixmyspeaker.github.io/laptop-speaker-muffled-windows/): Output device, volume mixer, enhancements, spatial sound, dust and driver checks.
+- [Headphones One Side Not Working?](https://onlinefixmyspeaker.github.io/headphones-one-side-not-working/): Left/right test, plug/jack lint, mono audio, cable break, earbud mesh and wireless pairing.
+- [Speaker Rattling? Find the Frequency](https://onlinefixmyspeaker.github.io/speaker-rattling-frequency/): Pinpoint the tone with a sweep, separate speaker from case or desk, clean safely and know when to stop.
+
 ## Guides
 
 - [Fix My iPhone Speaker](https://onlinefixmyspeaker.github.io/fix-my-speaker-iphone/): Silent mode, Bluetooth/AirPlay, water and dust steps, Shortcut comparison, service red flags.
