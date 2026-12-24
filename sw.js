@@ -1,7 +1,7 @@
 /* Online Fix My Speaker — offline service worker.
    Pages: network-first so updates show immediately, cached copy as offline fallback.
    Static assets: cache-first (versioned cache name changes on every build). */
-const VERSION = "83786acdbe";
+const VERSION = "7b55fe12ae";
 const CACHE = "ofms-" + VERSION;
 const CORE = [
   "/",
@@ -10,6 +10,15 @@ const CORE = [
   "/deep-clean/",
   "/call-speaker-cleaner/",
   "/speaker-test/",
+  "/tools/",
+  "/mic-test/",
+  "/tone-generator/",
+  "/vibration-test/",
+  "/screen-resolution-checker/",
+  "/dead-pixel-test/",
+  "/keyboard-tester/",
+  "/mouse-test/",
+  "/webcam-test/",
   "/fix-my-speaker-iphone/",
   "/fix-my-speaker-android/",
   "/does-fix-my-speaker-work/",
@@ -28,6 +37,14 @@ const CORE = [
   "/assets/tool.js",
   "/assets/test-only.js",
   "/assets/ui.js",
+  "/assets/mic-test.js",
+  "/assets/tone-generator.js",
+  "/assets/vibration-test.js",
+  "/assets/screen-info.js",
+  "/assets/pixel-test.js",
+  "/assets/keyboard-test.js",
+  "/assets/mouse-test.js",
+  "/assets/webcam-test.js",
   "/assets/img/favicon.svg",
   "/assets/img/icon-192.png",
   "/assets/img/icon-512.png",

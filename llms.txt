@@ -1,6 +1,6 @@
 # Online Fix My Speaker
 
-> Free, browser-based speaker first-aid tool: guided water-eject, dust, deep-clean and call-speaker sound cycles, with a built-in speaker test. Sound is synthesized locally with the Web Audio API — no app, no signup, no microphone access, no audio uploads. Independent, ad-free and open source.
+> Free, browser-based speaker first-aid tool and device-check suite: guided water-eject, dust, deep-clean and call-speaker sound cycles, a built-in speaker test, plus mic, tone, vibration, screen, dead-pixel, keyboard, mouse and webcam checks. Sound, microphone analysis and camera preview run locally in the browser — no app, no signup, no audio or video uploads. Independent and ad-free (Google Analytics 4 counts visits).
 
 ## Core tools
 
@@ -10,6 +10,18 @@
 - [Deep Clean Speaker Sound](https://onlinefixmyspeaker.github.io/deep-clean/): 90-second alternating cycle for speakers still muffled after a normal cycle.
 - [Call Speaker Cleaner](https://onlinefixmyspeaker.github.io/call-speaker-cleaner/): Quiet calls with normal music? Receiver checks, stereo earpiece test and limits.
 - [Speaker Test](https://onlinefixmyspeaker.github.io/speaker-test/): Left, both and right test tones plus a system voice test.
+
+## Device check tools
+
+- [All device tools](https://onlinefixmyspeaker.github.io/tools/): Hub for every browser-based speaker, microphone, display, keyboard, mouse and camera check.
+- [Mic Test Online](https://onlinefixmyspeaker.github.io/mic-test/): Live input level (dBFS), peak hold, waveform, left/right channel readings and a 5-second record-and-playback check; audio stays on the device.
+- [Online Tone Generator](https://onlinefixmyspeaker.github.io/tone-generator/): 20 Hz–20,000 Hz sine, square, triangle and sawtooth generator with exact Hz input and presets (40, 60, 100, 165, 440, 1000, 4000, 8000, 12000, 16000, 18000 Hz).
+- [Vibration Test](https://onlinefixmyspeaker.github.io/vibration-test/): Six vibration patterns using the Vibration API on Android phones; honestly reports unsupported browsers (iPhone, Safari, computers).
+- [Screen Resolution Checker](https://onlinefixmyspeaker.github.io/screen-resolution-checker/): Live screen resolution, approximate physical pixels, viewport, window size, device pixel ratio, aspect ratio, color depth, orientation, touch points and refresh-rate estimate.
+- [Dead Pixel Test](https://onlinefixmyspeaker.github.io/dead-pixel-test/): Fullscreen white, black, red, green, blue and gray screens with keyboard/click/wheel navigation, plus a 20-second flashing stuck-pixel fixer in the preview.
+- [Keyboard Tester](https://onlinefixmyspeaker.github.io/keyboard-tester/): On-screen key map that lights up pressed keys and measures tested keys, currently held keys and maximum simultaneous keys (rollover/ghosting).
+- [Mouse Test Online](https://onlinefixmyspeaker.github.io/mouse-test/): Counts left, right, middle and side buttons, scroll events, movement distance and double-click gap timing inside a test pad.
+- [Webcam Test Online](https://onlinefixmyspeaker.github.io/webcam-test/): Local camera preview, resolution and frame-rate readout, camera switcher and a downloadable snapshot; video never leaves the device.
 
 ## Guides
 
@@ -25,7 +37,7 @@
 - [About](https://onlinefixmyspeaker.github.io/about/): Independent, ad-free, open-source project and editorial principles.
 - [Methodology](https://onlinefixmyspeaker.github.io/methodology/): How frequencies, claims, sources, safety limits and corrections are handled.
 - [Contact & support](https://onlinefixmyspeaker.github.io/contact/): Public GitHub issue tracker for bugs, corrections and features.
-- [Privacy Policy](https://onlinefixmyspeaker.github.io/privacy/): No accounts, ads, microphones or audio uploads; Google Analytics 4 (G-4DH3CKL335) counts visits; settings stay in localStorage.
+- [Privacy Policy](https://onlinefixmyspeaker.github.io/privacy/): No accounts, ads or uploads; optional Mic Test and Webcam Test request permission only when started and process locally; Google Analytics 4 (G-4DH3CKL335) counts visits; settings stay in localStorage.
 - [Terms of Use](https://onlinefixmyspeaker.github.io/terms/) · [Disclaimer](https://onlinefixmyspeaker.github.io/disclaimer/)
 
 ## Scope and safety
@@ -34,4 +46,4 @@
 - Not fixed by sound: salt/chlorinated/sticky liquids, liquid in the charging port, torn diaphragms, blown drivers, corrosion, microphone/Bluetooth/software faults, or an earpiece on single-speaker phones.
 - Keep the phone speaker facing down over a dry cloth, away from ears and face; use about 70–80% media volume; stop if sound becomes harsh. Do not charge a wet phone.
 
-Canonical: https://onlinefixmyspeaker.github.io/ · Content updated 23 December 2026.
+Canonical: https://onlinefixmyspeaker.github.io/ · Content updated 24 December 2026.

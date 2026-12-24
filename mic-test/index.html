@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mic Test Online – Check Your Microphone in the Browser</title>
+<meta name="description" content="Test your microphone online free: live input level, waveform, left/right channels and a 5-second record-and-playback check. No app, nothing uploaded.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="SHiXDtI53SYYm8fTX3sc0krsWfOMtBkuvkVCVTslmsc">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="canonical" href="https://onlinefixmyspeaker.github.io/mic-test/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Online Fix My Speaker">
+<meta property="og:title" content="Mic Test Online – Check Your Microphone in the Browser">
+<meta property="og:description" content="Test your microphone online free: live input level, waveform, left/right channels and a 5-second record-and-playback check. No app, nothing uploaded.">
+<meta property="og:url" content="https://onlinefixmyspeaker.github.io/mic-test/">
+<meta property="og:image" content="https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Online Fix My Speaker — free browser speaker cleaning tool">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mic Test Online – Check Your Microphone in the Browser">
+<meta name="twitter:description" content="Test your microphone online free: live input level, waveform, left/right channels and a 5-second record-and-playback check. No app, nothing uploaded.">
+<meta name="twitter:image" content="https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Fix My Speaker">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preload" href="/assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://onlinefixmyspeaker.github.io/#website",
+      "url": "https://onlinefixmyspeaker.github.io/",
+      "name": "Online Fix My Speaker",
+      "alternateName": [
+        "Fix My Speaker Online",
+        "Online Speaker Repair",
+        "Speaker Fixer",
+        "Fix Speaker Online",
+        "Speaker Repair Tool",
+        "Online Audio Fix",
+        "Sound Fix Online",
+        "Speaker Troubleshooter",
+        "Audio Repair Online",
+        "Fix My Audio",
+        "Speaker Test & Fix",
+        "Online Sound Repair",
+        "Audio Problem Solver",
+        "Speaker Doctor",
+        "Sound Doctor Online",
+        "Speaker Rescue",
+        "Audio Fixer Online",
+        "Fix My Sound",
+        "Speaker Helper",
+        "Sound Repair Tool"
+      ],
+      "description": "Free browser tools to clean and test phone, laptop and Bluetooth speakers.",
+      "publisher": {
+        "@id": "https://onlinefixmyspeaker.github.io/#org"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://onlinefixmyspeaker.github.io/#org",
+      "name": "Online Fix My Speaker",
+      "alternateName": [
+        "Fix My Speaker Online",
+        "Online Speaker Repair",
+        "Speaker Fixer",
+        "Fix Speaker Online",
+        "Speaker Repair Tool",
+        "Online Audio Fix",
+        "Sound Fix Online",
+        "Speaker Troubleshooter",
+        "Audio Repair Online",
+        "Fix My Audio",
+        "Speaker Test & Fix",
+        "Online Sound Repair",
+        "Audio Problem Solver",
+        "Speaker Doctor",
+        "Sound Doctor Online",
+        "Speaker Rescue",
+        "Audio Fixer Online",
+        "Fix My Sound",
+        "Speaker Helper",
+        "Sound Repair Tool"
+      ],
+      "url": "https://onlinefixmyspeaker.github.io/",
+      "description": "Independent, ad-free project building open, browser-based speaker first-aid and testing tools.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://onlinefixmyspeaker.github.io/assets/img/logo-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/onlinefixmyspeaker/onlinefixmyspeaker.github.io"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://onlinefixmyspeaker.github.io/mic-test/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://onlinefixmyspeaker.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://onlinefixmyspeaker.github.io/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Mic Test Online: Check Your Microphone in Seconds",
+          "item": "https://onlinefixmyspeaker.github.io/mic-test/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://onlinefixmyspeaker.github.io/mic-test/#app",
+      "name": "Mic Test Online",
+      "url": "https://onlinefixmyspeaker.github.io/mic-test/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any modern web browser (iOS, Android, Windows, macOS, ChromeOS)",
+      "browserRequirements": "Requires JavaScript, the Web Audio API and microphone permission",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Live input level in dBFS with peak hold",
+        "5-second record &amp; playback to hear yourself",
+        "Nothing uploaded — audio stays in the tab"
+      ],
+      "screenshot": "https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png",
+      "publisher": {
+        "@id": "https://onlinefixmyspeaker.github.io/#org"
+      },
+      "isPartOf": {
+        "@id": "https://onlinefixmyspeaker.github.io/#website"
+      },
+      "alternateName": [
+        "Microphone Test Online",
+        "Online Mic Tester",
+        "Test My Mic"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://onlinefixmyspeaker.github.io/mic-test/#webpage",
+      "url": "https://onlinefixmyspeaker.github.io/mic-test/",
+      "name": "Mic Test Online – Check Your Microphone in the Browser",
+      "description": "Test your microphone online free: live input level, waveform, left/right channels and a 5-second record-and-playback check. No app, nothing uploaded.",
+      "isPartOf": {
+        "@id": "https://onlinefixmyspeaker.github.io/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png",
+        "width": 1200,
+        "height": 630
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "breadcrumb": {
+        "@id": "https://onlinefixmyspeaker.github.io/mic-test/#breadcrumb"
+      },
+      "about": {
+        "@id": "https://onlinefixmyspeaker.github.io/mic-test/#app"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://onlinefixmyspeaker.github.io/mic-test/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I test my microphone online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Press Start mic test and allow microphone access when your browser asks. Speak at your normal distance and watch the input level and waveform move. Press Record 5s to capture a short clip, then Play recording to hear exactly what your microphone picked up."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The browser did not ask for permission or the mic will not start — what now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the lock or tune icon in the address bar and make sure Microphone is allowed for this site, then press Start mic test again. On iPhone and iPad the page must be open in Safari over HTTPS. On Windows or macOS also check Settings → Privacy → Microphone and make sure the browser is allowed. Close meeting, call or recording apps that may be holding the microphone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "My input level is very low — how can I make my mic louder?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Move closer to the microphone (10–20 cm) and speak toward it rather than away. In the system sound settings, raise the microphone input level or boost; on Windows check Sound settings → Input → Device properties → Levels, and on macOS check Sound → Input. Some headsets have a physical mute switch. If the level only reaches −45 dBFS while shouting, the mic or its cable may be faulty."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do the left and right channel readings mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most built-in laptop and phone microphones are mono, so only one channel shows a level — that is normal. A stereo USB microphone or audio interface shows live readings on both channels. If one channel is silent on a stereo mic while the other works, check the cable and the recording software’s channel settings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my recording uploaded or saved anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The microphone stream, level meter, waveform and recording are handled entirely inside this browser tab using the Web Audio API and MediaRecorder. Nothing is sent to a server, and the recording is discarded when you close the tab or reload the page."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://onlinefixmyspeaker.github.io/mic-test/#howto",
+      "name": "Mic Test Online: Check Your Microphone in Seconds",
+      "description": "Test your microphone online free: live input level, waveform, left/right channels and a 5-second record-and-playback check. No app, nothing uploaded.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Allow microphone access",
+          "text": "Press Start mic test and choose Allow when your browser asks for microphone permission. Pick a specific device from the Microphone list if you have more than one."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Speak and watch the meter",
+          "text": "Speak at your normal distance. The input level, peak and waveform update live; a healthy voice usually peaks between −30 and −6 dBFS."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Record and play back",
+          "text": "Press Record 5s, speak a sentence, then press Play recording. Clarity, crackle or muffled speech here matches what callers will hear."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Fix or move on",
+          "text": "If the level is low, check system input volume, mute switches and app permissions. Still silent or distorted? Try another microphone or port to separate a hardware fault from a settings problem."
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DH3CKL335"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-4DH3CKL335");
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/" aria-label="Online Fix My Speaker home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.8 6.4a8 8 0 0 1 0 11.2"/></svg></span>
+      Online Fix My Speaker
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/#tool">Tool</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/guides/">Guides</a>
+      <a href="/speaker-test/">Speaker test</a>
+      <a href="/about/">About</a>
+      <a class="nav-cta" href="/#tool">Open the tool</a>
+    </nav>
+    <details class="mobile-menu">
+      <summary aria-label="Open menu"><span></span></summary>
+      <nav aria-label="Mobile">
+      <a href="/#tool">Tool</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/guides/">Guides</a>
+      <a href="/speaker-test/">Speaker test</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a class="m-cta" href="/#tool">Open the tool</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+<section class="hero tool-hero utility-hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-crumbs"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span> <a href="/tools/">Tools</a><span aria-hidden="true">/</span> <span aria-current="page">Mic Test Online: Check Your Microphone in Seconds</span></nav></div>
+    <div class="hero-tool-wrap"><div class="tool-card util-card" id="micTool" data-state="idle">
+  <div class="tool-top">
+    <div class="tool-heading"><span class="tool-live" aria-hidden="true"></span><strong>Microphone Test Console</strong></div>
+    <span class="privacy-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>Runs locally<span class="pill-extra"> · No uploads</span></span>
+  </div>
+  <div class="util-body">
+    <p class="util-status" id="micStatus" aria-live="polite">Tap <strong>Start mic test</strong> — allow microphone access when your browser asks. Audio is processed on this device only.</p>
+    <div class="meter-wrap">
+      <div class="meter-track" aria-hidden="true"><div class="meter-fill" id="micBar"></div></div>
+      <div class="meter-scale" aria-hidden="true"><span>−60 dB</span><span>−30 dB</span><span>0 dB</span></div>
+    </div>
+    <div class="stat-row">
+      <div class="mini-stat"><span>Input level</span><b id="micDb">— dBFS</b></div>
+      <div class="mini-stat"><span>Peak</span><b id="micPeak">— dBFS</b></div>
+      <div class="mini-stat"><span>Left channel</span><b id="micLeft">—</b></div>
+      <div class="mini-stat"><span>Right channel</span><b id="micRight">—</b></div>
+    </div>
+    <canvas id="micWave" class="wave-canvas" width="640" height="120" aria-label="Live microphone waveform"></canvas>
+    <div class="util-row">
+      <label class="util-select"><span>Microphone</span><select id="micDevice"><option value="">Default microphone</option></select></label>
+    </div>
+    <div class="actions util-actions">
+      <button class="btn btn-primary" id="micStart" type="button">▶ Start mic test</button>
+      <button class="btn btn-ghost" id="micStop" type="button" disabled>■ Stop</button>
+      <button class="btn btn-ghost" id="micRecord" type="button" disabled>● Record 5s</button>
+      <button class="btn btn-ghost" id="micPlay" type="button" hidden>▶ Play recording</button>
+    </div>
+    <audio id="micAudio" controls hidden></audio>
+    <p class="util-note" id="micNote" aria-live="polite">No account, no upload — a recording stays in this browser tab and is discarded when you close the page.</p>
+    <div class="error-note" id="micError" role="alert"></div>
+  </div>
+</div>
+<ul class="under-tool"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Local only</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No upload</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Phone &amp; PC</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free</li></ul></div>
+    <div class="hero-copy center">
+      <h1 id="h1">Mic Test Online: Check Your Microphone in Seconds</h1>
+      <p class="lede">Allow microphone access, speak normally, and watch the live level meter and waveform. Record five seconds to hear exactly what your mic captures — everything is processed on your device.</p>
+      <div class="hero-trust"><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Live input level in dBFS with peak hold</span><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>5-second record &amp; playback to hear yourself</span><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nothing uploaded — audio stays in the tab</span></div>
+      <p class="hero-updated">Updated 24 December 2026 · Free · No signup · Runs on your device</p>
+    </div>
+  </div>
+</section><section class="article-section"><div class="wrap"><div class="article-layout">
+  <article class="article-body"><p class="lead-in">Before you blame the microphone for a bad call, test it on its own. This free online mic test shows the live input level, a waveform, left and right channel readings and a five-second recording you can play back — all inside your browser, with no app and nothing uploaded.</p>
+<h2 id="how-to-use">How to use the mic test</h2>
+<div class="step-list">
+<div class="step-item"><div class="num">1</div><div><h3>Press Start mic test</h3><p>Your browser asks for microphone permission. Choose <strong>Allow</strong>. If you have several microphones — a laptop mic, a headset or a USB mic — pick the one you want from the <strong>Microphone</strong> list.</p></div></div>
+<div class="step-item"><div class="num">2</div><div><h3>Speak normally</h3><p>Talk at the distance you normally use for calls, about a hand-span from a laptop or directly into a headset mic. The meter, dBFS reading and waveform respond in real time.</p></div></div>
+<div class="step-item"><div class="num">3</div><div><h3>Record five seconds and listen</h3><p>Press <strong>Record 5s</strong>, say a sentence, then press <strong>Play recording</strong>. What you hear is exactly what your microphone sends to call and meeting apps — check for clarity, crackle, muffling and background hiss.</p></div></div>
+<div class="step-item"><div class="num">4</div><div><h3>Stop to release the mic</h3><p>Press <strong>Stop</strong> when you finish. The browser releases the microphone so other apps can use it again.</p></div></div>
+</div>
+<h2 id="levels">What your mic level should be</h2>
+<p>The meter shows input in <strong>dBFS</strong> — decibels relative to the loudest level the browser can capture. Normal speech sits below zero; readings stay negative.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Reading while speaking</th><th>What it means</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td><strong>−6 to −20 dBFS peak</strong></td><td>Healthy level with headroom for loud moments.</td><td>Nothing — this is ideal for calls and recording.</td></tr>
+<tr><td><strong>−20 to −40 dBFS peak</strong></td><td>Quiet but usable.</td><td>Move closer, raise the system input level, or choose the correct microphone from the list.</td></tr>
+<tr><td><strong>Below −45 dBFS</strong></td><td>Very quiet; most apps will sound faint.</td><td>Check the hardware mute switch, raise input volume, and make sure the right device is selected.</td></tr>
+<tr><td><strong>Hitting 0 dBFS, meter in red</strong></td><td>Clipping — the audio is distorting.</td><td>Move back, lower the input gain or turn off aggressive microphone boost.</td></tr>
+<tr><td><strong>Flat — no movement</strong></td><td>No audio is reaching the browser.</td><td>Check permission, mute switch, cable and whether another app is using the mic.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="permission">Microphone permission on Chrome, Safari, Android and iPhone</h2>
+<ul>
+<li><strong>Chrome / Edge on a computer:</strong> click the tune or lock icon at the left of the address bar → Site settings → set Microphone to Allow → reload and press Start again.</li>
+<li><strong>Firefox:</strong> click the padlock icon → clear the blocked permission or choose “Allow” for microphone, then reload.</li>
+<li><strong>Safari on macOS:</strong> Safari → Settings → Websites → Microphone → allow this site. Also check System Settings → Privacy &amp; Security → Microphone and enable your browser.</li>
+<li><strong>iPhone and iPad:</strong> microphone capture on the web works in Safari on iOS 14.3 and later, and the page must be opened over HTTPS. If permission was denied, go to Settings → Safari → Microphone and set it to Ask or Allow.</li>
+<li><strong>Android:</strong> Chrome asks the first time. If it was blocked, tap the tune icon in the address bar → Permissions → Microphone → Allow, and check Settings → Apps → Chrome → Permissions.</li>
+</ul>
+<p>This page must be served over HTTPS (or localhost) for the browser to expose the microphone. If the start button shows an unavailable message, the page is either not in a secure context or the browser is too old.</p>
+<h2 id="channels">Stereo vs mono microphones</h2>
+<p>Most built-in laptop and phone microphones are <strong>mono</strong>, so the Left channel shows a live reading and the Right channel stays at “—”. That is completely normal. A stereo USB microphone or audio interface shows levels on both channels. If a stereo microphone shows signal on one side only while the other stays silent, check the cable, the connector and the recording app’s channel settings.</p>
+<h2 id="fix">Mic sounds quiet, muffled or crackly? Quick fixes</h2>
+<ol>
+<li><strong>Pick the right input.</strong> Laptops, monitors, webcams, headsets and docking stations often appear as several microphones. Select each one and watch which meter moves when you speak.</li>
+<li><strong>Check the physical mute.</strong> Many headsets have a small switch on the cable or earcup. Webcam covers can also block an array microphone.</li>
+<li><strong>Raise input level, not boost.</strong> In Windows: Settings → System → Sound → Input → device properties. On macOS: System Settings → Sound → Input. Prefer a moderate gain; extreme boost amplifies hiss and room noise.</li>
+<li><strong>Close competing apps.</strong> Calls, recorders and meeting apps may hold the microphone exclusively. If the browser reports that the mic is busy, quit those apps and press Start again.</li>
+<li><strong>Clean the opening.</strong> Gently brush dust from the tiny microphone hole with a dry soft brush. Do not poke it with pins or blow into it.</li>
+<li><strong>Try another device.</strong> If a second microphone works in the same port, the first one is likely faulty. If no microphone works in any app, check operating-system privacy permissions.</li>
+</ol>
+<div class="callout blue">
+<h3>Privacy: what happens to your audio</h3>
+<p>The live meter and waveform are computed in the browser with the Web Audio API. The five-second recording is created locally with MediaRecorder and turned into a temporary blob URL for playback; it is discarded when you stop, record again, reload or close the tab. No audio is uploaded to this site or any other server.</p>
+</div>
+<h2 id="limits">What this test cannot tell you</h2>
+<ul>
+<li>It cannot measure real-world loudness in decibels SPL — dBFS is relative to digital full scale.</li>
+<li>It cannot prove how Zoom, Teams or your phone’s dialler will process noise suppression, auto-gain or echo cancellation.</li>
+<li>It cannot judge microphone quality for music recording; it only confirms that sound arrives cleanly and at a sensible level.</li>
+<li>If your microphone is still silent or distorted after these checks, the problem is likely hardware or a system privacy setting. For speaker problems, run the <a href="/speaker-test/">speaker test</a> or open the <a href="/">speaker cleaning tool</a>.</li>
+</ul><hr><h2 id="faq">Frequently asked questions</h2>
+<div class="faq">
+<details class="faq-item" open>
+  <summary>How do I test my microphone online?</summary>
+  <div class="a"><p>Press <strong>Start mic test</strong> and allow microphone access when your browser asks. Speak at your normal distance and watch the input level and waveform move. Press <strong>Record 5s</strong> to capture a short clip, then <strong>Play recording</strong> to hear exactly what your microphone picked up.</p></div>
+</details><details class="faq-item">
+  <summary>The browser did not ask for permission or the mic will not start — what now?</summary>
+  <div class="a"><p>Check the lock or tune icon in the address bar and make sure Microphone is allowed for this site, then press Start mic test again. On iPhone and iPad the page must be open in Safari over HTTPS. On Windows or macOS also check Settings → Privacy → Microphone and make sure the browser is allowed. Close meeting, call or recording apps that may be holding the microphone.</p></div>
+</details><details class="faq-item">
+  <summary>My input level is very low — how can I make my mic louder?</summary>
+  <div class="a"><p>Move closer to the microphone (10–20 cm) and speak toward it rather than away. In the system sound settings, raise the microphone input level or boost; on Windows check Sound settings → Input → Device properties → Levels, and on macOS check Sound → Input. Some headsets have a physical mute switch. If the level only reaches −45 dBFS while shouting, the mic or its cable may be faulty.</p></div>
+</details><details class="faq-item">
+  <summary>What do the left and right channel readings mean?</summary>
+  <div class="a"><p>Most built-in laptop and phone microphones are mono, so only one channel shows a level — that is normal. A stereo USB microphone or audio interface shows live readings on both channels. If one channel is silent on a stereo mic while the other works, check the cable and the recording software’s channel settings.</p></div>
+</details><details class="faq-item">
+  <summary>Is my recording uploaded or saved anywhere?</summary>
+  <div class="a"><p>No. The microphone stream, level meter, waveform and recording are handled entirely inside this browser tab using the Web Audio API and MediaRecorder. Nothing is sent to a server, and the recording is discarded when you close the tab or reload the page.</p></div>
+</details>
+</div></article>
+  <aside class="aside-toc"><details class="toc-box"><summary>On this page</summary><ul><li><a href="#how-to-use">How to use the mic test</a></li><li><a href="#levels">What your mic level should be</a></li><li><a href="#permission">Microphone permission on Chrome, Safari, Android and iPhone</a></li><li><a href="#channels">Stereo vs mono microphones</a></li><li><a href="#fix">Mic sounds quiet, muffled or crackly? Quick fixes</a></li><li><a href="#limits">What this test cannot tell you</a></li><li><a href="#faq">Frequently asked questions</a></li></ul></details></aside>
+</div></div></section><section class="related" aria-labelledby="rel-h">
+  <div class="wrap">
+    <div class="sec-head"><p class="kicker">Keep going</p><h2 id="rel-h">Related fixes &amp; guides</h2></div>
+    <div class="page-cards">
+      <a class="page-card" href="/speaker-test/">
+  <span class="tag">Diagnostic</span>
+  <h3>Speaker Test Online</h3>
+  <p>Left, both and right test tones plus a voice test to check balance, clarity and channel faults.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/webcam-test/">
+  <span class="tag">Camera tool</span>
+  <h3>Webcam Test Online</h3>
+  <p>Live preview, resolution and frame rate, camera switcher and snapshot — all local.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/tone-generator/">
+  <span class="tag">Audio tool</span>
+  <h3>Online Tone Generator</h3>
+  <p>Play any frequency from 20 Hz to 20 kHz with four waveforms, presets and exact Hz input.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/vibration-test/">
+  <span class="tag">Device tool</span>
+  <h3>Vibration Test Online</h3>
+  <p>Six vibration patterns to check your phone’s motor — with honest browser support detection.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/keyboard-tester/">
+  <span class="tag">Input tool</span>
+  <h3>Keyboard Tester</h3>
+  <p>Light up every pressed key on an on-screen map and measure keyboard rollover.</p>
+  <span class="more">Read more →</span>
+</a>
+    </div>
+  </div>
+</section><section class="cta-wrap" style="padding-top:6px">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Try the free speaker tool</h2>
+        <p>Four guided modes, left/right targeting, a built-in test and honest limits — all in your browser, with no app, upload or ad wall.</p>
+      </div>
+      <a class="btn" href="/#tool">Open the tool →</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="foot-brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.8 6.4a8 8 0 0 1 0 11.2"/></svg></span>Online Fix My Speaker</a>
+        <p>A free, honest speaker first-aid tool: guided sound cycles, an immediate speaker test, and clear limits on what a tone can fix. Independent, ad-free and open source.</p>
+        <p class="small"><a href="https://github.com/onlinefixmyspeaker/onlinefixmyspeaker.github.io" rel="noopener">Source code &amp; issue tracker on GitHub</a></p>
+      </div>
+      <div>
+        <h3 class="foot-h">Tools</h3>
+        <ul>
+          <li><a href="/water-eject-sound/">Water Eject Sound</a></li>
+          <li><a href="/speaker-dust-cleaner/">Speaker Dust Cleaner</a></li>
+          <li><a href="/deep-clean/">Deep Clean Speaker</a></li>
+          <li><a href="/call-speaker-cleaner/">Call Speaker Cleaner</a></li>
+          <li><a href="/speaker-test/">Speaker Test</a></li>
+          <li><a href="/mic-test/">Mic Test</a></li>
+          <li><a href="/tone-generator/">Tone Generator</a></li>
+          <li><a href="/vibration-test/">Vibration Test</a></li>
+          <li><a href="/screen-resolution-checker/">Screen Resolution Checker</a></li>
+          <li><a href="/dead-pixel-test/">Dead Pixel Test</a></li>
+          <li><a href="/keyboard-tester/">Keyboard Tester</a></li>
+          <li><a href="/mouse-test/">Mouse Test</a></li>
+          <li><a href="/webcam-test/">Webcam Test</a></li>
+          <li><a href="/tools/">All device tools →</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Guides</h3>
+        <ul>
+          <li><a href="/fix-my-speaker-iphone/">Fix My iPhone Speaker</a></li>
+          <li><a href="/fix-my-speaker-android/">Fix My Speaker on Android</a></li>
+          <li><a href="/does-fix-my-speaker-work/">Does Fix My Speaker Work?</a></li>
+          <li><a href="/how-to-get-water-out-of-phone-speaker/">Get Water Out of a Speaker</a></li>
+          <li><a href="/speaker-muffled-after-water/">Muffled After Water?</a></li>
+          <li><a href="/guides/">All guides</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Project</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/methodology/">Methodology</a></li>
+          <li><a href="/contact/">Contact &amp; support</a></li>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Online Fix My Speaker. Not affiliated with Apple, Samsung, Google or any phone manufacturer. Not a repair service.</span>
+      <span><a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a></span>
+    </div>
+  </div>
+</footer>
+<script defer src="/assets/ui.js"></script>
+<script defer src="/assets/mic-test.js"></script>
+</body>
+</html>

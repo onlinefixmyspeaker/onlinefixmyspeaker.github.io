@@ -4,11 +4,11 @@
 
 ![Online Fix My Speaker](og/fix-my-speaker.png)
 
-A free, independent, ad-free speaker first-aid tool and guide library: guided water-eject, dust, deep-clean and call-speaker sound cycles, a built-in speaker test, and honest limits. Sound is synthesized locally in your browser with the Web Audio API — no app, no signup, no microphone access, no audio uploads, no ads. We use Google Analytics 4 (G-4DH3CKL335) to count visits. The pages also carry the Google Search Console verification meta tag.
+A free, independent, ad-free speaker first-aid tool and device-check suite: guided water-eject, dust, deep-clean and call-speaker sound cycles, a built-in speaker test, plus mic, tone generator, vibration, screen resolution, dead-pixel, keyboard, mouse and webcam checks — with honest limits. Audio and video are processed locally in your browser (Web Audio API + MediaDevices) — no app, no signup, no uploads, no ads. The speaker tools never touch your microphone; the optional Mic Test and Webcam Test ask permission only when you start them. We use Google Analytics 4 (G-4DH3CKL335) to count visits. The pages also carry the Google Search Console verification meta tag.
 
-**Interface:** light editorial utility design — warm paper background, self-hosted **Instrument Serif** headlines + **Instrument Sans** UI, flat borders, one blue accent, no gradients/glass/blur. Every tool page opens with the **tool centered first**, followed below by the **H1, subtitle and trust/data pills**, then the guide content. Shared design language across all 18 pages: sticky desktop TOC / collapsed mobile TOC, responsive down to 320px.
+**Interface:** light editorial utility design — warm paper background, self-hosted **Instrument Serif** headlines + **Instrument Sans** UI, flat borders, one blue accent, no gradients/glass/blur. Every tool page opens with the **tool centered first**, followed below by the **H1, subtitle and trust/data pills**, then the guide content. Shared design language across all 27 pages: sticky desktop TOC / collapsed mobile TOC, responsive down to 320px.
 
-## What is on the site (18 pages)
+## What is on the site (27 pages)
 
 **Tool pages (tool embedded and preset to the right mode)**
 - `/` — Homepage + four-mode speaker cleaning tool + speaker test + FAQ
@@ -21,6 +21,17 @@ A free, independent, ad-free speaker first-aid tool and guide library: guided wa
 - `/fix-my-speaker-android/` — Chrome steps, media/call volume, stereo tests, Samsung/Realme/Pixel notes
 - `/how-to-get-water-out-of-phone-speaker/` — safe sequence, myths to avoid, charging-port boundary
 - `/speaker-muffled-after-water/` — six ordered checks and repair red flags
+
+**Device check tools (standalone consoles)**
+- `/tools/` — hub linking every speaker, mic, display, keyboard, mouse and camera check
+- `/mic-test/` — live input level (dBFS), peak hold, waveform, left/right channel readings, 5-second record & playback; audio stays in the tab
+- `/tone-generator/` — 20 Hz–20,000 Hz oscillator (sine, square, triangle, sawtooth), exact Hz input, logarithmic slider, presets
+- `/vibration-test/` — six Vibration API patterns; works on Android Chrome/Firefox, honestly disabled on iPhone and computers
+- `/screen-resolution-checker/` — screen resolution, physical pixels, viewport, window, DPR, aspect ratio, colour depth, orientation, touch points, refresh-rate estimate, copy button
+- `/dead-pixel-test/` — fullscreen white/black/RGB/gray test with click/arrow/scroll navigation and a 20-second stuck-pixel fixer in the preview
+- `/keyboard-tester/` — 84-key on-screen map, tested/hold highlighting, rollover (max simultaneous keys) and ghosting checks
+- `/mouse-test/` — left/right/middle/side button counters, scroll events, distance moved, double-click gap timing
+- `/webcam-test/` — local camera preview, resolution & frame-rate readout, camera switcher, snapshot download
 
 **Guides & trust**
 - `/guides/` — hub for every guide
@@ -45,7 +56,7 @@ A free, independent, ad-free speaker first-aid tool and guide library: guided wa
 - Result panel with Test left / Test right / Test both and a suggested next mode
 - Speaker test page and inline test section: 1 kHz → 500 Hz → 300 Hz tones per side + system voice test
 - Explicit error messages if Web Audio cannot start; settings (side, volume, vibration) stored only in localStorage
-- No microphone access, no MP3 downloads; the only third-party requests are the Google Analytics 4 tag (G-4DH3CKL335) on every page including 404
+- Speaker/display/input tools never request microphone or camera access; the Mic Test and Webcam Test ask permission only when started and process locally. No uploads, no MP3 downloads; the only third-party requests are the Google Analytics 4 tag (G-4DH3CKL335) on every page including 404
 
 ## Repo layout
 
@@ -62,6 +73,8 @@ how-to-get-water-out-of-phone-speaker/
 speaker-muffled-after-water/
 does-fix-my-speaker-work/
 guides/  about/  methodology/  contact/  privacy/  terms/  disclaimer/
+tools/  mic-test/  tone-generator/  vibration-test/  screen-resolution-checker/
+dead-pixel-test/  keyboard-tester/  mouse-test/  webcam-test/
 404.html
 assets/styles.css          Shared light editorial utility theme
 assets/fonts/instrument-sans-var.woff2     Self-hosted Instrument Sans variable (no external requests)
@@ -69,11 +82,19 @@ assets/fonts/instrument-serif-regular.woff2  Self-hosted Instrument Serif
 assets/fonts/instrument-serif-italic.woff2   Self-hosted Instrument Serif italic
 assets/tool.js             Cleaning tool + inline test logic (Web Audio API)
 assets/test-only.js        Speaker-test-only page logic
-assets/ui.js               Opens TOC on desktop / keeps it collapsed on mobile
+assets/mic-test.js         Mic test: level meter, waveform, channels, MediaRecorder playback
+assets/tone-generator.js   Tone generator: Web Audio oscillator + gain envelope
+assets/vibration-test.js   Vibration API test patterns + support detection
+assets/screen-info.js      Screen resolution / display info + refresh-rate estimate
+assets/pixel-test.js       Dead pixel fullscreen overlay + stuck-pixel fixer
+assets/keyboard-test.js    Keyboard map, tested keys, rollover tracking
+assets/mouse-test.js       Mouse button / scroll / movement / double-click test
+assets/webcam-test.js      Webcam preview, device switch, snapshot
+assets/ui.js               Opens TOC on desktop / keeps it collapsed on mobile; registers service worker
 assets/img/favicon.svg     Favicon
 assets/img/logo-512.png    Organization logo for schema
 og/fix-my-speaker.png      1200×630 social image
-robots.txt  sitemap.xml  llms.txt  .nojekyll
+robots.txt  sitemap.xml  sitemap_index.xml  llms.txt  .nojekyll
 .github/ISSUE_TEMPLATE/    Bug report, content correction, feature/question templates
 LICENSE                    MIT (code only; written content all rights reserved)
 ```
@@ -99,7 +120,7 @@ Repo must be named `onlinefixmyspeaker.github.io` under the `onlinefixmyspeaker`
 - [ ] Test the tool on a real iPhone (Safari) and Android phone (Chrome) over mobile data.
 - [ ] Review all pages once; confirm you are happy with the “By Online Fix My Speaker” editorial attribution (no fake person or credentials were invented).
 - [ ] Optional: add a real named author/reviewer with genuine background later.
-- [ ] Enable Pages and submit `https://onlinefixmyspeaker.github.io/sitemap.xml` in Search Console (URL-prefix property).
+- [ ] Submit `https://onlinefixmyspeaker.github.io/sitemap_index.xml` (or `sitemap.xml`) in Search Console (URL-prefix property) and request indexing for the home page.
 
 ## Privacy & safety
 

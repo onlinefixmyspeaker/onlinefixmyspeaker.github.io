@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Online Tone Generator – 20 Hz to 20,000 Hz Frequency Test</title>
+<meta name="description" content="Play a pure tone from 20 Hz to 20 kHz in your browser. Sine, square, triangle and sawtooth waves with presets for bass tests, 440 Hz tuning and speaker checks.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="SHiXDtI53SYYm8fTX3sc0krsWfOMtBkuvkVCVTslmsc">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="canonical" href="https://onlinefixmyspeaker.github.io/tone-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Online Fix My Speaker">
+<meta property="og:title" content="Online Tone Generator – 20 Hz to 20,000 Hz Frequency Test">
+<meta property="og:description" content="Play a pure tone from 20 Hz to 20 kHz in your browser. Sine, square, triangle and sawtooth waves with presets for bass tests, 440 Hz tuning and speaker checks.">
+<meta property="og:url" content="https://onlinefixmyspeaker.github.io/tone-generator/">
+<meta property="og:image" content="https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Online Fix My Speaker — free browser speaker cleaning tool">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Online Tone Generator – 20 Hz to 20,000 Hz Frequency Test">
+<meta name="twitter:description" content="Play a pure tone from 20 Hz to 20 kHz in your browser. Sine, square, triangle and sawtooth waves with presets for bass tests, 440 Hz tuning and speaker checks.">
+<meta name="twitter:image" content="https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Fix My Speaker">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preload" href="/assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://onlinefixmyspeaker.github.io/#website",
+      "url": "https://onlinefixmyspeaker.github.io/",
+      "name": "Online Fix My Speaker",
+      "alternateName": [
+        "Fix My Speaker Online",
+        "Online Speaker Repair",
+        "Speaker Fixer",
+        "Fix Speaker Online",
+        "Speaker Repair Tool",
+        "Online Audio Fix",
+        "Sound Fix Online",
+        "Speaker Troubleshooter",
+        "Audio Repair Online",
+        "Fix My Audio",
+        "Speaker Test & Fix",
+        "Online Sound Repair",
+        "Audio Problem Solver",
+        "Speaker Doctor",
+        "Sound Doctor Online",
+        "Speaker Rescue",
+        "Audio Fixer Online",
+        "Fix My Sound",
+        "Speaker Helper",
+        "Sound Repair Tool"
+      ],
+      "description": "Free browser tools to clean and test phone, laptop and Bluetooth speakers.",
+      "publisher": {
+        "@id": "https://onlinefixmyspeaker.github.io/#org"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://onlinefixmyspeaker.github.io/#org",
+      "name": "Online Fix My Speaker",
+      "alternateName": [
+        "Fix My Speaker Online",
+        "Online Speaker Repair",
+        "Speaker Fixer",
+        "Fix Speaker Online",
+        "Speaker Repair Tool",
+        "Online Audio Fix",
+        "Sound Fix Online",
+        "Speaker Troubleshooter",
+        "Audio Repair Online",
+        "Fix My Audio",
+        "Speaker Test & Fix",
+        "Online Sound Repair",
+        "Audio Problem Solver",
+        "Speaker Doctor",
+        "Sound Doctor Online",
+        "Speaker Rescue",
+        "Audio Fixer Online",
+        "Fix My Sound",
+        "Speaker Helper",
+        "Sound Repair Tool"
+      ],
+      "url": "https://onlinefixmyspeaker.github.io/",
+      "description": "Independent, ad-free project building open, browser-based speaker first-aid and testing tools.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://onlinefixmyspeaker.github.io/assets/img/logo-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/onlinefixmyspeaker/onlinefixmyspeaker.github.io"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://onlinefixmyspeaker.github.io/tone-generator/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://onlinefixmyspeaker.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://onlinefixmyspeaker.github.io/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Online Tone Generator: Play Any Frequency from 20 Hz to 20 kHz",
+          "item": "https://onlinefixmyspeaker.github.io/tone-generator/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://onlinefixmyspeaker.github.io/tone-generator/#app",
+      "name": "Online Tone Generator",
+      "url": "https://onlinefixmyspeaker.github.io/tone-generator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any modern web browser (iOS, Android, Windows, macOS, ChromeOS)",
+      "browserRequirements": "Requires JavaScript and the Web Audio API",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "20 Hz – 20,000 Hz with exact Hz input",
+        "Sine, square, triangle &amp; sawtooth waves",
+        "One-click presets for bass, 440 Hz and 1 kHz"
+      ],
+      "screenshot": "https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png",
+      "publisher": {
+        "@id": "https://onlinefixmyspeaker.github.io/#org"
+      },
+      "isPartOf": {
+        "@id": "https://onlinefixmyspeaker.github.io/#website"
+      },
+      "alternateName": [
+        "Frequency Generator Online",
+        "Tone Generator Hz"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://onlinefixmyspeaker.github.io/tone-generator/#webpage",
+      "url": "https://onlinefixmyspeaker.github.io/tone-generator/",
+      "name": "Online Tone Generator – 20 Hz to 20,000 Hz Frequency Test",
+      "description": "Play a pure tone from 20 Hz to 20 kHz in your browser. Sine, square, triangle and sawtooth waves with presets for bass tests, 440 Hz tuning and speaker checks.",
+      "isPartOf": {
+        "@id": "https://onlinefixmyspeaker.github.io/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png",
+        "width": 1200,
+        "height": 630
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "breadcrumb": {
+        "@id": "https://onlinefixmyspeaker.github.io/tone-generator/#breadcrumb"
+      },
+      "about": {
+        "@id": "https://onlinefixmyspeaker.github.io/tone-generator/#app"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://onlinefixmyspeaker.github.io/tone-generator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is an online tone generator used for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A tone generator plays a steady note at a frequency you choose. People use it to check whether headphones or speakers reproduce low and high notes, find rattling panels or buzzing speakers, tune an instrument to a reference like 440 Hz, test subwoofers, or check the upper limit of their hearing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What frequency should I use to test speakers or bass?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with a known reference such as 440 Hz or 1,000 Hz, then try the presets. 40–80 Hz shows whether a subwoofer or laptop speaker can produce bass without rattling. A steady 165 Hz tone is the same reference used by our water-eject mode. Sweep or step through frequencies to find where a speaker sounds distorted."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can I hear 12,000 Hz but not 18,000 Hz?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Human hearing naturally loses high frequencies with age, and phone or laptop speakers often cannot reproduce the top octave at all. Hearing is also personal: two people the same age can have different high-frequency limits. This page is a fun speaker check, not a hearing test or medical diagnosis — see an audiologist if you notice real hearing loss."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between sine, square, triangle and sawtooth waves?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A sine wave is the purest single-frequency tone and the best choice for speaker checks. Square and sawtooth waves add strong harmonics, which sound brighter and harsher and can reveal distortion or rattles, while triangle waves are softer with fewer harmonics. Keep the volume lower with square and sawtooth waves."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the tone generator safe for my ears and speakers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At low volume, yes. Start around 20–30% volume, never hold headphones near maximum, and take breaks. Turn the volume down before changing to a much louder frequency or waveform. Stop immediately if a tone feels painful or if a speaker starts buzzing or crackling."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://onlinefixmyspeaker.github.io/tone-generator/#howto",
+      "name": "Online Tone Generator: Play Any Frequency from 20 Hz to 20 kHz",
+      "description": "Play a pure tone from 20 Hz to 20 kHz in your browser. Sine, square, triangle and sawtooth waves with presets for bass tests, 440 Hz tuning and speaker checks.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Choose a frequency",
+          "text": "Drag the slider, type an exact Hz value or tap a preset such as 440 Hz, 1 kHz or 165 Hz. The range runs from 20 Hz to 20,000 Hz."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Pick a waveform and low volume",
+          "text": "Sine is the cleanest for speaker checks. Start with volume around 20–30%; lower it further for square or sawtooth waves and when using headphones."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Press Play tone",
+          "text": "Adjust the frequency, waveform or volume live while the tone plays. Use Stop or switch tabs to silence it immediately."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Interpret what you hear",
+          "text": "Silence at high frequencies may mean a speaker limit or hearing limit. Rattles, buzz or distortion at moderate volume point to the speaker or its enclosure, not the tone."
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DH3CKL335"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-4DH3CKL335");
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/" aria-label="Online Fix My Speaker home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.8 6.4a8 8 0 0 1 0 11.2"/></svg></span>
+      Online Fix My Speaker
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/#tool">Tool</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/guides/">Guides</a>
+      <a href="/speaker-test/">Speaker test</a>
+      <a href="/about/">About</a>
+      <a class="nav-cta" href="/#tool">Open the tool</a>
+    </nav>
+    <details class="mobile-menu">
+      <summary aria-label="Open menu"><span></span></summary>
+      <nav aria-label="Mobile">
+      <a href="/#tool">Tool</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/guides/">Guides</a>
+      <a href="/speaker-test/">Speaker test</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a class="m-cta" href="/#tool">Open the tool</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+<section class="hero tool-hero utility-hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-crumbs"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span> <a href="/tools/">Tools</a><span aria-hidden="true">/</span> <span aria-current="page">Online Tone Generator: Play Any Frequency from 20 Hz to 20 kHz</span></nav></div>
+    <div class="hero-tool-wrap"><div class="tool-card util-card" id="toneTool" data-state="idle">
+  <div class="tool-top">
+    <div class="tool-heading"><span class="tool-live" aria-hidden="true"></span><strong>Online Tone Generator</strong></div>
+    <span class="privacy-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>Runs locally<span class="pill-extra"> · No uploads</span></span>
+  </div>
+  <div class="util-body">
+    <div class="tone-freq">
+      <div class="field-label"><label for="toneFreq">Frequency</label><output id="toneHzOut" for="toneFreq">440 Hz</output></div>
+      <input id="toneFreq" type="range" min="0" max="1000" step="1" value="447" aria-describedby="toneWarn">
+      <div class="tone-exact"><label for="toneHzNum">Exact Hz</label><input id="toneHzNum" type="number" min="20" max="20000" step="1" value="440" inputmode="numeric"><span>20 – 20,000 Hz</span></div>
+      <div class="tone-presets" role="group" aria-label="Frequency presets"><button type="button" class="mini-btn" data-tone-hz="40">40 Hz</button><button type="button" class="mini-btn" data-tone-hz="60">60 Hz</button><button type="button" class="mini-btn" data-tone-hz="100">100 Hz</button><button type="button" class="mini-btn" data-tone-hz="165">165 Hz</button><button type="button" class="mini-btn" data-tone-hz="440">440 Hz</button><button type="button" class="mini-btn" data-tone-hz="1000">1000 Hz</button><button type="button" class="mini-btn" data-tone-hz="4000">4000 Hz</button><button type="button" class="mini-btn" data-tone-hz="8000">8000 Hz</button><button type="button" class="mini-btn" data-tone-hz="12000">12000 Hz</button><button type="button" class="mini-btn" data-tone-hz="16000">16000 Hz</button><button type="button" class="mini-btn" data-tone-hz="18000">18000 Hz</button></div>
+    </div>
+    <div class="tone-opts">
+      <label class="util-select"><span>Waveform</span><select id="toneWave"><option value="sine">Sine (smooth)</option><option value="square">Square</option><option value="triangle">Triangle</option><option value="sawtooth">Sawtooth</option></select></label>
+      <div class="tone-vol"><div class="field-label"><label for="toneVol">Volume</label><output id="toneVolOut" for="toneVol">30%</output></div><input id="toneVol" type="range" min="0" max="100" step="1" value="30"></div>
+    </div>
+    <p class="safety" id="toneWarn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.8 19a1.4 1.4 0 0 0 1.2 2h16a1.4 1.4 0 0 0 1.2-2L12 3z"/><path d="M12 9v4M12 17h.01"/></svg><span>Keep the volume low, especially with headphones. High frequencies above 8 kHz can be uncomfortable — stop if a tone hurts or feels too loud.</span></p>
+    <div class="actions util-actions">
+      <button class="btn btn-primary" id="toneStart" type="button">▶ Play tone</button>
+      <button class="btn btn-ghost" id="toneStop" type="button" disabled>■ Stop</button>
+    </div>
+    <p class="util-note" id="toneStatus" aria-live="polite">Ready — 440 Hz sine at 30% volume. Nothing plays until you press Play tone.</p>
+    <div class="error-note" id="toneError" role="alert"></div>
+  </div>
+</div>
+<ul class="under-tool"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No download</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No signup</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Runs offline in the tab</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free</li></ul></div>
+    <div class="hero-copy center">
+      <h1 id="h1">Online Tone Generator: Play Any Frequency from 20 Hz to 20 kHz</h1>
+      <p class="lede">Pick a frequency, choose a waveform and press play. Use it to check speakers, find rattles, tune by ear or test high-frequency hearing — always at a safe volume.</p>
+      <div class="hero-trust"><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>20 Hz – 20,000 Hz with exact Hz input</span><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sine, square, triangle &amp; sawtooth waves</span><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>One-click presets for bass, 440 Hz and 1 kHz</span></div>
+      <p class="hero-updated">Updated 24 December 2026 · Free · No signup · Runs on your device</p>
+    </div>
+  </div>
+</section><section class="article-section"><div class="wrap"><div class="article-layout">
+  <article class="article-body"><p class="lead-in">An online tone generator plays a steady note at the exact frequency you choose. Use this one to check speakers and headphones, look for rattles, tune an instrument by ear or test how high your hearing reaches — from 20 Hz to 20,000 Hz, with no app and no download.</p>
+<h2 id="how-to-use">How to use the tone generator</h2>
+<div class="step-list">
+<div class="step-item"><div class="num">1</div><div><h3>Choose a frequency</h3><p>Drag the slider for a smooth sweep across the range, type an exact value in the <strong>Exact Hz</strong> box, or tap a preset button. The slider is logarithmic, so low bass notes get as much room as high treble.</p></div></div>
+<div class="step-item"><div class="num">2</div><div><h3>Select a waveform and low volume</h3><p><strong>Sine</strong> is the purest tone and the best choice for speaker checks. Square, triangle and sawtooth add harmonics and sound brighter or harsher. Start at 20–30% volume and lower it further when using headphones.</p></div></div>
+<div class="step-item"><div class="num">3</div><div><h3>Press Play tone</h3><p>The tone starts with a short fade-in. You can change frequency, waveform or volume while it is playing; changes apply smoothly without clicks.</p></div></div>
+<div class="step-item"><div class="num">4</div><div><h3>Stop before switching devices</h3><p>Press <strong>Stop</strong> or switch tabs to silence the tone. Always turn the volume down before you put headphones on or move to a much louder frequency.</p></div></div>
+</div>
+<h2 id="presets">What each preset frequency is useful for</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Frequency</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td><strong>40 Hz – 80 Hz</strong></td><td>Subwoofer and bass test. Small phone and laptop speakers may barely reproduce these notes — that is normal, not necessarily a fault.</td></tr>
+<tr><td><strong>100 Hz</strong></td><td>Bass clarity check. Listen for rattling cases, buzzing desks or distorted low notes.</td></tr>
+<tr><td><strong>165 Hz</strong></td><td>The reference tone used by our <a href="/water-eject-sound/">Water Eject Sound</a> guide. Useful for comparing speakers at a low frequency.</td></tr>
+<tr><td><strong>440 Hz</strong></td><td>Standard concert pitch (A4) for tuning instruments and checking a speaker’s mid-range.</td></tr>
+<tr><td><strong>1,000 Hz</strong></td><td>Common reference tone for audio equipment and hearing checks.</td></tr>
+<tr><td><strong>4,000 Hz</strong></td><td>Upper mid-range where speech consonants and child voices sit. Harshness here can reveal a distorted tweeter.</td></tr>
+<tr><td><strong>8,000 – 12,000 Hz</strong></td><td>High treble check. Useful for speakers and headphones, but keep the volume low — the ear is very sensitive here.</td></tr>
+<tr><td><strong>16,000 – 18,000 Hz</strong></td><td>Upper hearing limit check. Many adults cannot hear these frequencies, and many speakers cannot reproduce them.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="waveforms">Sine, square, triangle and sawtooth — what changes</h2>
+<ul>
+<li><strong>Sine:</strong> one frequency only, smooth and neutral. Best for testing speakers, headphones and hearing thresholds without extra harmonics.</li>
+<li><strong>Triangle:</strong> gentle odd harmonics, slightly brighter than sine, still soft on the ears.</li>
+<li><strong>Square:</strong> strong odd harmonics that sound buzzy. Useful for revealing rattles or distortion, but noticeably louder and harsher at the same slider setting.</li>
+<li><strong>Sawtooth:</strong> contains both odd and even harmonics and sounds bright and nasal. Good for stress-testing a small speaker at low volume.</li>
+</ul>
+<p>Because square and sawtooth waves carry more energy, turn the volume down before switching from sine. Our volume ceiling limits the tool to a safe maximum, but comfort still depends on your headphones and ears.</p>
+<h2 id="hearing">High-frequency tones and your ears</h2>
+<p>High-frequency presets are often used for “hearing age” checks. They are a rough speaker and hearing check, not a medical test. Human hearing naturally loses upper frequencies with age, and phone or laptop speakers often roll off above 12–15 kHz. Never raise the volume to try to hear a faint high note: if you cannot hear 16 kHz at a low comfortable level, that is normal for many people and many speakers. Stop immediately if a tone causes pain, ringing or discomfort, and see an audiologist if you notice real hearing loss or persistent tinnitus.</p>
+<h2 id="speaker-check">Finding rattles, buzz and distortion</h2>
+<ol>
+<li>Play a sine tone at a moderate volume and move slowly from 100 Hz up to 1,000 Hz using the slider.</li>
+<li>Listen for buzzing, crackling or a rattle that appears at one specific frequency. That often points to a loose case, a damaged speaker grille or a vibrating table rather than the recording.</li>
+<li>Remove the phone case or place the laptop on a firm surface and repeat. If the rattle disappears, the speaker was fine.</li>
+<li>If distortion appears at low volume on every frequency, the speaker or headphone driver may be damaged. Run the <a href="/speaker-test/">speaker test</a> for a second opinion.</li>
+</ol>
+<div class="callout">
+<h3>Technical note</h3>
+<p>The tone is generated live with the Web Audio API using an oscillator and a gain envelope capped below full scale. It works in Chrome, Edge, Firefox and Safari, including iOS and Android, and continues only while this tab is open. Nothing is downloaded and every sound is produced on your device.</p>
+</div>
+<h2 id="limits">When to stop using the tone generator</h2>
+<ul>
+<li>Stop if a tone feels painfully loud or leaves your ears ringing. Lower the volume or take a break.</li>
+<li>Do not use high-frequency tones to “burn in” headphones at loud volume — evidence for that practice is weak and loud playback risks damage.</li>
+<li>If a speaker rattles even at gentle volume, repeated loud tones will not fix it; check for damage and consider service.</li>
+<li>For muffled phone speakers after water or dust, use the guided cleaning modes on the <a href="/">home page</a> instead of holding a single tone.</li>
+</ul><hr><h2 id="faq">Frequently asked questions</h2>
+<div class="faq">
+<details class="faq-item" open>
+  <summary>What is an online tone generator used for?</summary>
+  <div class="a"><p>A tone generator plays a steady note at a frequency you choose. People use it to check whether headphones or speakers reproduce low and high notes, find rattling panels or buzzing speakers, tune an instrument to a reference like 440 Hz, test subwoofers, or check the upper limit of their hearing.</p></div>
+</details><details class="faq-item">
+  <summary>What frequency should I use to test speakers or bass?</summary>
+  <div class="a"><p>Start with a known reference such as 440 Hz or 1,000 Hz, then try the presets. 40–80 Hz shows whether a subwoofer or laptop speaker can produce bass without rattling. A steady 165 Hz tone is the same reference used by our water-eject mode. Sweep or step through frequencies to find where a speaker sounds distorted.</p></div>
+</details><details class="faq-item">
+  <summary>Why can I hear 12,000 Hz but not 18,000 Hz?</summary>
+  <div class="a"><p>Human hearing naturally loses high frequencies with age, and phone or laptop speakers often cannot reproduce the top octave at all. Hearing is also personal: two people the same age can have different high-frequency limits. This page is a fun speaker check, not a hearing test or medical diagnosis — see an audiologist if you notice real hearing loss.</p></div>
+</details><details class="faq-item">
+  <summary>What is the difference between sine, square, triangle and sawtooth waves?</summary>
+  <div class="a"><p>A sine wave is the purest single-frequency tone and the best choice for speaker checks. Square and sawtooth waves add strong harmonics, which sound brighter and harsher and can reveal distortion or rattles, while triangle waves are softer with fewer harmonics. Keep the volume lower with square and sawtooth waves.</p></div>
+</details><details class="faq-item">
+  <summary>Is the tone generator safe for my ears and speakers?</summary>
+  <div class="a"><p>At low volume, yes. Start around 20–30% volume, never hold headphones near maximum, and take breaks. Turn the volume down before changing to a much louder frequency or waveform. Stop immediately if a tone feels painful or if a speaker starts buzzing or crackling.</p></div>
+</details>
+</div></article>
+  <aside class="aside-toc"><details class="toc-box"><summary>On this page</summary><ul><li><a href="#how-to-use">How to use the tone generator</a></li><li><a href="#presets">What each preset frequency is useful for</a></li><li><a href="#waveforms">Sine, square, triangle and sawtooth — what changes</a></li><li><a href="#hearing">High-frequency tones and your ears</a></li><li><a href="#speaker-check">Finding rattles, buzz and distortion</a></li><li><a href="#limits">When to stop using the tone generator</a></li><li><a href="#faq">Frequently asked questions</a></li></ul></details></aside>
+</div></div></section><section class="related" aria-labelledby="rel-h">
+  <div class="wrap">
+    <div class="sec-head"><p class="kicker">Keep going</p><h2 id="rel-h">Related fixes &amp; guides</h2></div>
+    <div class="page-cards">
+      <a class="page-card" href="/mic-test/">
+  <span class="tag">Audio tool</span>
+  <h3>Mic Test Online</h3>
+  <p>Live input level, waveform, channel check and 5-second playback — right in the browser.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/speaker-test/">
+  <span class="tag">Diagnostic</span>
+  <h3>Speaker Test Online</h3>
+  <p>Left, both and right test tones plus a voice test to check balance, clarity and channel faults.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/water-eject-sound/">
+  <span class="tag">Tool</span>
+  <h3>Water Eject Sound</h3>
+  <p>What a 165 Hz water-eject tone can do, how to run it safely, and what to do when it doesn’t help.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/vibration-test/">
+  <span class="tag">Device tool</span>
+  <h3>Vibration Test Online</h3>
+  <p>Six vibration patterns to check your phone’s motor — with honest browser support detection.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/screen-resolution-checker/">
+  <span class="tag">Display tool</span>
+  <h3>Screen Resolution Checker</h3>
+  <p>Screen resolution, physical pixels, viewport, DPR, aspect ratio and refresh estimate — live.</p>
+  <span class="more">Read more →</span>
+</a>
+    </div>
+  </div>
+</section><section class="cta-wrap" style="padding-top:6px">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Try the free speaker tool</h2>
+        <p>Four guided modes, left/right targeting, a built-in test and honest limits — all in your browser, with no app, upload or ad wall.</p>
+      </div>
+      <a class="btn" href="/#tool">Open the tool →</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="foot-brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.8 6.4a8 8 0 0 1 0 11.2"/></svg></span>Online Fix My Speaker</a>
+        <p>A free, honest speaker first-aid tool: guided sound cycles, an immediate speaker test, and clear limits on what a tone can fix. Independent, ad-free and open source.</p>
+        <p class="small"><a href="https://github.com/onlinefixmyspeaker/onlinefixmyspeaker.github.io" rel="noopener">Source code &amp; issue tracker on GitHub</a></p>
+      </div>
+      <div>
+        <h3 class="foot-h">Tools</h3>
+        <ul>
+          <li><a href="/water-eject-sound/">Water Eject Sound</a></li>
+          <li><a href="/speaker-dust-cleaner/">Speaker Dust Cleaner</a></li>
+          <li><a href="/deep-clean/">Deep Clean Speaker</a></li>
+          <li><a href="/call-speaker-cleaner/">Call Speaker Cleaner</a></li>
+          <li><a href="/speaker-test/">Speaker Test</a></li>
+          <li><a href="/mic-test/">Mic Test</a></li>
+          <li><a href="/tone-generator/">Tone Generator</a></li>
+          <li><a href="/vibration-test/">Vibration Test</a></li>
+          <li><a href="/screen-resolution-checker/">Screen Resolution Checker</a></li>
+          <li><a href="/dead-pixel-test/">Dead Pixel Test</a></li>
+          <li><a href="/keyboard-tester/">Keyboard Tester</a></li>
+          <li><a href="/mouse-test/">Mouse Test</a></li>
+          <li><a href="/webcam-test/">Webcam Test</a></li>
+          <li><a href="/tools/">All device tools →</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Guides</h3>
+        <ul>
+          <li><a href="/fix-my-speaker-iphone/">Fix My iPhone Speaker</a></li>
+          <li><a href="/fix-my-speaker-android/">Fix My Speaker on Android</a></li>
+          <li><a href="/does-fix-my-speaker-work/">Does Fix My Speaker Work?</a></li>
+          <li><a href="/how-to-get-water-out-of-phone-speaker/">Get Water Out of a Speaker</a></li>
+          <li><a href="/speaker-muffled-after-water/">Muffled After Water?</a></li>
+          <li><a href="/guides/">All guides</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Project</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/methodology/">Methodology</a></li>
+          <li><a href="/contact/">Contact &amp; support</a></li>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Online Fix My Speaker. Not affiliated with Apple, Samsung, Google or any phone manufacturer. Not a repair service.</span>
+      <span><a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a></span>
+    </div>
+  </div>
+</footer>
+<script defer src="/assets/ui.js"></script>
+<script defer src="/assets/tone-generator.js"></script>
+</body>
+</html>
