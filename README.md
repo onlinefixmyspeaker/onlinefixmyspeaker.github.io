@@ -8,6 +8,8 @@ A free, independent, ad-free speaker first-aid tool and device-check suite: guid
 
 **Interface:** light editorial utility design — warm paper background, self-hosted **Instrument Serif** headlines + **Instrument Sans** UI, flat borders, one blue accent, no gradients/glass/blur. Every tool page opens with the **tool centered first**, followed below by the **H1, subtitle and trust/data pills**, then the guide content. Shared design language across all 36 pages: sticky desktop TOC / collapsed mobile TOC, responsive down to 320px.
 
+**Navigation:** two grouped header dropdowns — **Speaker Fix** (cleaning tool, water eject, dust, deep clean, call speaker, speaker test, iPhone, Android) and **Device Tests** (mega-panel: Audio & mic, Display & camera, Input & gaming + “Browse all 17 device tools”), then Guides, About and the ink **Open cleaning tool →** CTA. Mobile menu uses grouped 2-column link grids. The footer is a rounded ink card with brand/mission/trust chips, a blue CTA, four curated link columns and a slim legal bar.
+
 ## What is on the site (36 pages)
 
 **Tool pages (tool embedded and preset to the right mode)**
