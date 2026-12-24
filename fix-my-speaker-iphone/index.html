@@ -94,7 +94,7 @@
         "Sound Repair Tool"
       ],
       "url": "https://onlinefixmyspeaker.github.io/",
-      "description": "Independent, ad-free project building open, browser-based speaker first-aid and testing tools.",
+      "description": "Independent project building open, browser-based speaker first-aid and device-testing tools.",
       "logo": {
         "@type": "ImageObject",
         "url": "https://onlinefixmyspeaker.github.io/assets/img/logo-512.png",
@@ -252,13 +252,7 @@
   ]
 }
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DH3CKL335"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag("js", new Date());
-gtag("config", "G-4DH3CKL335");
-</script>
+<meta name="ga-measurement-id" content="G-4DH3CKL335">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -456,7 +450,7 @@ gtag("config", "G-4DH3CKL335");
 <tr><td><strong>Setup</strong></td><td>Add a third-party Shortcut from a link once; it stays in Shortcuts.</td><td>Open the page in Safari; no installation.</td></tr>
 <tr><td><strong>Modes</strong></td><td>Usually one fixed tone or cycle.</td><td>Water Eject, Dust Clean, Deep Clean and Call Speaker modes.</td></tr>
 <tr><td><strong>Controls</strong></td><td>Limited; depends on the Shortcut author.</td><td>Timer, progress, pause/resume, volume slider, left/right targeting and a built-in test.</td></tr>
-<tr><td><strong>Privacy</strong></td><td>Shortcuts can request permissions depending on what they do — read the Shortcut before running it.</td><td>Runs in the browser; no microphone access, no uploads, no third-party audio or ad scripts (only an analytics tag).</td></tr>
+<tr><td><strong>Privacy</strong></td><td>Shortcuts can request permissions depending on what they do — read the Shortcut before running it.</td><td>Runs in the browser; no microphone access, no uploads, no third-party audio scripts, and analytics loads only after you accept analytics cookies.</td></tr>
 <tr><td><strong>Works offline?</strong></td><td>Yes, once installed.</td><td>Yes while the page stays loaded; no audio files are downloaded.</td></tr>
 </tbody>
 </table>
@@ -630,11 +624,12 @@ gtag("config", "G-4DH3CKL335");
       </div>
       <div class="foot-bottom">
         <span>© 2026 Online Fix My Speaker · Independent project, not affiliated with Apple, Samsung or Google. Not a repair service.</span>
-        <span><a href="/disclaimer/">Disclaimer</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a></span>
+        <span><a href="/disclaimer/">Disclaimer</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a> · <button type="button" class="foot-cookie" data-cookie-settings>Cookie settings</button></span>
       </div>
     </div>
   </div>
 </footer>
+<script defer src="/assets/consent.js"></script>
 <script defer src="/assets/ui.js"></script>
 <script defer src="/assets/tool.js"></script>
 </body>

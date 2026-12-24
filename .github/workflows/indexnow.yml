@@ -1,0 +1,40 @@
+name: IndexNow submit
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for GitHub Pages deployment
+        run: sleep 45
+      - name: Submit all sitemap URLs to IndexNow
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request
+          host = "onlinefixmyspeaker.github.io"
+          key = "7c4e9a2b6d8f1c3e5a7b9d2f4c6e8a1b"
+          base = "https://" + host
+          key_url = base + "/" + key + ".txt"
+          try:
+              live_key = urllib.request.urlopen(key_url, timeout=30).read().decode().strip()
+              print("Key file live:", live_key == key)
+          except Exception as exc:
+              print("Key file check failed:", exc)
+          xml = urllib.request.urlopen(base + "/sitemap.xml", timeout=30).read().decode("utf-8")
+          urls = re.findall(r"<loc>(.*?)</loc>", xml)
+          payload = {"host": host, "key": key, "keyLocation": key_url, "urlList": urls[:10000]}
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          resp = urllib.request.urlopen(req, timeout=30)
+          print("IndexNow response:", resp.status, "URLs submitted:", len(urls))
+          PY

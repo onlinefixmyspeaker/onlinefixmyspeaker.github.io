@@ -94,7 +94,7 @@
         "Sound Repair Tool"
       ],
       "url": "https://onlinefixmyspeaker.github.io/",
-      "description": "Independent, ad-free project building open, browser-based speaker first-aid and testing tools.",
+      "description": "Independent project building open, browser-based speaker first-aid and device-testing tools.",
       "logo": {
         "@type": "ImageObject",
         "url": "https://onlinefixmyspeaker.github.io/assets/img/logo-512.png",
@@ -353,13 +353,7 @@
   ]
 }
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DH3CKL335"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag("js", new Date());
-gtag("config", "G-4DH3CKL335");
-</script>
+<meta name="ga-measurement-id" content="G-4DH3CKL335">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -471,7 +465,7 @@ gtag("config", "G-4DH3CKL335");
 </div>
 <h2 id="how">How these tools handle your data</h2>
 <p>Every check runs inside your browser tab. Speaker and tone tools synthesize sound with the Web Audio API, the vibration test calls your phone’s built-in vibration API, and the display, keyboard and mouse tools only read values the browser already exposes. The <a href="/mic-test/">Mic Test</a> and <a href="/webcam-test/">Webcam Test</a> ask for permission only when you press their start button; the audio or video stream is analysed or previewed on your device and is never uploaded, recorded to a server or shared.</p>
-<p>The site is static HTML, CSS and vanilla JavaScript hosted on GitHub Pages. Settings such as speaker side, volume and vibration preference stay in your browser’s local storage. Google Analytics 4 counts visits; see the <a href="/privacy/">Privacy Policy</a> for details.</p>
+<p>The site is static HTML, CSS and vanilla JavaScript hosted on GitHub Pages. Settings such as speaker side, volume and vibration preference stay in your browser’s local storage. Google Analytics 4 loads only after you accept analytics cookies in the notice; see the <a href="/privacy/">Privacy Policy</a> for details and future-ad disclosures.</p>
 <h2 id="which">Which tool should I use first?</h2>
 <div class="table-wrap">
 <table>
@@ -601,11 +595,12 @@ gtag("config", "G-4DH3CKL335");
       </div>
       <div class="foot-bottom">
         <span>© 2026 Online Fix My Speaker · Independent project, not affiliated with Apple, Samsung or Google. Not a repair service.</span>
-        <span><a href="/disclaimer/">Disclaimer</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a></span>
+        <span><a href="/disclaimer/">Disclaimer</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a> · <button type="button" class="foot-cookie" data-cookie-settings>Cookie settings</button></span>
       </div>
     </div>
   </div>
 </footer>
+<script defer src="/assets/consent.js"></script>
 <script defer src="/assets/ui.js"></script>
 </body>
 </html>

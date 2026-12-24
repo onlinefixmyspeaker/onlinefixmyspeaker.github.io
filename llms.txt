@@ -1,6 +1,6 @@
 # Online Fix My Speaker
 
-> Free, browser-based speaker first-aid tool and device-check suite: guided water-eject, dust, deep-clean and call-speaker sound cycles, a built-in speaker test, plus mic, tone, vibration, screen, dead-pixel, keyboard, mouse and webcam checks. Sound, microphone analysis and camera preview run locally in the browser — no app, no signup, no audio or video uploads. Independent and ad-free (Google Analytics 4 counts visits).
+> Free, browser-based speaker first-aid tool and device-check suite: guided water-eject, dust, deep-clean and call-speaker sound cycles, a built-in speaker test, 29 device tools, 4 checklists and 12 troubleshooting guides. Sound, microphone analysis and camera preview run locally in the browser — no app, no signup, no audio or video uploads. Independent and free to use; Google Analytics 4 loads only after you accept analytics cookies, and future advertising will be disclosed in the Privacy Policy before it runs.
 
 ## Core tools
 
@@ -77,10 +77,10 @@
 
 ## Trust & project
 
-- [About](https://onlinefixmyspeaker.github.io/about/): Independent, ad-free, open-source project and editorial principles.
+- [About](https://onlinefixmyspeaker.github.io/about/): Independent, open-source project, editorial principles and how the site is funded.
 - [Methodology](https://onlinefixmyspeaker.github.io/methodology/): How frequencies, claims, sources, safety limits and corrections are handled.
 - [Contact & support](https://onlinefixmyspeaker.github.io/contact/): Public GitHub issue tracker for bugs, corrections and features.
-- [Privacy Policy](https://onlinefixmyspeaker.github.io/privacy/): No accounts, ads or uploads; optional Mic Test, Decibel Meter, Voice Recorder and Webcam Test request permission only when started and process locally; Google Analytics 4 (G-4DH3CKL335) counts visits; settings stay in localStorage.
+- [Privacy Policy](https://onlinefixmyspeaker.github.io/privacy/): No accounts or uploads; optional Mic Test, Decibel Meter, Voice Recorder and Webcam Test request permission only when started and process locally; Google Analytics 4 (G-4DH3CKL335) loads only after consent; future ads will be disclosed before launch; settings stay in localStorage.
 - [Terms of Use](https://onlinefixmyspeaker.github.io/terms/) · [Disclaimer](https://onlinefixmyspeaker.github.io/disclaimer/)
 
 ## Scope and safety

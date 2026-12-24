@@ -94,7 +94,7 @@
         "Sound Repair Tool"
       ],
       "url": "https://onlinefixmyspeaker.github.io/",
-      "description": "Independent, ad-free project building open, browser-based speaker first-aid and testing tools.",
+      "description": "Independent project building open, browser-based speaker first-aid and device-testing tools.",
       "logo": {
         "@type": "ImageObject",
         "url": "https://onlinefixmyspeaker.github.io/assets/img/logo-512.png",
@@ -227,7 +227,7 @@
           "name": "Is this page private and does it send my data anywhere?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes and no. The detection runs entirely inside your browser from navigator and screen properties; nothing is sent to our server. The page does load Google Analytics 4 for visit counts, which receives a page view like every other page on the site — see the Privacy Policy. Your copied summary stays on your clipboard unless you paste it somewhere."
+            "text": "The detection runs entirely inside your browser from navigator and screen properties; nothing is sent to our server. The page loads Google Analytics 4 only if you accept analytics cookies — otherwise no analytics script runs. See the Privacy Policy for details. Your copied summary stays on your clipboard unless you paste it somewhere."
           }
         }
       ]
@@ -267,13 +267,7 @@
   ]
 }
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DH3CKL335"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag("js", new Date());
-gtag("config", "G-4DH3CKL335");
-</script>
+<meta name="ga-measurement-id" content="G-4DH3CKL335">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -383,7 +377,7 @@ gtag("config", "G-4DH3CKL335");
 <li><strong>Android browsers:</strong> update Chrome or Firefox from the Play Store; in-app browsers (opened inside social apps) should be avoided for tools and logins.</li>
 </ul>
 <h2 id="privacy">Privacy and what this page knows about you</h2>
-<p>Everything shown here comes from standard properties your browser already sends or exposes locally — user agent, screen dimensions, language and similar values. Nothing is sent to our server and nothing is saved. The page does load Google Analytics 4 for visit counts, which receives a page view like every other page on this site; see the <a href="/privacy/">Privacy Policy</a>. A copied summary goes only to your clipboard until you paste it somewhere. Note that every website you visit already receives your IP address and user agent — this page simply shows you what that looks like.</p>
+<p>Everything shown here comes from standard properties your browser already sends or exposes locally — user agent, screen dimensions, language and similar values. Nothing is sent to our server and nothing is saved. The page loads Google Analytics 4 only if you accept analytics cookies in the notice — otherwise no analytics script runs; see the <a href="/privacy/">Privacy Policy</a>. A copied summary goes only to your clipboard until you paste it somewhere. Note that every website you visit already receives your IP address and user agent — this page simply shows you what that looks like.</p>
 <div class="callout blue">
 <h3>Hiding your user agent</h3>
 <p>You cannot normally change the user agent in a browser’s settings; it is part of how browsers identify themselves. Extensions can spoof it, but that often breaks sites and is not recommended for everyday use. If a site says your browser is unsupported, update it or try the latest Chrome, Edge, Firefox or Safari.</p>
@@ -405,7 +399,7 @@ gtag("config", "G-4DH3CKL335");
   <div class="a"><p>Browsers limit fingerprinting by exposing hardware details only where available: CPU thread count is widely supported, while approximate device memory is currently Firefox/Chromium-only and missing on Safari and iOS. “Not exposed” does not mean zero — it means the browser chose not to tell the page.</p></div>
 </details><details class="faq-item">
   <summary>Is this page private and does it send my data anywhere?</summary>
-  <div class="a"><p>Yes and no. The detection runs entirely inside your browser from navigator and screen properties; nothing is sent to our server. The page does load Google Analytics 4 for visit counts, which receives a page view like every other page on the site — see the Privacy Policy. Your copied summary stays on your clipboard unless you paste it somewhere.</p></div>
+  <div class="a"><p>The detection runs entirely inside your browser from navigator and screen properties; nothing is sent to our server. The page loads Google Analytics 4 only if you accept analytics cookies — otherwise no analytics script runs. See the Privacy Policy for details. Your copied summary stays on your clipboard unless you paste it somewhere.</p></div>
 </details>
 </div></article>
   <aside class="aside-toc"><details class="toc-box"><summary>On this page</summary><ul><li><a href="#how-to-use">How to read your browser info</a></li><li><a href="#fields">What each field means</a></li><li><a href="#update">How to update your browser</a></li><li><a href="#privacy">Privacy and what this page knows about you</a></li><li><a href="#more">Related tools</a></li><li><a href="#faq">Frequently asked questions</a></li></ul></details></aside>
@@ -526,11 +520,12 @@ gtag("config", "G-4DH3CKL335");
       </div>
       <div class="foot-bottom">
         <span>© 2026 Online Fix My Speaker · Independent project, not affiliated with Apple, Samsung or Google. Not a repair service.</span>
-        <span><a href="/disclaimer/">Disclaimer</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a></span>
+        <span><a href="/disclaimer/">Disclaimer</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a> · <button type="button" class="foot-cookie" data-cookie-settings>Cookie settings</button></span>
       </div>
     </div>
   </div>
 </footer>
+<script defer src="/assets/consent.js"></script>
 <script defer src="/assets/ui.js"></script>
 <script defer src="/assets/browser-info.js"></script>
 </body>

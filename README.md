@@ -4,7 +4,7 @@
 
 ![Online Fix My Speaker](og/fix-my-speaker.png)
 
-A free, independent, ad-free speaker first-aid tool and device-check suite: guided water-eject, dust, deep-clean and call-speaker sound cycles, a built-in speaker test, plus 29 browser tools covering audio, display, input/gaming, sensors, browser info and webcam — with honest limits, 4 situation checklists (before a call, phone audio, PC audio, new monitor) and 12 troubleshooting guides (microphone permission, quiet/muffled mic, pre-class mic check, monitor buying, keyboard, mouse double-click, webcam black screen, touchscreen/ghost touch, Bluetooth speaker, laptop speaker on Windows, one-sided headphones, speaker rattling). Audio and video are processed locally in your browser (Web Audio API + MediaDevices) — no app, no signup, no uploads, no ads. The speaker tools never touch your microphone; the optional Mic Test, Decibel Meter, Voice Recorder and Webcam Test ask permission only when you start them. We use Google Analytics 4 (G-4DH3CKL335) to count visits. The pages also carry the Google Search Console verification meta tag.
+A free, independent speaker first-aid tool and device-check suite: guided water-eject, dust, deep-clean and call-speaker sound cycles, a built-in speaker test, plus 29 browser tools covering audio, display, input/gaming, sensors, browser info and webcam — with honest limits, 4 situation checklists (before a call, phone audio, PC audio, new monitor) and 12 troubleshooting guides. Audio and video are processed locally in your browser (Web Audio API + MediaDevices) — no app, no signup, no uploads. The speaker tools never touch your microphone; the optional Mic Test, Decibel Meter, Voice Recorder and Webcam Test ask permission only when you start them. Google Analytics 4 (G-4DH3CKL335) loads **only after you press “Accept analytics”** in the cookie notice; you can change your choice any time with **Cookie settings** in the footer. No ads currently run — future third-party advertising will be disclosed in the Privacy Policy and cookie notice before it launches. Pages carry the Google Search Console verification meta tag and an IndexNow key file (`7c4e9a2b6d8f1c3e5a7b9d2f4c6e8a1b.txt`) for Bing/Yandex/Seznam/Naver/Yep automatic URL submission.
 
 **Interface:** light editorial utility design — warm paper background, self-hosted **Instrument Serif** headlines + **Instrument Sans** UI, flat borders, one blue accent, no gradients/glass/blur. Every tool page opens with the **tool centered first**, followed below by the **H1, subtitle and trust/data pills**, then the guide content. Shared design language across all 64 pages: sticky desktop TOC / collapsed mobile TOC, responsive down to 320px.
 
@@ -100,7 +100,8 @@ A free, independent, ad-free speaker first-aid tool and device-check suite: guid
 - Result panel with Test left / Test right / Test both and a suggested next mode
 - Speaker test page and inline test section: 1 kHz → 500 Hz → 300 Hz tones per side + system voice test
 - Explicit error messages if Web Audio cannot start; settings (side, volume, vibration) stored only in localStorage
-- Speaker/display/input tools never request microphone or camera access; the Mic Test, Decibel Meter, Voice Recorder and Webcam Test ask permission only when started and process locally. No uploads, no MP3 downloads; the only third-party requests are the Google Analytics 4 tag (G-4DH3CKL335) on every page including 404
+- Speaker/display/input tools never request microphone or camera access; the Mic Test, Decibel Meter, Voice Recorder and Webcam Test ask permission only when started and process locally. No uploads, no MP3 downloads. No ads currently run; future ad partners will be disclosed in the Privacy Policy and cookie notice before launch. The only third-party requests today are consent-gated Google Analytics 4 (only after “Accept analytics”); declining loads no analytics at all
+- Cookie consent banner (`assets/consent.js`) + footer **Cookie settings** button; consent choice stored in `localStorage` (`ofms-consent`); IndexNow key file + `.github/workflows/indexnow.yml` auto-submit on push
 
 ## Repo layout
 
@@ -165,7 +166,10 @@ assets/cps-test.js         Clicks-per-second test with local best score
 assets/spacebar-counter.js Spacebar/touch press counter with local best score
 assets/sensor-test.js      Phone accelerometer/gyroscope/tilt/compass test
 assets/browser-info.js     Browser/OS/device info detection + copy summary
+assets/consent.js          Cookie consent banner; loads Google Analytics 4 only after “Accept analytics”; clears _ga cookies on decline
 assets/ui.js               Opens TOC on desktop / keeps it collapsed on mobile; header dropdowns; registers service worker
+7c4e9a2b6d8f1c3e5a7b9d2f4c6e8a1b.txt  IndexNow key file (Bing/Yandex/Seznam/Naver/Yep)
+.github/workflows/indexnow.yml        Auto-submits all sitemap URLs to IndexNow after each push to main
 assets/img/favicon.svg     Favicon
 assets/img/logo-512.png    Organization logo for schema
 og/fix-my-speaker.png      1200×630 social image
@@ -199,7 +203,7 @@ Repo must be named `onlinefixmyspeaker.github.io` under the `onlinefixmyspeaker`
 
 ## Privacy & safety
 
-- No ads, no microphone access, no audio uploads, no account. Google Analytics 4 (G-4DH3CKL335) loads on every page and sets Google’s `_ga` cookies — see the Privacy Policy for details and opt-out links.
+- No microphone access without permission, no audio uploads, no account. No ads currently run; if third-party ads are added later (e.g. AdSense, Adsterra, Media.net), the Privacy Policy and cookie notice will name the partners and choices before launch. Google Analytics 4 (G-4DH3CKL335) loads only after “Accept analytics” and then sets Google’s `_ga` cookies — withdraw any time via Cookie settings in the footer.
 - Educational first-aid guidance only; not a repair service. Sound cycles may help with light fresh water or loose dust at a speaker grille and cannot repair hardware, corrosion or liquid deep inside a device. Follow manufacturer guidance for your exact model (sources are linked in the guides).
 
 ## Licence
