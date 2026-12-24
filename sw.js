@@ -1,7 +1,7 @@
 /* Online Fix My Speaker — offline service worker.
    Pages: network-first so updates show immediately, cached copy as offline fallback.
    Static assets: cache-first (versioned cache name changes on every build). */
-const VERSION = "0df1e519c7";
+const VERSION = "900758b794";
 const CACHE = "ofms-" + VERSION;
 const CORE = [
   "/",
