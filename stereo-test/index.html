@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stereo Test Online – Left, Right &amp; Phase Channel Check</title>
+<meta name="description" content="Check left, right, centre and out-of-phase channels in your browser. Confirm stereo separation, spot a dead side and understand mono vs stereo output.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="SHiXDtI53SYYm8fTX3sc0krsWfOMtBkuvkVCVTslmsc">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="canonical" href="https://onlinefixmyspeaker.github.io/stereo-test/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Online Fix My Speaker">
+<meta property="og:title" content="Stereo Test Online – Left, Right &amp; Phase Channel Check">
+<meta property="og:description" content="Check left, right, centre and out-of-phase channels in your browser. Confirm stereo separation, spot a dead side and understand mono vs stereo output.">
+<meta property="og:url" content="https://onlinefixmyspeaker.github.io/stereo-test/">
+<meta property="og:image" content="https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Online Fix My Speaker — free browser speaker cleaning tool">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stereo Test Online – Left, Right &amp; Phase Channel Check">
+<meta name="twitter:description" content="Check left, right, centre and out-of-phase channels in your browser. Confirm stereo separation, spot a dead side and understand mono vs stereo output.">
+<meta name="twitter:image" content="https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Fix My Speaker">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preload" href="/assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://onlinefixmyspeaker.github.io/#website",
+      "url": "https://onlinefixmyspeaker.github.io/",
+      "name": "Online Fix My Speaker",
+      "alternateName": [
+        "Fix My Speaker Online",
+        "Online Speaker Repair",
+        "Speaker Fixer",
+        "Fix Speaker Online",
+        "Speaker Repair Tool",
+        "Online Audio Fix",
+        "Sound Fix Online",
+        "Speaker Troubleshooter",
+        "Audio Repair Online",
+        "Fix My Audio",
+        "Speaker Test & Fix",
+        "Online Sound Repair",
+        "Audio Problem Solver",
+        "Speaker Doctor",
+        "Sound Doctor Online",
+        "Speaker Rescue",
+        "Audio Fixer Online",
+        "Fix My Sound",
+        "Speaker Helper",
+        "Sound Repair Tool"
+      ],
+      "description": "Free browser tools to clean and test phone, laptop and Bluetooth speakers.",
+      "publisher": {
+        "@id": "https://onlinefixmyspeaker.github.io/#org"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://onlinefixmyspeaker.github.io/#org",
+      "name": "Online Fix My Speaker",
+      "alternateName": [
+        "Fix My Speaker Online",
+        "Online Speaker Repair",
+        "Speaker Fixer",
+        "Fix Speaker Online",
+        "Speaker Repair Tool",
+        "Online Audio Fix",
+        "Sound Fix Online",
+        "Speaker Troubleshooter",
+        "Audio Repair Online",
+        "Fix My Audio",
+        "Speaker Test & Fix",
+        "Online Sound Repair",
+        "Audio Problem Solver",
+        "Speaker Doctor",
+        "Sound Doctor Online",
+        "Speaker Rescue",
+        "Audio Fixer Online",
+        "Fix My Sound",
+        "Speaker Helper",
+        "Sound Repair Tool"
+      ],
+      "url": "https://onlinefixmyspeaker.github.io/",
+      "description": "Independent, ad-free project building open, browser-based speaker first-aid and testing tools.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://onlinefixmyspeaker.github.io/assets/img/logo-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/onlinefixmyspeaker/onlinefixmyspeaker.github.io"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://onlinefixmyspeaker.github.io/stereo-test/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://onlinefixmyspeaker.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://onlinefixmyspeaker.github.io/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Stereo Test Online: Check Left, Right and Phase Channels",
+          "item": "https://onlinefixmyspeaker.github.io/stereo-test/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://onlinefixmyspeaker.github.io/stereo-test/#app",
+      "name": "Stereo Test Online",
+      "url": "https://onlinefixmyspeaker.github.io/stereo-test/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any modern web browser (iOS, Android, Windows, macOS, ChromeOS)",
+      "browserRequirements": "Requires JavaScript and the Web Audio API",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Hard left-only and right-only channel routing",
+        "Both (centre) and out-of-phase polarity tests",
+        "440 Hz, 1 kHz and 165 Hz test tones"
+      ],
+      "screenshot": "https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png",
+      "publisher": {
+        "@id": "https://onlinefixmyspeaker.github.io/#org"
+      },
+      "isPartOf": {
+        "@id": "https://onlinefixmyspeaker.github.io/#website"
+      },
+      "alternateName": [
+        "Left Right Speaker Test",
+        "Channel Test",
+        "Stereo Channel Checker"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://onlinefixmyspeaker.github.io/stereo-test/#webpage",
+      "url": "https://onlinefixmyspeaker.github.io/stereo-test/",
+      "name": "Stereo Test Online – Left, Right & Phase Channel Check",
+      "description": "Check left, right, centre and out-of-phase channels in your browser. Confirm stereo separation, spot a dead side and understand mono vs stereo output.",
+      "isPartOf": {
+        "@id": "https://onlinefixmyspeaker.github.io/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png",
+        "width": 1200,
+        "height": 630
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "breadcrumb": {
+        "@id": "https://onlinefixmyspeaker.github.io/stereo-test/#breadcrumb"
+      },
+      "about": {
+        "@id": "https://onlinefixmyspeaker.github.io/stereo-test/#app"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://onlinefixmyspeaker.github.io/stereo-test/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I test left and right stereo channels?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Press Left only: the 440 Hz tone should come only from your left speaker or left headphone ear, with the right side silent. Press Right only and confirm the reverse. With speakers, sit centred between them; with headphones the result should be obvious. Press Both (centre) to confirm equal loudness."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I pressed Left only but both speakers still play — why?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many devices mix stereo to mono before it reaches the physical speakers: most phones have one bottom speaker, many portable Bluetooth speakers sum channels, and accessibility settings such as Mono Audio do the same. The browser is sending only the left channel; the device is choosing to play it through every speaker. Use Both for cleaning on such devices."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does out-of-phase mean and how should it sound?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Out of phase plays the same tone with the right channel inverted. On headphones the sound may seem diffuse or located inside your head rather than centred. If the two speakers face you in a normal stereo pair, out-of-phase bass partly cancels and sounds thin. If in-phase and out-of-phase sound identical, your device is summing channels to mono."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the tone sound quieter in Both mode?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both mode sends 0.7× gain per channel instead of 1.0× in a single channel, which keeps total loudness comfortable and matches how stereo content is usually mixed. Some devices also apply loudness limiting when both channels are driven. You can raise the volume slider if needed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I check speaker wiring polarity without test equipment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Play the out-of-phase test while sitting between two speakers. If the bass nearly disappears or the image collapses compared with Both (centre), the speakers are wired in phase; if out-of-phase sounds fuller and more bassy than in-phase, one speaker may be wired with reversed polarity. This is only a rough check — proper verification needs a polarity tester or amplifier setup."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://onlinefixmyspeaker.github.io/stereo-test/#howto",
+      "name": "Stereo Test Online: Check Left, Right and Phase Channels",
+      "description": "Check left, right, centre and out-of-phase channels in your browser. Confirm stereo separation, spot a dead side and understand mono vs stereo output.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Disconnect extra audio devices",
+          "text": "Unplug headphones or Bluetooth speakers if you are testing built-in speakers, and turn off Mono Audio in accessibility settings first."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Press Left only, then Right only",
+          "text": "Each tone should be clearly one-sided. If both sides play equally, your device sums stereo to mono — use Both for cleaning and testing."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Check Both (centre)",
+          "text": "Both channels should sound balanced and centred. A consistent pull to one side suggests a damaged speaker, blocked grille or channel imbalance."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Try Out of phase",
+          "text": "Listen for a diffuse or thinner sound than Both. Press Stop or click the active tile again to end the tone at any time."
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DH3CKL335"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-4DH3CKL335");
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/" aria-label="Online Fix My Speaker home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.8 6.4a8 8 0 0 1 0 11.2"/></svg></span>
+      Online Fix My Speaker
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/#tool">Tool</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/guides/">Guides</a>
+      <a href="/speaker-test/">Speaker test</a>
+      <a href="/about/">About</a>
+      <a class="nav-cta" href="/#tool">Open the tool</a>
+    </nav>
+    <details class="mobile-menu">
+      <summary aria-label="Open menu"><span></span></summary>
+      <nav aria-label="Mobile">
+      <a href="/#tool">Tool</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/guides/">Guides</a>
+      <a href="/speaker-test/">Speaker test</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a class="m-cta" href="/#tool">Open the tool</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+<section class="hero tool-hero utility-hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-crumbs"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span> <a href="/tools/">Tools</a><span aria-hidden="true">/</span> <span aria-current="page">Stereo Test Online: Check Left, Right and Phase Channels</span></nav></div>
+    <div class="hero-tool-wrap"><div class="tool-card util-card" id="stereoTool" data-state="idle">
+  <div class="tool-top">
+    <div class="tool-heading"><span class="tool-live" aria-hidden="true"></span><strong>Stereo &amp; Channel Test</strong></div>
+    <span class="privacy-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>Runs locally<span class="pill-extra"> · No uploads</span></span>
+  </div>
+  <div class="util-body">
+    <div class="res-grid">
+      <div class="res-main"><span>Now playing</span><b id="stereoNow">Stopped</b><small id="stereoHint">Choose a channel test below</small></div>
+      <div class="res-main"><span>Tone</span><b id="stereoToneOut">440 Hz</b><small>Sine wave · safe volume cap</small></div>
+    </div>
+    <div class="mode-grid" role="group" aria-label="Channel tests"><button class="mode-tile" type="button" data-stereo-mode="left" aria-pressed="false"><b>Left only</b><small>Left channel · right silent</small></button><button class="mode-tile" type="button" data-stereo-mode="right" aria-pressed="false"><b>Right only</b><small>Right channel · left silent</small></button><button class="mode-tile" type="button" data-stereo-mode="both" aria-pressed="false"><b>Both (centre)</b><small>Equal in both channels</small></button><button class="mode-tile" type="button" data-stereo-mode="phase" aria-pressed="false"><b>Out of phase</b><small>Right channel inverted</small></button></div>
+    <div class="tone-opts">
+      <label class="util-select"><span>Test tone</span><select id="stereoFreq"><option value="440">440 Hz (A4)</option><option value="1000">1,000 Hz</option><option value="165">165 Hz</option></select></label>
+      <div class="tone-vol"><div class="field-label"><label for="stereoVol">Volume</label><output id="stereoVolOut" for="stereoVol">35%</output></div><input id="stereoVol" type="range" min="5" max="100" step="5" value="35"></div>
+    </div>
+    <div class="actions util-actions"><button class="btn btn-ghost" id="stereoStop" type="button" disabled>■ Stop</button></div>
+    <p class="util-note" id="stereoStatus" aria-live="polite">Pick a test. Use headphones or a true stereo speaker setup for the clearest result; stop any test with the Stop button.</p>
+    <div class="error-note" id="stereoError" role="alert"></div>
+  </div>
+</div>
+<ul class="under-tool"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Hard L/R routing</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Phase check</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No upload</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free</li></ul></div>
+    <div class="hero-copy center">
+      <h1 id="h1">Stereo Test Online: Check Left, Right and Phase Channels</h1>
+      <p class="lede">Play a tone in one channel at a time, in both channels together, or out of phase to test speaker wiring and headphone balance. The routing is a hard left/right split: the channel that is not selected is silent.</p>
+      <div class="hero-trust"><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Hard left-only and right-only channel routing</span><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Both (centre) and out-of-phase polarity tests</span><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>440 Hz, 1 kHz and 165 Hz test tones</span></div>
+      <p class="hero-updated">Updated 24 December 2026 · Free · No signup · Runs on your device</p>
+    </div>
+  </div>
+</section><section class="article-section"><div class="wrap"><div class="article-layout">
+  <article class="article-body"><p class="lead-in">Is your left speaker actually the left channel? Do both speakers play stereo content, or is your phone quietly mixing everything to mono? This free stereo test plays a tone in the left channel only, the right channel only, both channels together, or out of phase — with a hard split so the unselected channel is completely silent.</p>
+<h2 id="how-to-use">How to use the stereo test</h2>
+<div class="step-list">
+<div class="step-item"><div class="num">1</div><div><h3>Prepare your output</h3><p>For speakers, sit in the centre between them and disconnect headphones. For headphones, put both earcups on. If sound is going to the wrong device, check your phone’s media output or your computer’s sound output first.</p></div></div>
+<div class="step-item"><div class="num">2</div><div><h3>Press Left only, then Right only</h3><p>Each press plays the selected tone until you press Stop or click the active tile again. The tile highlights while it plays, and the Now playing box shows exactly what the browser is sending.</p></div></div>
+<div class="step-item"><div class="num">3</div><div><h3>Check Both (centre)</h3><p>Both channels play at equal level. With headphones the tone should feel centred between your ears. With speakers it should seem to come from the middle.</p></div></div>
+<div class="step-item"><div class="num">4</div><div><h3>Try Out of phase</h3><p>The same tone plays with the right channel inverted. On headphones the sound may feel diffuse or “inside your head”; on speakers the bass can partly cancel.</p></div></div>
+</div>
+<h2 id="results">What each result means</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>What you hear</th><th>What it means</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td><strong>Left only plays in the left ear / speaker; Right only in the right</strong></td><td>Your output is true stereo and the browser’s channel routing works.</td><td>Nothing — stereo separation is healthy. Use Both for speaker cleaning.</td></tr>
+<tr><td><strong>Both sides play equally for Left only and Right only</strong></td><td>Your device mixes stereo to mono. This is normal on phones with one loudspeaker, most portable Bluetooth speakers and some accessibility settings.</td><td>Turn off Mono Audio first. If it stays mono, the device is summing channels in hardware — no web tool can force one physical speaker on its own.</td></tr>
+<tr><td><strong>One side is silent in every test</strong></td><td>A dead driver, blocked grille, wrong balance setting or faulty headphone cable.</td><td>Swap headphones or test another speaker to isolate the device. Run the <a href="/speaker-test/">speaker test</a> and check balance settings.</td></tr>
+<tr><td><strong>Both (centre) pulls clearly to one side</strong></td><td>Channel imbalance, partial grille blockage or unequal distance from the speakers.</td><td>Move to the centre, check balance settings, inspect the grille for dust or water.</td></tr>
+<tr><td><strong>Out of phase sounds identical to Both</strong></td><td>Your device sums channels to mono, so inverting one channel makes no audible difference.</td><td>Expected on mono outputs. Try headphones directly to hear the phase effect.</td></tr>
+<tr><td><strong>Out of phase sounds thin with weak bass on speakers</strong></td><td>Normal phase cancellation between two speakers facing you.</td><td>Not a fault. If you are checking wiring, compare carefully with Both; a proper polarity tester is more reliable.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="mono">Turn off Mono Audio first</h2>
+<p>Before blaming your hardware, check the most common software cause — a mono accessibility setting:</p>
+<ul>
+<li><strong>iPhone / iPad:</strong> Settings → Accessibility → Audio &amp; Visual → turn off Mono Audio.</li>
+<li><strong>Android:</strong> Settings → Accessibility → Hearing → turn off Mono audio (wording varies by brand).</li>
+<li><strong>Windows:</strong> Settings → System → Sound → More sound settings → Playback → device Properties → Advanced → uncheck “Mono audio” if shown. Some laptops also apply mono in vendor audio software.</li>
+<li><strong>macOS:</strong> Audio MIDI Setup can route to a mono output; also check the app’s own audio settings.</li>
+</ul>
+<p>Many phones also have only one physical loudspeaker at the bottom. Stereo content is still mixed for headphones and Bluetooth, but through the built-in speaker, Left and Right both come out of the same driver. The thumb-cover check on our <a href="/speaker-test/">speaker test</a> page explains how to see whether your phone has a stereo earpiece speaker.</p>
+<h2 id="technical">How this test keeps channels separate</h2>
+<p>The tool creates each channel independently: the oscillator feeds two separate gain nodes, one connected to the left input and one to the right input of a stereo merger node. For Left only, the right gain is set to zero; for Right only, the left gain is zero; for Out of phase, the right gain is set to −1 so the waveform is inverted. Because the channels are merged at the last stage with no panning shortcut, the browser sends a true stereo stream with silence on the muted side.</p>
+<div class="callout">
+<h3>What about volume and frequency?</h3>
+<p>Choose 440 Hz for general checks, 1,000 Hz for a brighter reference, or 165 Hz for a lower tone that is easier to locate on small speakers. Volume is capped for comfort; raise it gradually and stop if the tone feels loud or harsh. Both mode uses 0.7× per channel so combined loudness stays comfortable.</p>
+</div>
+<h2 id="limits">What a stereo test cannot tell you</h2>
+<ul>
+<li>It cannot change how your phone or operating system mixes audio; some devices sum to mono before the signal ever reaches the speakers.</li>
+<li>It cannot measure channel loudness in decibels with calibration, so small balance differences are hard to quantify.</li>
+<li>It cannot test Bluetooth latency, codec quality or spatial audio processing. For those, play a familiar stereo track and compare.</li>
+<li>For ear-by-ear headphone troubleshooting and a moving pan check, use the <a href="/headphone-test/">headphone test</a>; for low-end faults run the <a href="/bass-test/">bass test</a>.</li>
+</ul>
+<p>Finished? Explore the <a href="/mic-test/">mic test</a>, the <a href="/tone-generator/">tone generator</a> or all <a href="/tools/">device test tools</a>.</p><hr><h2 id="faq">Frequently asked questions</h2>
+<div class="faq">
+<details class="faq-item" open>
+  <summary>How do I test left and right stereo channels?</summary>
+  <div class="a"><p>Press Left only: the 440 Hz tone should come only from your left speaker or left headphone ear, with the right side silent. Press Right only and confirm the reverse. With speakers, sit centred between them; with headphones the result should be obvious. Press Both (centre) to confirm equal loudness.</p></div>
+</details><details class="faq-item">
+  <summary>I pressed Left only but both speakers still play — why?</summary>
+  <div class="a"><p>Many devices mix stereo to mono before it reaches the physical speakers: most phones have one bottom speaker, many portable Bluetooth speakers sum channels, and accessibility settings such as Mono Audio do the same. The browser is sending only the left channel; the device is choosing to play it through every speaker. Use Both for cleaning on such devices.</p></div>
+</details><details class="faq-item">
+  <summary>What does out-of-phase mean and how should it sound?</summary>
+  <div class="a"><p>Out of phase plays the same tone with the right channel inverted. On headphones the sound may seem diffuse or located inside your head rather than centred. If the two speakers face you in a normal stereo pair, out-of-phase bass partly cancels and sounds thin. If in-phase and out-of-phase sound identical, your device is summing channels to mono.</p></div>
+</details><details class="faq-item">
+  <summary>Why does the tone sound quieter in Both mode?</summary>
+  <div class="a"><p>Both mode sends 0.7× gain per channel instead of 1.0× in a single channel, which keeps total loudness comfortable and matches how stereo content is usually mixed. Some devices also apply loudness limiting when both channels are driven. You can raise the volume slider if needed.</p></div>
+</details><details class="faq-item">
+  <summary>How do I check speaker wiring polarity without test equipment?</summary>
+  <div class="a"><p>Play the out-of-phase test while sitting between two speakers. If the bass nearly disappears or the image collapses compared with Both (centre), the speakers are wired in phase; if out-of-phase sounds fuller and more bassy than in-phase, one speaker may be wired with reversed polarity. This is only a rough check — proper verification needs a polarity tester or amplifier setup.</p></div>
+</details>
+</div></article>
+  <aside class="aside-toc"><details class="toc-box"><summary>On this page</summary><ul><li><a href="#how-to-use">How to use the stereo test</a></li><li><a href="#results">What each result means</a></li><li><a href="#mono">Turn off Mono Audio first</a></li><li><a href="#technical">How this test keeps channels separate</a></li><li><a href="#limits">What a stereo test cannot tell you</a></li><li><a href="#faq">Frequently asked questions</a></li></ul></details></aside>
+</div></div></section><section class="related" aria-labelledby="rel-h">
+  <div class="wrap">
+    <div class="sec-head"><p class="kicker">Keep going</p><h2 id="rel-h">Related fixes &amp; guides</h2></div>
+    <div class="page-cards">
+      <a class="page-card" href="/speaker-test/">
+  <span class="tag">Diagnostic</span>
+  <h3>Speaker Test Online</h3>
+  <p>Left, both and right test tones plus a voice test to check balance, clarity and channel faults.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/headphone-test/">
+  <span class="tag">Audio tool</span>
+  <h3>Headphone Test Online</h3>
+  <p>Left ear, right ear, centre, pan sweep and 40 Hz bass checks in one console.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/bass-test/">
+  <span class="tag">Audio tool</span>
+  <h3>Bass Test Online</h3>
+  <p>20–200 Hz bass tone, presets and an automatic sweep to test subwoofers and find rattles.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/tone-generator/">
+  <span class="tag">Audio tool</span>
+  <h3>Online Tone Generator</h3>
+  <p>Play any frequency from 20 Hz to 20 kHz with four waveforms, presets and exact Hz input.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/mic-test/">
+  <span class="tag">Audio tool</span>
+  <h3>Mic Test Online</h3>
+  <p>Live input level, waveform, channel check and 5-second playback — right in the browser.</p>
+  <span class="more">Read more →</span>
+</a>
+    </div>
+  </div>
+</section><section class="cta-wrap" style="padding-top:6px">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Try the free speaker tool</h2>
+        <p>Four guided modes, left/right targeting, a built-in test and honest limits — all in your browser, with no app, upload or ad wall.</p>
+      </div>
+      <a class="btn" href="/#tool">Open the tool →</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="foot-brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.8 6.4a8 8 0 0 1 0 11.2"/></svg></span>Online Fix My Speaker</a>
+        <p>A free, honest speaker first-aid tool: guided sound cycles, an immediate speaker test, and clear limits on what a tone can fix. Independent, ad-free and open source.</p>
+        <p class="small"><a href="https://github.com/onlinefixmyspeaker/onlinefixmyspeaker.github.io" rel="noopener">Source code &amp; issue tracker on GitHub</a></p>
+      </div>
+      <div>
+        <h3 class="foot-h">Tools</h3>
+        <ul>
+          <li><a href="/water-eject-sound/">Water Eject Sound</a></li>
+          <li><a href="/speaker-dust-cleaner/">Speaker Dust Cleaner</a></li>
+          <li><a href="/deep-clean/">Deep Clean Speaker</a></li>
+          <li><a href="/call-speaker-cleaner/">Call Speaker Cleaner</a></li>
+          <li><a href="/speaker-test/">Speaker Test</a></li>
+          <li><a href="/mic-test/">Mic Test</a></li>
+          <li><a href="/tone-generator/">Tone Generator</a></li>
+          <li><a href="/bass-test/">Bass Test</a></li>
+          <li><a href="/stereo-test/">Stereo Test</a></li>
+          <li><a href="/headphone-test/">Headphone Test</a></li>
+          <li><a href="/decibel-meter/">Decibel Meter</a></li>
+          <li><a href="/hearing-test/">Hearing Test</a></li>
+          <li><a href="/vibration-test/">Vibration Test</a></li>
+          <li><a href="/screen-resolution-checker/">Screen Resolution Checker</a></li>
+          <li><a href="/dead-pixel-test/">Dead Pixel Test</a></li>
+          <li><a href="/touchscreen-test/">Touchscreen Test</a></li>
+          <li><a href="/keyboard-tester/">Keyboard Tester</a></li>
+          <li><a href="/mouse-test/">Mouse Test</a></li>
+          <li><a href="/mouse-dpi-calculator/">Mouse DPI &amp; eDPI Calculator</a></li>
+          <li><a href="/mouse-polling-rate-test/">Mouse Polling Rate Test</a></li>
+          <li><a href="/gamepad-test/">Gamepad Tester</a></li>
+          <li><a href="/webcam-test/">Webcam Test</a></li>
+          <li><a href="/tools/">All device tools →</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Guides</h3>
+        <ul>
+          <li><a href="/fix-my-speaker-iphone/">Fix My iPhone Speaker</a></li>
+          <li><a href="/fix-my-speaker-android/">Fix My Speaker on Android</a></li>
+          <li><a href="/does-fix-my-speaker-work/">Does Fix My Speaker Work?</a></li>
+          <li><a href="/how-to-get-water-out-of-phone-speaker/">Get Water Out of a Speaker</a></li>
+          <li><a href="/speaker-muffled-after-water/">Muffled After Water?</a></li>
+          <li><a href="/guides/">All guides</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Project</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/methodology/">Methodology</a></li>
+          <li><a href="/contact/">Contact &amp; support</a></li>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Online Fix My Speaker. Not affiliated with Apple, Samsung, Google or any phone manufacturer. Not a repair service.</span>
+      <span><a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a></span>
+    </div>
+  </div>
+</footer>
+<script defer src="/assets/ui.js"></script>
+<script defer src="/assets/stereo-test.js"></script>
+</body>
+</html>

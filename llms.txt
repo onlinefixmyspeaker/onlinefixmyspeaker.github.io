@@ -22,6 +22,15 @@
 - [Keyboard Tester](https://onlinefixmyspeaker.github.io/keyboard-tester/): On-screen key map that lights up pressed keys and measures tested keys, currently held keys and maximum simultaneous keys (rollover/ghosting).
 - [Mouse Test Online](https://onlinefixmyspeaker.github.io/mouse-test/): Counts left, right, middle and side buttons, scroll events, movement distance and double-click gap timing inside a test pad.
 - [Webcam Test Online](https://onlinefixmyspeaker.github.io/webcam-test/): Local camera preview, resolution and frame-rate readout, camera switcher and a downloadable snapshot; video never leaves the device.
+- [Bass Test Online](https://onlinefixmyspeaker.github.io/bass-test/): 20–200 Hz bass generator with presets (25–165 Hz) and an automatic 8-second 20 → 200 Hz sweep for subwoofers, laptops and rattle finding.
+- [Stereo Test Online](https://onlinefixmyspeaker.github.io/stereo-test/): Hard left-only, right-only, both (centre) and out-of-phase channel tests with 440 Hz, 1 kHz and 165 Hz tones.
+- [Headphone Test Online](https://onlinefixmyspeaker.github.io/headphone-test/): Left ear, right ear, centre, automatic 4-second left → right pan sweep and 40 Hz bass check for headphones and earbuds.
+- [Decibel Meter Online](https://onlinefixmyspeaker.github.io/decibel-meter/): Uncalibrated sound level estimate from the microphone — live dB SPL estimate, peak, average, minimum, raw dBFS and adjustable calibration offset; audio never recorded.
+- [Hearing Frequency Test](https://onlinefixmyspeaker.github.io/hearing-test/): Guided 1 kHz, 8, 10, 12, 14, 16, 18 and 20 kHz tone self-check with heard/not-heard answers and a plain summary; not a medical test.
+- [Touchscreen Test](https://onlinefixmyspeaker.github.io/touchscreen-test/): Multi-touch drawing canvas, active/max touch counters, total points and a 10×12 grid coverage map for finding dead zones and ghost touch.
+- [Gamepad Tester Online](https://onlinefixmyspeaker.github.io/gamepad-test/): Gamepad API buttons, analog sticks/triggers, drift readout, controller name and mapping, and a 400 ms dual-rumble test where supported.
+- [Mouse DPI & eDPI Calculator](https://onlinefixmyspeaker.github.io/mouse-dpi-calculator/): Converts DPI × in-game sensitivity into eDPI and cm/360° for Valorant, CS2, Overwatch 2 and Apex Legends.
+- [Mouse Polling Rate Test](https://onlinefixmyspeaker.github.io/mouse-polling-rate-test/): 2.5-second raw pointer event test that estimates mouse report rate and snaps to 125–8000 Hz common values.
 
 ## Guides
 
@@ -37,7 +46,7 @@
 - [About](https://onlinefixmyspeaker.github.io/about/): Independent, ad-free, open-source project and editorial principles.
 - [Methodology](https://onlinefixmyspeaker.github.io/methodology/): How frequencies, claims, sources, safety limits and corrections are handled.
 - [Contact & support](https://onlinefixmyspeaker.github.io/contact/): Public GitHub issue tracker for bugs, corrections and features.
-- [Privacy Policy](https://onlinefixmyspeaker.github.io/privacy/): No accounts, ads or uploads; optional Mic Test and Webcam Test request permission only when started and process locally; Google Analytics 4 (G-4DH3CKL335) counts visits; settings stay in localStorage.
+- [Privacy Policy](https://onlinefixmyspeaker.github.io/privacy/): No accounts, ads or uploads; optional Mic Test, Decibel Meter and Webcam Test request permission only when started and process locally; Google Analytics 4 (G-4DH3CKL335) counts visits; settings stay in localStorage.
 - [Terms of Use](https://onlinefixmyspeaker.github.io/terms/) · [Disclaimer](https://onlinefixmyspeaker.github.io/disclaimer/)
 
 ## Scope and safety

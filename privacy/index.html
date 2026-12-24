@@ -202,7 +202,7 @@ gtag("config", "G-4DH3CKL335");
     <div class="hero-trust"><span class="trust-pill">Updated 24 December 2026</span><span class="trust-pill">Plain-language</span></div>
   </div>
 </section><section class="article-section"><div class="wrap"><div class="article-layout">
-  <article class="article-body"><p class="lead-in"><strong>Last updated: 24 December 2026.</strong> Short version: Online Fix My Speaker runs in your browser. We do not ask for an account, upload audio or video, or show ads. The speaker tools never access your microphone; the optional Mic Test and Webcam Test ask permission only when you start them and process everything on your device. We use Google Analytics 4 to count visits and see which guides are useful. Your tool preferences stay on your own device.</p>
+  <article class="article-body"><p class="lead-in"><strong>Last updated: 24 December 2026.</strong> Short version: Online Fix My Speaker runs in your browser. We do not ask for an account, upload audio or video, or show ads. The speaker tools never access your microphone; the optional Mic Test, Decibel Meter and Webcam Test ask permission only when you start them and process everything on your device. We use Google Analytics 4 to count visits and see which guides are useful. Your tool preferences stay on your own device.</p>
 <h2 id="scope">1. Who we are and what this policy covers</h2>
 <p>Online Fix My Speaker is an independent, ad-free project publishing a free speaker cleaning and testing tool at <strong>https://onlinefixmyspeaker.github.io/</strong>. This policy explains how information is handled when you visit any page on this site and use the tool.</p>
 <p>Because the site is served by GitHub Pages, GitHub also processes basic technical request data as a hosting provider. That processing is described under “Hosting” below.</p>
@@ -210,7 +210,7 @@ gtag("config", "G-4DH3CKL335");
 <ul>
 <li><strong>Audio is generated locally.</strong> Cleaning tones and test tones are synthesized in your browser using the Web Audio API. No audio file is downloaded from us and no audio is uploaded.</li>
 <li><strong>Speaker and display tools.</strong> The speaker cleaning console, speaker test, tone generator, vibration test, screen resolution checker, dead-pixel test, keyboard tester and mouse tester do not request microphone or camera access. They only use the Web Audio API for output and values your browser already exposes.</li>
-<li><strong>Optional microphone and camera tests.</strong> The <a href="/mic-test/">Mic Test</a> and <a href="/webcam-test/">Webcam Test</a> call <code>getUserMedia</code> and ask for microphone or camera permission only when you press their start button. The level meter, waveform, five-second playback recording, camera preview and snapshot are processed locally in your browser and are never uploaded to us or anyone else. Recordings and snapshots are discarded when you close or reload the tab.</li>
+<li><strong>Optional microphone and camera tests.</strong> The <a href="/mic-test/">Mic Test</a>, <a href="/decibel-meter/">Decibel Meter</a> and <a href="/webcam-test/">Webcam Test</a> call <code>getUserMedia</code> and ask for microphone or camera permission only when you press their start button. The level meter, waveform, five-second playback recording, sound level estimate, camera preview and snapshot are processed locally in your browser and are never uploaded to us or anyone else. Recordings and snapshots are discarded when you close or reload the tab.</li>
 <li><strong>No account or signup.</strong> We do not collect names, email addresses, phone numbers or passwords.</li>
 <li><strong>Saved preferences.</strong> When you change the speaker side, tool volume or vibration toggle, those settings are saved in your browser’s <code>localStorage</code> under the key <code>ofms-prefs</code>. They never leave your device. Clearing site data or your browser storage removes them.</li>
 <li><strong>Voice test.</strong> The speaker test’s voice sample uses your browser’s or operating system’s built-in speech synthesis. The sentence is fixed on the page; it is not generated from anything you enter.</li>
@@ -263,11 +263,20 @@ gtag("config", "G-4DH3CKL335");
           <li><a href="/speaker-test/">Speaker Test</a></li>
           <li><a href="/mic-test/">Mic Test</a></li>
           <li><a href="/tone-generator/">Tone Generator</a></li>
+          <li><a href="/bass-test/">Bass Test</a></li>
+          <li><a href="/stereo-test/">Stereo Test</a></li>
+          <li><a href="/headphone-test/">Headphone Test</a></li>
+          <li><a href="/decibel-meter/">Decibel Meter</a></li>
+          <li><a href="/hearing-test/">Hearing Test</a></li>
           <li><a href="/vibration-test/">Vibration Test</a></li>
           <li><a href="/screen-resolution-checker/">Screen Resolution Checker</a></li>
           <li><a href="/dead-pixel-test/">Dead Pixel Test</a></li>
+          <li><a href="/touchscreen-test/">Touchscreen Test</a></li>
           <li><a href="/keyboard-tester/">Keyboard Tester</a></li>
           <li><a href="/mouse-test/">Mouse Test</a></li>
+          <li><a href="/mouse-dpi-calculator/">Mouse DPI &amp; eDPI Calculator</a></li>
+          <li><a href="/mouse-polling-rate-test/">Mouse Polling Rate Test</a></li>
+          <li><a href="/gamepad-test/">Gamepad Tester</a></li>
           <li><a href="/webcam-test/">Webcam Test</a></li>
           <li><a href="/tools/">All device tools →</a></li>
         </ul>

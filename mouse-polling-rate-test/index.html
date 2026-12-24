@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mouse Polling Rate Test – Is Your Mouse 1000 Hz?</title>
+<meta name="description" content="Estimate your mouse polling rate in the browser: move your mouse in the box for 2.5 seconds and see whether it reports near 125, 500, 1000 Hz or higher.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="SHiXDtI53SYYm8fTX3sc0krsWfOMtBkuvkVCVTslmsc">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="canonical" href="https://onlinefixmyspeaker.github.io/mouse-polling-rate-test/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Online Fix My Speaker">
+<meta property="og:title" content="Mouse Polling Rate Test – Is Your Mouse 1000 Hz?">
+<meta property="og:description" content="Estimate your mouse polling rate in the browser: move your mouse in the box for 2.5 seconds and see whether it reports near 125, 500, 1000 Hz or higher.">
+<meta property="og:url" content="https://onlinefixmyspeaker.github.io/mouse-polling-rate-test/">
+<meta property="og:image" content="https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Online Fix My Speaker — free browser speaker cleaning tool">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mouse Polling Rate Test – Is Your Mouse 1000 Hz?">
+<meta name="twitter:description" content="Estimate your mouse polling rate in the browser: move your mouse in the box for 2.5 seconds and see whether it reports near 125, 500, 1000 Hz or higher.">
+<meta name="twitter:image" content="https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Fix My Speaker">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preload" href="/assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://onlinefixmyspeaker.github.io/#website",
+      "url": "https://onlinefixmyspeaker.github.io/",
+      "name": "Online Fix My Speaker",
+      "alternateName": [
+        "Fix My Speaker Online",
+        "Online Speaker Repair",
+        "Speaker Fixer",
+        "Fix Speaker Online",
+        "Speaker Repair Tool",
+        "Online Audio Fix",
+        "Sound Fix Online",
+        "Speaker Troubleshooter",
+        "Audio Repair Online",
+        "Fix My Audio",
+        "Speaker Test & Fix",
+        "Online Sound Repair",
+        "Audio Problem Solver",
+        "Speaker Doctor",
+        "Sound Doctor Online",
+        "Speaker Rescue",
+        "Audio Fixer Online",
+        "Fix My Sound",
+        "Speaker Helper",
+        "Sound Repair Tool"
+      ],
+      "description": "Free browser tools to clean and test phone, laptop and Bluetooth speakers.",
+      "publisher": {
+        "@id": "https://onlinefixmyspeaker.github.io/#org"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://onlinefixmyspeaker.github.io/#org",
+      "name": "Online Fix My Speaker",
+      "alternateName": [
+        "Fix My Speaker Online",
+        "Online Speaker Repair",
+        "Speaker Fixer",
+        "Fix Speaker Online",
+        "Speaker Repair Tool",
+        "Online Audio Fix",
+        "Sound Fix Online",
+        "Speaker Troubleshooter",
+        "Audio Repair Online",
+        "Fix My Audio",
+        "Speaker Test & Fix",
+        "Online Sound Repair",
+        "Audio Problem Solver",
+        "Speaker Doctor",
+        "Sound Doctor Online",
+        "Speaker Rescue",
+        "Audio Fixer Online",
+        "Fix My Sound",
+        "Speaker Helper",
+        "Sound Repair Tool"
+      ],
+      "url": "https://onlinefixmyspeaker.github.io/",
+      "description": "Independent, ad-free project building open, browser-based speaker first-aid and testing tools.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://onlinefixmyspeaker.github.io/assets/img/logo-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/onlinefixmyspeaker/onlinefixmyspeaker.github.io"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://onlinefixmyspeaker.github.io/mouse-polling-rate-test/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://onlinefixmyspeaker.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://onlinefixmyspeaker.github.io/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Mouse Polling Rate Test: Is Your Mouse 125, 500 or 1000 Hz?",
+          "item": "https://onlinefixmyspeaker.github.io/mouse-polling-rate-test/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://onlinefixmyspeaker.github.io/mouse-polling-rate-test/#app",
+      "name": "Mouse Polling Rate Test",
+      "url": "https://onlinefixmyspeaker.github.io/mouse-polling-rate-test/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any modern web browser (iOS, Android, Windows, macOS, ChromeOS)",
+      "browserRequirements": "Requires JavaScript and the Web Audio API",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "2.5-second test with live event counter",
+        "Snaps to 125, 250, 500, 1000, 2000, 4000 or 8000 Hz",
+        "Uses raw pointer events where the browser supports them"
+      ],
+      "screenshot": "https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png",
+      "publisher": {
+        "@id": "https://onlinefixmyspeaker.github.io/#org"
+      },
+      "isPartOf": {
+        "@id": "https://onlinefixmyspeaker.github.io/#website"
+      },
+      "alternateName": [
+        "Mouse Hz Test",
+        "Mouse Report Rate Test",
+        "1000Hz Mouse Test"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://onlinefixmyspeaker.github.io/mouse-polling-rate-test/#webpage",
+      "url": "https://onlinefixmyspeaker.github.io/mouse-polling-rate-test/",
+      "name": "Mouse Polling Rate Test – Is Your Mouse 1000 Hz?",
+      "description": "Estimate your mouse polling rate in the browser: move your mouse in the box for 2.5 seconds and see whether it reports near 125, 500, 1000 Hz or higher.",
+      "isPartOf": {
+        "@id": "https://onlinefixmyspeaker.github.io/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://onlinefixmyspeaker.github.io/og/fix-my-speaker.png",
+        "width": 1200,
+        "height": 630
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "breadcrumb": {
+        "@id": "https://onlinefixmyspeaker.github.io/mouse-polling-rate-test/#breadcrumb"
+      },
+      "about": {
+        "@id": "https://onlinefixmyspeaker.github.io/mouse-polling-rate-test/#app"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://onlinefixmyspeaker.github.io/mouse-polling-rate-test/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is mouse polling rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Polling rate (report rate) is how many times per second your mouse reports its position to the computer, measured in hertz. A 125 Hz office mouse updates about every 8 ms; gaming mice commonly run at 500 or 1,000 Hz (1 ms) and some at 2,000–8,000 Hz. Higher rates can feel smoother and reduce input latency, especially on high-refresh displays."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How accurate is an online polling rate test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is an estimate. The browser coalesces and throttles pointer events, the operating system may cap reports, and display refresh or battery saver can reduce delivery. Chrome-based browsers expose pointerrawupdate events which get much closer to the true rate; Firefox and Safari fall back to mousemove and may read lower than your mouse’s setting. Use it to compare two mice or settings, not as a lab measurement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my 1,000 Hz mouse show around 500 Hz or less?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Common causes: a browser that does not expose raw pointer events, a 60 Hz display or power-saving mode, wireless dongle interference or low battery, a USB hub, or moving the mouse too slowly. In Windows, check pointer speed settings and any mouse software polling setting. Try a direct USB port, fully charge the mouse and move faster in circles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a higher polling rate worth it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For competitive gaming on a 144 Hz or faster monitor, moving from 125 Hz to 1,000 Hz is a noticeable improvement in smoothness and latency. Above 1,000 Hz the gains get smaller and the CPU load rises. For office work and web browsing, 125–500 Hz is perfectly fine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this test work on a laptop touchpad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It will count pointer events from a touchpad, but the result reflects the touchpad’s report rate and the browser’s event delivery — not a gaming mouse sensor. For meaningful numbers, use a wired or 2.4 GHz mouse on a flat pad."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://onlinefixmyspeaker.github.io/mouse-polling-rate-test/#howto",
+      "name": "Mouse Polling Rate Test: Is Your Mouse 125, 500 or 1000 Hz?",
+      "description": "Estimate your mouse polling rate in the browser: move your mouse in the box for 2.5 seconds and see whether it reports near 125, 500, 1000 Hz or higher.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Move the mouse into the test box",
+          "text": "Place the pointer inside the dashed box on the page. The test counts events only while the mouse is moving over this box."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Press Start polling rate test",
+          "text": "You have 2.5 seconds. Move the mouse quickly in small circles or figures of eight inside the box for the whole window."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Read the estimated rate",
+          "text": "The big result shows a value such as ~1000 Hz along with the number of events counted. If too few events were detected, press Test again and move faster."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Compare settings",
+          "text": "Change USB port, polling rate setting in mouse software or wireless vs wired mode, then repeat the same motion and compare results."
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DH3CKL335"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-4DH3CKL335");
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/" aria-label="Online Fix My Speaker home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.8 6.4a8 8 0 0 1 0 11.2"/></svg></span>
+      Online Fix My Speaker
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/#tool">Tool</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/guides/">Guides</a>
+      <a href="/speaker-test/">Speaker test</a>
+      <a href="/about/">About</a>
+      <a class="nav-cta" href="/#tool">Open the tool</a>
+    </nav>
+    <details class="mobile-menu">
+      <summary aria-label="Open menu"><span></span></summary>
+      <nav aria-label="Mobile">
+      <a href="/#tool">Tool</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/guides/">Guides</a>
+      <a href="/speaker-test/">Speaker test</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a class="m-cta" href="/#tool">Open the tool</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+<section class="hero tool-hero utility-hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-crumbs"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span> <a href="/tools/">Tools</a><span aria-hidden="true">/</span> <span aria-current="page">Mouse Polling Rate Test: Is Your Mouse 125, 500 or 1000 Hz?</span></nav></div>
+    <div class="hero-tool-wrap"><div class="tool-card util-card" id="pollTool" data-state="idle">
+  <div class="tool-top">
+    <div class="tool-heading"><span class="tool-live" aria-hidden="true"></span><strong>Mouse Polling Rate Test</strong></div>
+    <span class="privacy-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>Runs locally<span class="pill-extra"> · No uploads</span></span>
+  </div>
+  <div class="util-body">
+    <div class="mouse-pad poll-pad" id="pollPad" tabindex="0" aria-label="Polling rate test area: move the mouse here when measurement starts">
+      <div class="mouse-pad-hint" id="pollHint">Press Start, then move the mouse quickly in circles inside this box</div>
+      <div class="poll-rate" id="pollRate">— Hz</div>
+    </div>
+    <div class="stat-row">
+      <div class="mini-stat"><span>Events counted</span><b id="pollEvents">0</b></div>
+      <div class="mini-stat"><span>Measurement window</span><b id="pollWindow">2.5 s</b></div>
+      <div class="mini-stat"><span>Live rate</span><b id="pollLive">— Hz</b></div>
+      <div class="mini-stat"><span>Event source</span><b id="pollSource">—</b></div>
+    </div>
+    <div class="actions util-actions"><button class="btn btn-primary" id="pollStart" type="button">▶ Start polling rate test</button></div>
+    <p class="util-note" id="pollNote" aria-live="polite">Browsers and displays can cap how often movement events are delivered, so this is an estimate — not a lab measurement.</p>
+    <div class="error-note" id="pollError" role="alert"></div>
+  </div>
+</div>
+<ul class="under-tool"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>125–8000 Hz estimate</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No install</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Any mouse</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free</li></ul></div>
+    <div class="hero-copy center">
+      <h1 id="h1">Mouse Polling Rate Test: Is Your Mouse 125, 500 or 1000 Hz?</h1>
+      <p class="lede">Press start, then move the mouse quickly in circles inside the box for two and a half seconds. The test counts raw pointer events and snaps the result to common report rates so you can check whether your mouse is running at 125, 500, 1000 Hz or higher.</p>
+      <div class="hero-trust"><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>2.5-second test with live event counter</span><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Snaps to 125, 250, 500, 1000, 2000, 4000 or 8000 Hz</span><span class="trust-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Uses raw pointer events where the browser supports them</span></div>
+      <p class="hero-updated">Updated 24 December 2026 · Free · No signup · Runs on your device</p>
+    </div>
+  </div>
+</section><section class="article-section"><div class="wrap"><div class="article-layout">
+  <article class="article-body"><p class="lead-in">A 1,000 Hz mouse should report its position roughly every millisecond — but wireless dongles, hubs and browser settings can quietly drop it to 500 Hz or less. This free mouse polling rate test counts raw pointer events for two and a half seconds while you move the mouse in the box, then estimates whether your mouse is reporting at 125, 250, 500, 1,000 Hz or higher.</p>
+<h2 id="how-to-use">How to use the polling rate test</h2>
+<div class="step-list">
+<div class="step-item"><div class="num">1</div><div><h3>Place the pointer in the test box</h3><p>The page counts movement events only while the cursor is moving inside the dashed box, so keep the mouse within it for the whole measurement.</p></div></div>
+<div class="step-item"><div class="num">2</div><div><h3>Press Start and move immediately</h3><p>Press <strong>Start polling rate test</strong>, then move the mouse quickly in small circles or figures of eight inside the box for 2.5 seconds. Move at a steady, brisk speed — too slow and too few events are recorded.</p></div></div>
+<div class="step-item"><div class="num">3</div><div><h3>Read the estimate</h3><p>When the window ends, the big display shows a value such as <strong>~1000 Hz</strong> and the note underneath shows how many events were counted and whether the result matched a standard rate. Press <strong>Test again</strong> to repeat.</p></div></div>
+<div class="step-item"><div class="num">4</div><div><h3>Compare setups</h3><p>Change one thing — wired vs wireless, a different USB port, mouse software polling rate, closed background apps — and repeat the same motion to compare the numbers.</p></div></div>
+</div>
+<h2 id="what-is">What polling rate means in practice</h2>
+<p>Polling rate (also called report rate) is how many times per second the mouse sends its position to the computer:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Report rate</th><th>Interval per report</th><th>Typical devices</th></tr></thead>
+<tbody>
+<tr><td><strong>125 Hz</strong></td><td>8 ms</td><td>Basic office and wireless mice</td></tr>
+<tr><td><strong>250 Hz</strong></td><td>4 ms</td><td>Older gaming mice, battery-saving wireless modes</td></tr>
+<tr><td><strong>500 Hz</strong></td><td>2 ms</td><td>Mainstream gaming mice</td></tr>
+<tr><td><strong>1,000 Hz</strong></td><td>1 ms</td><td>Common gaming mouse setting</td></tr>
+<tr><td><strong>2,000–8,000 Hz</strong></td><td>0.5–0.125 ms</td><td>Recent high-end wired and wireless gaming mice</td></tr>
+</tbody>
+</table>
+</div>
+<p>Higher report rates reduce the time between your physical movement and the computer receiving it, which can make aiming feel smoother on high-refresh monitors (144 Hz and above). The benefit gets smaller above 1,000 Hz and the CPU cost rises, so 1,000 Hz is a sensible setting for most people.</p>
+<h2 id="accuracy">How accurate is this online test?</h2>
+<p>Treat the result as an estimate, not a laboratory measurement:</p>
+<ul>
+<li><strong>Raw events vs mousemove.</strong> Chromium-based browsers (Chrome, Edge, Opera, Brave) expose <code>pointerrawupdate</code> events that arrive closer to the mouse’s true report rate. Firefox and Safari expose only regular pointer/mouse events, which the browser aligns with its refresh cycle and may read lower — often around 60–250 Hz even for a 1,000 Hz mouse. The Event source tile shows which event type was used.</li>
+<li><strong>Display and power limits.</strong> Browsers throttle event delivery for background tabs, battery saver and sometimes when the tab is not focused. Keep this tab active and plugged in.</li>
+<li><strong>Wireless and hubs.</strong> A 2.4 GHz dongle behind a PC case, a busy USB hub or low battery can reduce the effective rate. For the cleanest result, use a direct USB port or a dongle on an extension cable near the mouse.</li>
+<li><strong>Movement style.</strong> Slow movement generates fewer events per second even from a 1,000 Hz mouse. Move briskly for the full 2.5 seconds.</li>
+</ul>
+<h2 id="troubleshooting">Why does my 1,000 Hz mouse show a lower number?</h2>
+<ol>
+<li><strong>Check the mouse software.</strong> Many gaming mice default to 500 Hz or have a battery-saving mode that halves the report rate. Set it to 1,000 Hz (or your preferred value) and retest.</li>
+<li><strong>Use Chrome or Edge for this test.</strong> If the Event source tile says “mousemove”, the browser cannot see raw updates and the result will under-read.</li>
+<li><strong>Try a wired connection.</strong> Connect the mouse by cable or move the wireless dongle to a front port or short extension cable.</li>
+<li><strong>Close heavy background apps.</strong> CPU load, screen recording and browser extensions can delay event processing.</li>
+<li><strong>Test a second mouse.</strong> If a known 125 Hz office mouse reads about 125 Hz while your gaming mouse reads much lower than its setting, the gaming mouse, its cable or its wireless connection is the likely bottleneck.</li>
+</ol>
+<div class="callout blue">
+<h3>Does a higher polling rate make you a better player?</h3>
+<p>Not by itself. Consistency, a suitable sensitivity (check your cm/360° with the <a href="/mouse-dpi-calculator/">DPI &amp; eDPI calculator</a>) and comfortable gear matter far more. A stable 500–1,000 Hz connection beats a stuttering 4,000 Hz one.</p>
+</div>
+<h2 id="limits">What this test cannot measure</h2>
+<ul>
+<li>It cannot inspect USB polling directly — it only counts events the browser receives.</li>
+<li>It cannot detect click latency, debounce delay or sensor smoothing; use dedicated hardware reviews for those figures.</li>
+<li>It cannot test a mouse you are not moving over the box, and touchpads give their own report rates rather than a mouse sensor’s.</li>
+<li>It cannot certify a mouse as “gaming grade”; it simply estimates the event rate under current conditions.</li>
+</ul>
+<p>Check your mouse buttons and wheel with the <a href="/mouse-test/">mouse test</a>, test a controller with the <a href="/gamepad-test/">gamepad tester</a>, or explore all <a href="/tools/">device test tools</a>.</p><hr><h2 id="faq">Frequently asked questions</h2>
+<div class="faq">
+<details class="faq-item" open>
+  <summary>What is mouse polling rate?</summary>
+  <div class="a"><p>Polling rate (report rate) is how many times per second your mouse reports its position to the computer, measured in hertz. A 125 Hz office mouse updates about every 8 ms; gaming mice commonly run at 500 or 1,000 Hz (1 ms) and some at 2,000–8,000 Hz. Higher rates can feel smoother and reduce input latency, especially on high-refresh displays.</p></div>
+</details><details class="faq-item">
+  <summary>How accurate is an online polling rate test?</summary>
+  <div class="a"><p>It is an estimate. The browser coalesces and throttles pointer events, the operating system may cap reports, and display refresh or battery saver can reduce delivery. Chrome-based browsers expose pointerrawupdate events which get much closer to the true rate; Firefox and Safari fall back to mousemove and may read lower than your mouse’s setting. Use it to compare two mice or settings, not as a lab measurement.</p></div>
+</details><details class="faq-item">
+  <summary>Why does my 1,000 Hz mouse show around 500 Hz or less?</summary>
+  <div class="a"><p>Common causes: a browser that does not expose raw pointer events, a 60 Hz display or power-saving mode, wireless dongle interference or low battery, a USB hub, or moving the mouse too slowly. In Windows, check pointer speed settings and any mouse software polling setting. Try a direct USB port, fully charge the mouse and move faster in circles.</p></div>
+</details><details class="faq-item">
+  <summary>Is a higher polling rate worth it?</summary>
+  <div class="a"><p>For competitive gaming on a 144 Hz or faster monitor, moving from 125 Hz to 1,000 Hz is a noticeable improvement in smoothness and latency. Above 1,000 Hz the gains get smaller and the CPU load rises. For office work and web browsing, 125–500 Hz is perfectly fine.</p></div>
+</details><details class="faq-item">
+  <summary>Does this test work on a laptop touchpad?</summary>
+  <div class="a"><p>It will count pointer events from a touchpad, but the result reflects the touchpad’s report rate and the browser’s event delivery — not a gaming mouse sensor. For meaningful numbers, use a wired or 2.4 GHz mouse on a flat pad.</p></div>
+</details>
+</div></article>
+  <aside class="aside-toc"><details class="toc-box"><summary>On this page</summary><ul><li><a href="#how-to-use">How to use the polling rate test</a></li><li><a href="#what-is">What polling rate means in practice</a></li><li><a href="#accuracy">How accurate is this online test?</a></li><li><a href="#troubleshooting">Why does my 1,000 Hz mouse show a lower number?</a></li><li><a href="#limits">What this test cannot measure</a></li><li><a href="#faq">Frequently asked questions</a></li></ul></details></aside>
+</div></div></section><section class="related" aria-labelledby="rel-h">
+  <div class="wrap">
+    <div class="sec-head"><p class="kicker">Keep going</p><h2 id="rel-h">Related fixes &amp; guides</h2></div>
+    <div class="page-cards">
+      <a class="page-card" href="/mouse-dpi-calculator/">
+  <span class="tag">Gaming tool</span>
+  <h3>Mouse DPI & eDPI Calculator</h3>
+  <p>Turn DPI and sensitivity into eDPI and cm/360° for Valorant, CS2, Overwatch 2 and Apex.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/mouse-test/">
+  <span class="tag">Input tool</span>
+  <h3>Mouse Test Online</h3>
+  <p>Count every mouse button, scroll event and double-click gap inside the browser.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/gamepad-test/">
+  <span class="tag">Gaming tool</span>
+  <h3>Gamepad Tester Online</h3>
+  <p>Buttons, sticks, triggers, drift detection and rumble — live in the browser.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/keyboard-tester/">
+  <span class="tag">Input tool</span>
+  <h3>Keyboard Tester</h3>
+  <p>Light up every pressed key on an on-screen map and measure keyboard rollover.</p>
+  <span class="more">Read more →</span>
+</a><a class="page-card" href="/webcam-test/">
+  <span class="tag">Camera tool</span>
+  <h3>Webcam Test Online</h3>
+  <p>Live preview, resolution and frame rate, camera switcher and snapshot — all local.</p>
+  <span class="more">Read more →</span>
+</a>
+    </div>
+  </div>
+</section><section class="cta-wrap" style="padding-top:6px">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Try the free speaker tool</h2>
+        <p>Four guided modes, left/right targeting, a built-in test and honest limits — all in your browser, with no app, upload or ad wall.</p>
+      </div>
+      <a class="btn" href="/#tool">Open the tool →</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="foot-brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.8 6.4a8 8 0 0 1 0 11.2"/></svg></span>Online Fix My Speaker</a>
+        <p>A free, honest speaker first-aid tool: guided sound cycles, an immediate speaker test, and clear limits on what a tone can fix. Independent, ad-free and open source.</p>
+        <p class="small"><a href="https://github.com/onlinefixmyspeaker/onlinefixmyspeaker.github.io" rel="noopener">Source code &amp; issue tracker on GitHub</a></p>
+      </div>
+      <div>
+        <h3 class="foot-h">Tools</h3>
+        <ul>
+          <li><a href="/water-eject-sound/">Water Eject Sound</a></li>
+          <li><a href="/speaker-dust-cleaner/">Speaker Dust Cleaner</a></li>
+          <li><a href="/deep-clean/">Deep Clean Speaker</a></li>
+          <li><a href="/call-speaker-cleaner/">Call Speaker Cleaner</a></li>
+          <li><a href="/speaker-test/">Speaker Test</a></li>
+          <li><a href="/mic-test/">Mic Test</a></li>
+          <li><a href="/tone-generator/">Tone Generator</a></li>
+          <li><a href="/bass-test/">Bass Test</a></li>
+          <li><a href="/stereo-test/">Stereo Test</a></li>
+          <li><a href="/headphone-test/">Headphone Test</a></li>
+          <li><a href="/decibel-meter/">Decibel Meter</a></li>
+          <li><a href="/hearing-test/">Hearing Test</a></li>
+          <li><a href="/vibration-test/">Vibration Test</a></li>
+          <li><a href="/screen-resolution-checker/">Screen Resolution Checker</a></li>
+          <li><a href="/dead-pixel-test/">Dead Pixel Test</a></li>
+          <li><a href="/touchscreen-test/">Touchscreen Test</a></li>
+          <li><a href="/keyboard-tester/">Keyboard Tester</a></li>
+          <li><a href="/mouse-test/">Mouse Test</a></li>
+          <li><a href="/mouse-dpi-calculator/">Mouse DPI &amp; eDPI Calculator</a></li>
+          <li><a href="/mouse-polling-rate-test/">Mouse Polling Rate Test</a></li>
+          <li><a href="/gamepad-test/">Gamepad Tester</a></li>
+          <li><a href="/webcam-test/">Webcam Test</a></li>
+          <li><a href="/tools/">All device tools →</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Guides</h3>
+        <ul>
+          <li><a href="/fix-my-speaker-iphone/">Fix My iPhone Speaker</a></li>
+          <li><a href="/fix-my-speaker-android/">Fix My Speaker on Android</a></li>
+          <li><a href="/does-fix-my-speaker-work/">Does Fix My Speaker Work?</a></li>
+          <li><a href="/how-to-get-water-out-of-phone-speaker/">Get Water Out of a Speaker</a></li>
+          <li><a href="/speaker-muffled-after-water/">Muffled After Water?</a></li>
+          <li><a href="/guides/">All guides</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Project</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/methodology/">Methodology</a></li>
+          <li><a href="/contact/">Contact &amp; support</a></li>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Online Fix My Speaker. Not affiliated with Apple, Samsung, Google or any phone manufacturer. Not a repair service.</span>
+      <span><a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a></span>
+    </div>
+  </div>
+</footer>
+<script defer src="/assets/ui.js"></script>
+<script defer src="/assets/polling-test.js"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 /* Online Fix My Speaker — offline service worker.
    Pages: network-first so updates show immediately, cached copy as offline fallback.
    Static assets: cache-first (versioned cache name changes on every build). */
-const VERSION = "7b55fe12ae";
+const VERSION = "2e72c9c7c6";
 const CACHE = "ofms-" + VERSION;
 const CORE = [
   "/",
@@ -19,6 +19,15 @@ const CORE = [
   "/keyboard-tester/",
   "/mouse-test/",
   "/webcam-test/",
+  "/bass-test/",
+  "/stereo-test/",
+  "/headphone-test/",
+  "/decibel-meter/",
+  "/hearing-test/",
+  "/touchscreen-test/",
+  "/gamepad-test/",
+  "/mouse-dpi-calculator/",
+  "/mouse-polling-rate-test/",
   "/fix-my-speaker-iphone/",
   "/fix-my-speaker-android/",
   "/does-fix-my-speaker-work/",
@@ -45,6 +54,15 @@ const CORE = [
   "/assets/keyboard-test.js",
   "/assets/mouse-test.js",
   "/assets/webcam-test.js",
+  "/assets/bass-test.js",
+  "/assets/stereo-test.js",
+  "/assets/headphone-test.js",
+  "/assets/decibel-meter.js",
+  "/assets/hearing-test.js",
+  "/assets/touch-test.js",
+  "/assets/gamepad-test.js",
+  "/assets/edpi-calc.js",
+  "/assets/polling-test.js",
   "/assets/img/favicon.svg",
   "/assets/img/icon-192.png",
   "/assets/img/icon-512.png",
